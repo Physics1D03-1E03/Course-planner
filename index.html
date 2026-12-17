@@ -378,7 +378,7 @@
           <button id="setToken">GitHub token…</button>
           <button id="setPass">Change plan password…</button>
           <button id="lockNow">Lock (forget password here)</button>
-          <div class="hint">Edits are kept in this browser until you Publish. Publishing encrypts the plan into the GitHub repo and updates the student page.</div>
+          <div class="hint">Edits are kept in this browser until you Publish. Publishing encrypts the plan into the GitHub repo and updates the student page. Anyone with the plan password can publish.</div>
         </div>
       </div>
       <div class="menu-wrap">
@@ -561,7 +561,21 @@ async function decryptPlan(env,pass){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 /* -- GitHub -- */
-const ghToken=()=>localStorage.getItem(TOKKEY)||"";
+/* The publish token is kept in the repo, encrypted with the plan password
+   (plans/_token.enc.json), so anyone with the password can publish. */
+const TOKEN_PATH="plans/_token.enc.json";
+let sharedToken="", saveTokenFile=false;
+try{localStorage.removeItem(TOKKEY);}catch(e){} /* older builds kept it in the browser */
+const ghToken=()=>sharedToken;
+async function loadSharedToken(pass){
+  try{
+    let env=null;
+    const res=await fetch(TOKEN_PATH+"?t="+Date.now(),{cache:"no-store"});
+    if(res.ok) env=await res.json();
+    if(env){const o=await decryptPlan(env,pass); if(o&&o.token) sharedToken=o.token;}
+  }catch(e){}
+  return !!sharedToken;
+}
 function ghUrl(path){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`;}
 async function ghGet(path){ /* -> {sha,text} or null if missing */
   const res=await fetch(ghUrl(path)+"?ref="+GH.branch+"&t="+Date.now(),{headers:{"Authorization":"Bearer "+ghToken(),"Accept":"application/vnd.github+json"}});
@@ -614,6 +628,7 @@ async function bootStorage(){
     catch(e){localStorage.removeItem(PASSKEY); pass=null; msg="Wrong password — try again.";}
   }
   localStorage.setItem(PASSKEY,pass);
+  loadSharedToken(pass);
   const raw=localStorage.getItem(KEY), base=localStorage.getItem(BASEKEY);
   let useDraft=false;
   if(raw){
@@ -635,14 +650,14 @@ async function bootStorage(){
 function markDirty(){ if(document.body.classList.contains("locked")) return; dirty=true; setSync("dirty"); }
 async function publish(){
   if(publishing) return;
-  if(!ghToken()){
-    const t=prompt("Publishing needs a GitHub token for this repo (fine-grained, Contents: read & write).\nIt is stored only in this browser.\n\nPaste token:");
-    if(!t) return; localStorage.setItem(TOKKEY,t.trim());
-  }
   let pass=localStorage.getItem(PASSKEY);
   if(!pass){
     pass=prompt(remoteExists?"Plan password:":"Choose a password for this plan (needed to view or edit it):");
     if(!pass) return; pass=pass.trim(); localStorage.setItem(PASSKEY,pass);
+  }
+  if(!ghToken() && !(await loadSharedToken(pass))){
+    const t=prompt("Publishing needs a GitHub token for this repo (fine-grained, Contents: read & write).\nYou only enter it once: it is saved in the repo, encrypted with the plan password, so anyone with the password can publish.\n\nPaste token:");
+    if(!t||!t.trim()) return; sharedToken=t.trim(); saveTokenFile=true;
   }
   if(!katexReady){toast("Math is still loading — try again in a second."); return;}
   publishing=true; setSync("saving");
@@ -660,11 +675,16 @@ async function publish(){
     await ghPut(ENC_PATH,JSON.stringify(env),cur&&cur.sha,`Publish ${COURSE.id} plan`);
     const st=await ghGet(STUDENT_PATH).catch(()=>null);
     await ghPut(STUDENT_PATH,buildStudentHTML(),st&&st.sha,`Update ${COURSE.id} student schedule`);
+    if(saveTokenFile){
+      const tk=await ghGet(TOKEN_PATH).catch(()=>null);
+      await ghPut(TOKEN_PATH,JSON.stringify(await encryptPlan({token:sharedToken},pass)),tk&&tk.sha,"Update encrypted publish token");
+      saveTokenFile=false;
+    }
     remoteIv=env.iv; remoteExists=true; localStorage.setItem(BASEKEY,env.iv); dirty=false;
     setSync("synced","Published "+new Date().toLocaleTimeString()+". Live on the site within a minute or two.");
     toast("Published");
   }catch(e){
-    if(/GitHub 401|GitHub 403/.test(e.message)){localStorage.removeItem(TOKKEY); toast("GitHub refused the token — publish again to enter a new one.");}
+    if(/GitHub 401|GitHub 403/.test(e.message)){sharedToken=""; toast("GitHub refused the token (expired?) — publish again to enter a new one.");}
     else toast("Publish failed: "+e.message);
     setSync("dirty");
   }
@@ -1771,8 +1791,8 @@ $("#studentBtn").addEventListener("click",()=>{
 });
 
 /* ============================ save / open ============================ */
-$("#setToken").addEventListener("click",()=>{const t=prompt("GitHub token for "+GH.owner+"/"+GH.repo+" (fine-grained, Contents: read & write). Stored only in this browser. Leave empty to remove.",""); if(t===null) return; if(t.trim()) localStorage.setItem(TOKKEY,t.trim()); else localStorage.removeItem(TOKKEY); toast(t.trim()?"Token saved":"Token removed");});
-$("#setPass").addEventListener("click",()=>{const p=prompt("New password for this plan. It takes effect when you Publish.",""); if(!p||!p.trim()) return; localStorage.setItem(PASSKEY,p.trim()); markDirty(); toast("Password changed — Publish to apply it");});
+$("#setToken").addEventListener("click",()=>{const t=prompt("New GitHub token for "+GH.owner+"/"+GH.repo+" (fine-grained, Contents: read & write). Saved to the repo, encrypted with the plan password, on the next Publish.",""); if(!t||!t.trim()) return; sharedToken=t.trim(); saveTokenFile=true; markDirty(); toast("Token set — Publish to save it");});
+$("#setPass").addEventListener("click",()=>{const p=prompt("New password (used by every course). It takes effect for this course when you Publish; publish each course to move it over.",""); if(!p||!p.trim()) return; localStorage.setItem(PASSKEY,p.trim()); if(sharedToken) saveTokenFile=true; markDirty(); toast("Password changed — Publish to apply it");});
 $("#lockNow").addEventListener("click",()=>{if(dirty&&!confirm("You have unpublished changes. They stay in this browser. Lock anyway?")) return; localStorage.removeItem(PASSKEY); location.reload();});
 $("#saveFile").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}); const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=`${(state.courseTitle||"course-plan").replace(/[^\w-]+/g,"-").toLowerCase()}.json`; a.click(); URL.revokeObjectURL(a.href); toast("Plan saved to file");});
