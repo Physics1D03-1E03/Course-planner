@@ -51,6 +51,15 @@
   .btn{border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:13.5px; font-weight:500; padding:8px 13px; border-radius:5px; display:inline-flex; align-items:center; gap:7px; transition:.12s; box-shadow:var(--off-sm);}
   .course-sel{font:inherit; font-size:13px; font-weight:600; padding:7px 10px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink,#222); cursor:pointer;}
   .sync[data-mode="archive"]{color:#6B5A2E; border-color:#D9C89A; background:#FBF6E8; cursor:default;}
+  .lock-scrim{display:none; position:fixed; inset:0; z-index:200; background:rgba(242,244,246,.97); align-items:center; justify-content:center;}
+  .lock-scrim.open{display:flex;}
+  body.locked .app-hide, body.locked main, body.locked header .tools, body.locked .legend{visibility:hidden;}
+  .lock-card{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:28px 30px; width:min(380px,92vw); box-shadow:0 10px 40px rgba(0,0,0,.12);}
+  .lock-card h2{margin:6px 0 16px; font-size:19px;}
+  .lock-card input{width:100%; box-sizing:border-box; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:6px; margin-bottom:8px;}
+  .lock-msg{color:#B4232F; font-size:12.5px; min-height:16px; margin-bottom:8px;}
+  .lock-alt{font-size:12.5px; color:var(--muted); margin:16px 0 0;}
+  .sync[data-mode="dirty"],.sync[data-mode="unprotected"]{color:#8A6D1B; border-color:#E3CE7A; background:#FBF6E2;}
   .sync{font-size:12px; font-weight:600; padding:7px 11px; border-radius:12px; cursor:pointer; user-select:none; border:1px solid var(--line); background:var(--paper); color:var(--muted);}
   .sync[data-mode="synced"]{color:#1D7A4C; border-color:#8FD3AE; background:#EDF9F1;}
   .sync[data-mode="saving"]{color:#8A6D1B; border-color:#E3CE7A; background:#FBF6E2;}
@@ -342,7 +351,7 @@
 
 </style>
 </head>
-<body>
+<body class="locked">
 <header class="bar">
   <div class="bar-row">
     <div class="brand">
@@ -355,7 +364,8 @@
       <button data-view="calendar">Calendar</button>
     </div>
     <div class="tools">
-      <span class="sync" id="syncChip" data-mode="off" title="Cloud sync">● Sync off</span>
+      <span class="sync" id="syncChip" data-mode="saving" title="">● Loading…</span>
+      <button class="btn" id="publishBtn" title="Publish this plan to GitHub (and update the student page)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Publish</button>
       <button class="btn" id="undoBtn" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
       <button class="btn" id="closeGaps" title="Shift all lectures back so empty slots collect at the end of the semester"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16"/><path d="M20 12H8"/><path d="m12 8-4 4 4 4"/></svg>Close gaps</button>
       <button class="btn" id="setupBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Setup</button>
@@ -364,7 +374,11 @@
         <div class="menu" id="fileMenu">
           <button id="saveFile">Save plan to file</button>
           <button id="openFile">Open plan from file</button>
-          <div class="hint">Auto-saved in this browser. Save to a file to keep versions or move between devices.</div>
+          <div class="sep"></div>
+          <button id="setToken">GitHub token…</button>
+          <button id="setPass">Change plan password…</button>
+          <button id="lockNow">Lock (forget password here)</button>
+          <div class="hint">Edits are kept in this browser until you Publish. Publishing encrypts the plan into the GitHub repo and updates the student page.</div>
         </div>
       </div>
       <div class="menu-wrap">
@@ -376,7 +390,7 @@
           <div class="grp">Calendar file</div>
           <button id="icsBtn">Section schedule (.ics)</button>
           <button id="icsPickBtn">Custom export (.ics)…</button>
-          <div class="hint">The student calendar is a frozen, read-only copy with a section picker and tap-to-view learning outcomes — upload to Avenue's Manage Files or embed in an HTML topic.</div>
+          <div class="hint">Publishing keeps a live student page at student/&lt;course&gt;.html on the site — link or embed that in Avenue. This button downloads a one-off copy.</div>
         </div>
       </div>
     </div>
@@ -408,6 +422,14 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="lock-scrim" id="lockScrim"><div class="lock-card">
+  <div class="kicker">Physics Course Planner</div>
+  <h2>Enter the plan password</h2>
+  <input type="password" id="lockPass" autocomplete="current-password" placeholder="Password">
+  <div class="lock-msg" id="lockMsg"></div>
+  <button class="btn primary" id="lockGo">Unlock</button>
+  <p class="lock-alt">Looking for the course schedule? <a id="lockStudent" href="#">Open the student schedule</a>.</p>
+</div></div>
 <input type="file" id="fileInput" accept="application/json,.json" style="display:none">
 
 <script>
@@ -487,13 +509,13 @@ function seedState(){
 }
 /* ---- courses ----
    Pick a course with the header menu or ?course=<id> in the URL.
-   planId: the Supabase plan row this course syncs to ("" = this browser only).
-   seed:   JSON file in this repo used when there is no saved copy yet.
-   archive: always loads the seed file; edits are not kept. */
+   Each course's plan lives in this GitHub repo as plans/<id>.enc.json, encrypted
+   with the plan password. Publishing also writes the student page student/<id>.html.
+   seed: an unencrypted JSON used only until the first publish. */
 const COURSES=[
-  {id:"1E03-W27", label:"1E03 · Winter 2027",  planId:"McMaster_Physics_1D03_F26", seed:"plans/physics-1e03-W27.json"},
-  {id:"1D03-F27", label:"1D03 · Fall 2027 (archive)", planId:"", seed:"plans/physics-1d03-F27.json", archive:true},
-  {id:"3YR",      label:"Third-year course",   planId:"", seed:null, title:"Third-year course"}
+  {id:"1E03-W27", label:"1E03 · Winter 2027", seed:"plans/physics-1e03-W27.json"},
+  {id:"1D03-F27", label:"1D03 · Fall 2027 (archive)", seed:"plans/physics-1d03-F27.json"},
+  {id:"3D03-W27", label:"3D03 · Winter 2027", seed:null, title:"PHYSICS 3D03 (W27)"}
 ];
 const COURSE=(()=>{
   let q=null; try{q=new URLSearchParams(location.search).get("course");}catch(e){}
@@ -503,86 +525,155 @@ const COURSE=(()=>{
 })();
 try{localStorage.setItem("coursePlanner.course",COURSE.id);}catch(e){}
 const KEY="coursePlanner.v2."+COURSE.id;
-/* ---- cloud sync (Supabase RPC, password-gated) ---- */
-const CLOUD={url:"https://zqlnxfcwwfzyisqhuleu.supabase.co",key:"sb_publishable_WO22WmDaF5yxEDP8qdN-CA_3FhAciOu",planId:COURSE.planId};
-const PASSKEY="coursePlanner.pass";
-let cloudStamp=null, cloudTimer=null;
-async function rpc(fn,args){
-  const res=await fetch(CLOUD.url+"/rest/v1/rpc/"+fn,{method:"POST",
-    headers:{"Content-Type":"application/json","apikey":CLOUD.key},
-    body:JSON.stringify(args)});
-  if(!res.ok) throw new Error("HTTP "+res.status);
-  return res.json();
-}
+/* ---- storage: GitHub repo, password-encrypted ----
+   View/edit needs the plan password (decrypts the plan in the browser).
+   Publishing needs a GitHub token with write access to this repo, stored only in this browser. */
+const GH={owner:"Physics1D03-1E03",repo:"Course-planner",branch:"main"};
+const PASSKEY="coursePlanner.pass", TOKKEY="coursePlanner.ghToken", BASEKEY=KEY+".base";
+const ENC_PATH="plans/"+COURSE.id+".enc.json", STUDENT_PATH="student/"+COURSE.id+".html";
+let remoteIv=null, remoteExists=false, dirty=false, publishing=false;
 function setSync(mode,msg){
   const el=document.getElementById("syncChip"); if(!el) return;
   el.dataset.mode=mode;
-  el.textContent={synced:"● Synced",saving:"● Saving…",offline:"● Offline",auth:"● Sync: password?",conflict:"● Conflict",off:"● Sync off"}[mode]||mode;
-  el.title=msg||{synced:"Plan synced to cloud"+(cloudStamp?" · "+new Date(cloudStamp).toLocaleTimeString():""),
-    saving:"Saving to cloud…",offline:"Cloud unreachable — changes saved locally; will retry on next edit",
-    auth:"Click to enter the plan password",conflict:"Server copy changed — click to resolve",off:"Cloud sync disabled"}[mode]||"";
+  el.textContent={synced:"● Published",dirty:"● Unpublished changes",saving:"● Publishing…",offline:"● Offline",unprotected:"● Not published yet",conflict:"● Conflict"}[mode]||mode;
+  el.title=msg||{synced:"This browser matches the published plan",dirty:"Click Publish to put your changes on GitHub",
+    saving:"Publishing to GitHub…",offline:"Couldn't reach GitHub — changes are kept in this browser",
+    unprotected:"This course hasn't been published yet. Publish once to encrypt it and create the student page.",conflict:"The published plan changed since you loaded it"}[mode]||"";
+  const pb=document.getElementById("publishBtn"); if(pb) pb.classList.toggle("primary",mode==="dirty"||mode==="unprotected");
 }
 function cloudPayload(){const {ui,...rest}=state; return rest;}
-function cloudPass(ask){
-  let p=localStorage.getItem(PASSKEY);
-  if(!p && ask){p=prompt("Enter the shared plan password:"); if(p){p=p.trim(); localStorage.setItem(PASSKEY,p);}}
-  return p;
+/* -- crypto (PBKDF2 + AES-GCM) -- */
+function b64e(u8){let s=""; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s);}
+function b64d(b){const s=atob(b); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u;}
+async function deriveKey(pass,salt,iter){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 }
-async function cloudInit(){
-  if(!CLOUD.url||!CLOUD.planId) return setSync("off");
-  for(let tries=0;tries<3;tries++){
-    const pass=cloudPass(true);
-    if(!pass){setSync("auth"); return;}
-    let r;
-    try{r=await rpc("get_plan",{p_id:CLOUD.planId,p_pass:pass});}
-    catch(e){setSync("offline"); return;}
-    if(r===null){localStorage.removeItem(PASSKEY); alert("Wrong password (or plan ID not found on the server)."); continue;}
-    cloudStamp=r.updated_at;
-    if(r.data && Array.isArray(r.data.weeks) && r.data.weeks.length){
-      const keepUi=state.ui; state=r.data; state.ui=keepUi; migrate(); lastSnap=snap();
-      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-      render(); setSync("synced");
-    } else { setSync("saving"); cloudSaveNow(); } /* fresh row — seed it with the local plan */
-    return;
+async function encryptPlan(obj,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)), iter=250000;
+  const key=await deriveKey(pass,salt,iter);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  return {v:1,kdf:"PBKDF2-SHA256",iter,salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)};
+}
+async function decryptPlan(env,pass){
+  const key=await deriveKey(pass,b64d(env.salt),env.iter||250000);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(env.iv)},key,b64d(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+/* -- GitHub -- */
+const ghToken=()=>localStorage.getItem(TOKKEY)||"";
+function ghUrl(path){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`;}
+async function ghGet(path){ /* -> {sha,text} or null if missing */
+  const res=await fetch(ghUrl(path)+"?ref="+GH.branch+"&t="+Date.now(),{headers:{"Authorization":"Bearer "+ghToken(),"Accept":"application/vnd.github+json"}});
+  if(res.status===404) return null;
+  if(!res.ok) throw new Error("GitHub "+res.status);
+  const j=await res.json();
+  return {sha:j.sha, text:new TextDecoder().decode(b64d((j.content||"").replace(/\n/g,"")))};
+}
+async function ghPut(path,text,sha,message){
+  const body={message,branch:GH.branch,content:b64e(new TextEncoder().encode(text))}; if(sha) body.sha=sha;
+  const res=await fetch(ghUrl(path),{method:"PUT",headers:{"Authorization":"Bearer "+ghToken(),"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!res.ok) throw new Error("GitHub "+res.status+" on "+path);
+  return res.json();
+}
+async function fetchEnvelope(){ /* latest published envelope, or null */
+  if(ghToken()){try{const r=await ghGet(ENC_PATH); return r?JSON.parse(r.text):null;}catch(e){/* fall back to Pages */}}
+  const res=await fetch(ENC_PATH+"?t="+Date.now(),{cache:"no-store"});
+  if(res.status===404) return null;
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  return res.json();
+}
+/* -- lock screen -- */
+function askPassword(msg){
+  return new Promise(resolve=>{
+    const sc=document.getElementById("lockScrim"), inp=document.getElementById("lockPass"), m=document.getElementById("lockMsg");
+    m.textContent=msg||""; inp.value=""; sc.classList.add("open"); setTimeout(()=>inp.focus(),30);
+    const go=()=>{const v=inp.value.trim(); if(!v) return; sc.classList.remove("open"); cleanup(); resolve(v);};
+    const key=e=>{if(e.key==="Enter") go();};
+    const btn=document.getElementById("lockGo");
+    function cleanup(){btn.removeEventListener("click",go); inp.removeEventListener("keydown",key);}
+    btn.addEventListener("click",go); inp.addEventListener("keydown",key);
+  });
+}
+async function bootStorage(){
+  let env=null;
+  try{env=await fetchEnvelope();}catch(e){setSync("offline"); document.body.classList.remove("locked"); return;}
+  if(!env){ /* never published: plain seed (or local draft) */
+    remoteExists=false;
+    const raw=localStorage.getItem(KEY);
+    if(!raw && COURSE.seed){
+      try{const res=await fetch(COURSE.seed+"?t="+Date.now(),{cache:"no-store"}); if(res.ok){const data=await res.json(); if(data.weeks&&data.sections){const keepUi=state.ui; state=data; if(keepUi) state.ui=keepUi; migrate(); lastSnap=snap();}}}catch(e){}
+    }
+    document.body.classList.remove("locked"); render(); setSync("unprotected"); return;
   }
-  setSync("auth","Click to try the password again");
-}
-function queueCloudSave(){
-  if(!CLOUD.url||!CLOUD.planId||!localStorage.getItem(PASSKEY)) return;
-  clearTimeout(cloudTimer); setSync("saving");
-  cloudTimer=setTimeout(cloudSaveNow,1200);
-}
-async function cloudSaveNow(force){
-  const pass=cloudPass(false); if(!pass){setSync("auth"); return;}
-  let r;
-  try{r=await rpc("save_plan",{p_id:CLOUD.planId,p_pass:pass,p_data:cloudPayload(),p_expected:force?null:cloudStamp});}
-  catch(e){setSync("offline"); return;}
-  if(r&&r.ok){cloudStamp=r.updated_at; setSync("synced"); return;}
-  if(r&&r.error==="bad_pass"){localStorage.removeItem(PASSKEY); setSync("auth"); return;}
-  if(r&&r.error==="conflict"){
-    setSync("conflict");
-    if(confirm("The plan changed on the server since you loaded it (probably your co-instructor saved).\n\nOK = load their version (your unsaved changes here are lost)\nCancel = overwrite the server with YOUR version")){
-      cloudStamp=null; cloudInit();
-    } else { cloudSaveNow(true); }
-    return;
+  remoteExists=true; remoteIv=env.iv;
+  let pass=localStorage.getItem(PASSKEY), data=null, msg="";
+  for(;;){
+    if(!pass) pass=await askPassword(msg);
+    try{data=await decryptPlan(env,pass); break;}
+    catch(e){localStorage.removeItem(PASSKEY); pass=null; msg="Wrong password — try again.";}
   }
-  setSync("offline",(r&&r.error)?("Sync error: "+r.error):"Sync error");
+  localStorage.setItem(PASSKEY,pass);
+  const raw=localStorage.getItem(KEY), base=localStorage.getItem(BASEKEY);
+  let useDraft=false;
+  if(raw){
+    let draft=null; try{draft=JSON.parse(raw);}catch(e){}
+    if(draft && draft.weeks){
+      const {ui,...dr}=draft;
+      const differs=JSON.stringify(dr)!==JSON.stringify(data);
+      if(differs && base===env.iv) useDraft=true;   /* unpublished edits on top of the current version */
+      else if(differs && base) useDraft=!confirm("A newer version of this plan was published since your unpublished changes here.\n\nOK = load the published version (discard local changes)\nCancel = keep my local changes");
+      if(useDraft){const keepUi=state.ui; state=draft; state.ui=draft.ui||keepUi;}
+    }
+  }
+  if(!useDraft){const keepUi=state.ui; state=data; state.ui=keepUi; localStorage.setItem(BASEKEY,env.iv);}
+  migrate(); lastSnap=snap(); undoStack.length=0; redoStack.length=0;
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  dirty=useDraft;
+  document.body.classList.remove("locked"); render(); setSync(dirty?"dirty":"synced");
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&cloudTimer){clearTimeout(cloudTimer); cloudSaveNow();}});
-let state;
-try{const raw=COURSE.archive?null:localStorage.getItem(KEY); state=raw?JSON.parse(raw):seedState();}catch(e){state=seedState();}
-if(!COURSE.seed && COURSE.title && !localStorage.getItem(KEY)) state.courseTitle=COURSE.title;
-let needSeed=!!COURSE.seed && (COURSE.archive || !localStorage.getItem(KEY));
-async function loadSeed(){
-  if(!needSeed) return;
+function markDirty(){ if(document.body.classList.contains("locked")) return; dirty=true; setSync("dirty"); }
+async function publish(){
+  if(publishing) return;
+  if(!ghToken()){
+    const t=prompt("Publishing needs a GitHub token for this repo (fine-grained, Contents: read & write).\nIt is stored only in this browser.\n\nPaste token:");
+    if(!t) return; localStorage.setItem(TOKKEY,t.trim());
+  }
+  let pass=localStorage.getItem(PASSKEY);
+  if(!pass){
+    pass=prompt(remoteExists?"Plan password:":"Choose a password for this plan (needed to view or edit it):");
+    if(!pass) return; pass=pass.trim(); localStorage.setItem(PASSKEY,pass);
+  }
+  if(!katexReady){toast("Math is still loading — try again in a second."); return;}
+  publishing=true; setSync("saving");
   try{
-    const res=await fetch(COURSE.seed,{cache:"no-cache"}); if(!res.ok) throw 0;
-    const data=await res.json(); if(!data.weeks||!data.sections) throw 0;
-    const keepUi=state.ui; state=data; if(keepUi) state.ui=keepUi; migrate(); lastSnap=snap();
-    if(!COURSE.archive){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-    render();
-  }catch(e){toast("Couldn't load "+COURSE.seed);}
+    const cur=await ghGet(ENC_PATH);
+    if(cur){
+      const curEnv=JSON.parse(cur.text);
+      if(curEnv.iv!==localStorage.getItem(BASEKEY) &&
+         !confirm("Someone published this plan after you loaded it.\n\nOK = overwrite it with your version\nCancel = stop (reload to get theirs)")){publishing=false; setSync("conflict"); return;}
+      try{await decryptPlan(curEnv,pass);}catch(e){
+        if(!confirm("Your saved password doesn't open the published plan. Publishing will re-encrypt it with your password.\n\nContinue?")){publishing=false; setSync("dirty"); return;}
+      }
+    }
+    const env=await encryptPlan(cloudPayload(),pass);
+    await ghPut(ENC_PATH,JSON.stringify(env),cur&&cur.sha,`Publish ${COURSE.id} plan`);
+    const st=await ghGet(STUDENT_PATH).catch(()=>null);
+    await ghPut(STUDENT_PATH,buildStudentHTML(),st&&st.sha,`Update ${COURSE.id} student schedule`);
+    remoteIv=env.iv; remoteExists=true; localStorage.setItem(BASEKEY,env.iv); dirty=false;
+    setSync("synced","Published "+new Date().toLocaleTimeString()+". Live on the site within a minute or two.");
+    toast("Published");
+  }catch(e){
+    if(/GitHub 401|GitHub 403/.test(e.message)){localStorage.removeItem(TOKKEY); toast("GitHub refused the token — publish again to enter a new one.");}
+    else toast("Publish failed: "+e.message);
+    setSync("dirty");
+  }
+  publishing=false;
 }
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault(); e.returnValue="";}});
+let state;
+try{const raw=localStorage.getItem(KEY); state=raw?JSON.parse(raw):seedState();}catch(e){state=seedState();}
+if(!COURSE.seed && COURSE.title && !localStorage.getItem(KEY)) state.courseTitle=COURSE.title;
 migrate();
 function migrate(){
   if(!state.ui) state.ui={view:"master",calSection:"all",compact:false};
@@ -654,7 +745,7 @@ function save(){
     const cur=snap();
     if(cur!==lastSnap){undoStack.push(lastSnap); if(undoStack.length>60)undoStack.shift(); redoStack.length=0; lastSnap=cur;}
     try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-    queueCloudSave();
+    markDirty();
   },250);
 }
 function restore(json){
@@ -662,7 +753,7 @@ function restore(json){
   state={...data, ui:state.ui};
   migrate(); lastSnap=snap();
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-  queueCloudSave();
+  markDirty();
   render();
 }
 function doUndo(){
@@ -912,22 +1003,15 @@ function render(){
   if(state.ui.view==="master") renderMaster(); else renderCalendar();
 }
 window.__rerender=render;
-document.getElementById("syncChip").addEventListener("click",()=>{
-  const m=document.getElementById("syncChip").dataset.mode;
-  if(m==="archive"||m==="off") return;
-  if(m==="auth"){localStorage.removeItem(PASSKEY); cloudInit();}
-  else if(m==="offline"||m==="conflict") cloudSaveNow();
-  else cloudSaveNow();
-});
+document.getElementById("syncChip").addEventListener("click",()=>{if(dirty||!remoteExists) publish();});
+document.getElementById("publishBtn").addEventListener("click",publish);
 (function(){
   const sel=document.getElementById("courseSel");
   sel.innerHTML=COURSES.map(c=>`<option value="${c.id}"${c.id===COURSE.id?" selected":""}>${c.label}</option>`).join("");
   sel.addEventListener("change",()=>{const u=new URL(location.href); u.searchParams.set("course",sel.value); location.href=u.toString();});
+  const sl=document.getElementById("lockStudent"); if(sl){sl.href=STUDENT_PATH;}
 })();
-loadSeed().then(()=>{
-  if(COURSE.archive){setSync("archive"); const el=document.getElementById("syncChip"); el.textContent="● Archive"; el.title="Read-only copy from "+COURSE.seed+". Edits here are not saved."; return;}
-  cloudInit();
-});
+bootStorage();
 
 function renderLegend(){
   const el=$("#legend");
@@ -1687,6 +1771,9 @@ $("#studentBtn").addEventListener("click",()=>{
 });
 
 /* ============================ save / open ============================ */
+$("#setToken").addEventListener("click",()=>{const t=prompt("GitHub token for "+GH.owner+"/"+GH.repo+" (fine-grained, Contents: read & write). Stored only in this browser. Leave empty to remove.",""); if(t===null) return; if(t.trim()) localStorage.setItem(TOKKEY,t.trim()); else localStorage.removeItem(TOKKEY); toast(t.trim()?"Token saved":"Token removed");});
+$("#setPass").addEventListener("click",()=>{const p=prompt("New password for this plan. It takes effect when you Publish.",""); if(!p||!p.trim()) return; localStorage.setItem(PASSKEY,p.trim()); markDirty(); toast("Password changed — Publish to apply it");});
+$("#lockNow").addEventListener("click",()=>{if(dirty&&!confirm("You have unpublished changes. They stay in this browser. Lock anyway?")) return; localStorage.removeItem(PASSKEY); location.reload();});
 $("#saveFile").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}); const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=`${(state.courseTitle||"course-plan").replace(/[^\w-]+/g,"-").toLowerCase()}.json`; a.click(); URL.revokeObjectURL(a.href); toast("Plan saved to file");});
 $("#openFile").addEventListener("click",()=>$("#fileInput").click());
@@ -1696,7 +1783,7 @@ $("#fileInput").addEventListener("change",e=>{const f=e.target.files[0]; if(!f)r
       state=data; migrate();
       lastSnap=snap(); undoStack.length=0; redoStack.length=0;
       try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}
-      render(); toast("Plan loaded");
+      markDirty(); render(); toast("Plan loaded — Publish to make it live");
     }catch(_){toast("That file doesn't look like a saved plan.");} e.target.value="";};
   r.readAsText(f);});
 

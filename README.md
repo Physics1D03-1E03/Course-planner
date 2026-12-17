@@ -1,19 +1,16 @@
 # Dr. Corrigan Physics Course Planner
 
-Open `index.html` (GitHub Pages). Pick a course in the header menu, or link straight to one with `?course=<id>`.
+Site: https://physics1d03-1e03.github.io/Course-planner/ (pick a course in the header menu, or use `?course=<id>`).
+
+## How it works
+- **Master plan** (`index.html`): needs the plan password to view or edit. Each course's plan is stored in this repo as `plans/<id>.enc.json`, encrypted (AES-GCM, key from the password via PBKDF2). Without the password the file is unreadable.
+- **Editing**: edits are kept in your browser until you click **Publish**. Publishing commits the encrypted plan and regenerates the student page. It needs a GitHub token (below), stored only in that browser.
+- **Student page**: `student/<id>.html`, e.g. https://physics1d03-1e03.github.io/Course-planner/student/1E03-W27.html. Every publish overwrites it, so a link or embed in Avenue always shows the latest version (allow a few minutes for GitHub Pages to update).
 
 ## Courses
-Courses are listed in the `COURSES` array near the top of the script in `index.html`:
+Listed in the `COURSES` array near the top of the script in `index.html`. `seed` is an unencrypted JSON used only until a course is first published; delete it from `plans/` after that.
 
-| id | Synced to | Starting data |
-|---|---|---|
-| `1E03-W27` | Supabase plan `McMaster_Physics_1D03_F26` | `plans/physics-1e03-W27.json` |
-| `1D03-F27` | none (archive, read-only) | `plans/physics-1d03-F27.json` |
-| `3YR` | none (this browser only) until a Supabase plan id is set | blank template |
-
-To add a course, add a line to `COURSES` and (optionally) a JSON file in `plans/`.
-To sync a course, create its plan row in Supabase and put the id in `planId`.
-
-## Supabase keep-alive
-`.github/workflows/supabase-keepalive.yml` pings Supabase every 3 days so the free project doesn't pause.
-Run it once by hand from the Actions tab to check it. GitHub turns scheduled workflows off after 60 days without commits; re-enable from the Actions tab if that happens.
+## GitHub token (one-time, per browser)
+GitHub → Settings → Developer settings → Fine-grained personal access tokens → Generate new token.
+Resource owner: Physics1D03-1E03. Repository access: only `Course-planner`. Permissions: Contents → Read and write.
+Paste it when the planner asks, or via File → GitHub token…
