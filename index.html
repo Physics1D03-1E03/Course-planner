@@ -514,16 +514,15 @@ function seedState(){
    seed: an unencrypted JSON used only until the first publish. */
 const COURSES=[
   {id:"1E03-W27", label:"1E03 · Winter 2027", seed:null},
-  {id:"1D03-F27", label:"1D03 · Fall 2027 (archive)", seed:null},
-  {id:"3D03-W27", label:"3D03 · Winter 2027", href:"3d03.html"} /* separate single-section agenda planner */
+  {id:"1D03-F27", label:"1D03 · Fall 2027 (archive)", seed:null}
 ];
-/* a course with href lives in its own page (keeps ?view=student) */
+/* 3D03 has its own planner (3d03.html); keep old ?course=3D03-W27 links working */
 (function(){let q=null,v=null; try{const p=new URLSearchParams(location.search); q=p.get("course"); v=p.get("view");}catch(e){}
-  const c=COURSES.find(x=>x.id===q); if(c&&c.href) location.replace(c.href+(v==="student"?"?view=student":""));})();
+  if(q==="3D03-W27") location.replace("3d03.html"+(v==="student"?"?view=student":""));})();
 const COURSE=(()=>{
   let q=null; try{q=new URLSearchParams(location.search).get("course");}catch(e){}
-  let c=COURSES.find(x=>x.id===q&&!x.href);
-  if(!c){let s=null; try{s=localStorage.getItem("coursePlanner.course");}catch(e){} c=COURSES.find(x=>x.id===s&&!x.href);}
+  let c=COURSES.find(x=>x.id===q);
+  if(!c){let s=null; try{s=localStorage.getItem("coursePlanner.course");}catch(e){} c=COURSES.find(x=>x.id===s);}
   return c||COURSES[0];
 })();
 try{localStorage.setItem("coursePlanner.course",COURSE.id);}catch(e){}
@@ -1039,7 +1038,7 @@ document.getElementById("publishBtn").addEventListener("click",publish);
 (function(){
   const sel=document.getElementById("courseSel");
   sel.innerHTML=COURSES.map(c=>`<option value="${c.id}"${c.id===COURSE.id?" selected":""}>${c.label}</option>`).join("");
-  sel.addEventListener("change",()=>{const hc=COURSES.find(x=>x.id===sel.value); if(hc&&hc.href){location.href=hc.href; return;} const u=new URL(location.href); u.searchParams.set("course",sel.value); location.href=u.toString();});
+  sel.addEventListener("change",()=>{const u=new URL(location.href); u.searchParams.set("course",sel.value); location.href=u.toString();});
   const sl=document.getElementById("lockStudent"); if(sl){sl.href=STUDENT_URL;}
 })();
 bootStorage();
