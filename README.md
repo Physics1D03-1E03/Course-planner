@@ -3,14 +3,13 @@
 Site: https://physics1d03-1e03.github.io/Course-planner/ (pick a course in the header menu, or use `?course=<id>`).
 
 ## How it works
-- **Master plan** (`index.html`): needs the plan password to view or edit. Each course's plan is stored in this repo as `plans/<id>.enc.json`, encrypted (AES-GCM, key from the password via PBKDF2). Without the password the file is unreadable.
-- **Editing**: edits are kept in your browser until you click **Publish**. Publishing commits the encrypted plan and regenerates the student page. The GitHub token is entered once and saved in the repo encrypted with the plan password (`plans/_token.enc.json`), so anyone with the password can publish.
-- **Student page**: `student/<id>.html`, e.g. https://physics1d03-1e03.github.io/Course-planner/student/1E03-W27.html. Every publish overwrites it, so a link or embed in Avenue always shows the latest version (allow a few minutes for GitHub Pages to update).
+- **Plans** are plain JSON in `plans/<id>.json` (`1E03-W27`, `1D03-F27`, `3D03-W27`). They can be edited directly in git; the site picks up changes on the next load (GitHub Pages takes about a minute to update).
+- **Master view** (`index.html`) sits behind a password screen. The password is checked by decrypting `plans/_token.enc.json`, which holds the GitHub publish token. The plan files themselves are public in this repo.
+- **Editing in the browser**: edits stay in your browser until you click **Publish**, which commits `plans/<id>.json`. Anyone with the password can publish. If the file on GitHub changed since you loaded it (e.g. a git edit), Publish asks before overwriting.
+- **Student page**: `?course=<id>&view=student` (or `student/<id>.html`, which redirects there). It reads the latest plan JSON on every load, with no password. Link or embed it in Avenue.
 
 ## Courses
-Listed in the `COURSES` array near the top of the script in `index.html`. `seed` is an unencrypted JSON used only until a course is first published; delete it from `plans/` after that.
+Listed in the `COURSES` array near the top of the script in `index.html`.
 
-## GitHub token (one-time)
-GitHub → Settings → Developer settings → Fine-grained personal access tokens → Generate new token.
-Resource owner: Physics1D03-1E03. Repository access: only `Course-planner`. Permissions: Contents → Read and write.
-Paste it when the planner first asks (or via File → GitHub token…, then Publish). When it expires, regenerate it on GitHub and paste the new one the same way.
+## GitHub token
+A fine-grained token (resource owner Physics1D03-1E03, repository `Course-planner` only, Contents: read and write). It is entered once (File → GitHub token…, then Publish) and saved encrypted with the plan password. When it expires, regenerate it on GitHub and enter it the same way.

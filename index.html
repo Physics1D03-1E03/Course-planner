@@ -378,7 +378,7 @@
           <button id="setToken">GitHub token…</button>
           <button id="setPass">Change plan password…</button>
           <button id="lockNow">Lock (forget password here)</button>
-          <div class="hint">Edits are kept in this browser until you Publish. Publishing encrypts the plan into the GitHub repo and updates the student page. Anyone with the plan password can publish.</div>
+          <div class="hint">Edits are kept in this browser until you Publish. Publishing saves the plan to the GitHub repo; the student page updates automatically. Anyone with the plan password can publish.</div>
         </div>
       </div>
       <div class="menu-wrap">
@@ -390,7 +390,7 @@
           <div class="grp">Calendar file</div>
           <button id="icsBtn">Section schedule (.ics)</button>
           <button id="icsPickBtn">Custom export (.ics)…</button>
-          <div class="hint">Publishing keeps a live student page at student/&lt;course&gt;.html on the site — link or embed that in Avenue. This button downloads a one-off copy.</div>
+          <div class="hint">The live student page is index.html?course=&lt;id&gt;&amp;view=student (or student/&lt;id&gt;.html) — it always shows the latest published plan. Link or embed that in Avenue. This button downloads a one-off copy.</div>
         </div>
       </div>
     </div>
@@ -525,20 +525,24 @@ const COURSE=(()=>{
 })();
 try{localStorage.setItem("coursePlanner.course",COURSE.id);}catch(e){}
 const KEY="coursePlanner.v2."+COURSE.id;
-/* ---- storage: GitHub repo, password-encrypted ----
-   View/edit needs the plan password (decrypts the plan in the browser).
-   Publishing needs a GitHub token with write access to this repo, stored only in this browser. */
+/* ---- storage: GitHub repo ----
+   Each course's plan is plain JSON at plans/<id>.json (readable, so Claude/git can edit it).
+   The master view sits behind a password screen; the password decrypts the publish token
+   (plans/_token.enc.json), so only people with the password can Publish.
+   ?view=student renders the read-only student schedule from the same JSON. */
 const GH={owner:"Physics1D03-1E03",repo:"Course-planner",branch:"main"};
 const PASSKEY="coursePlanner.pass", TOKKEY="coursePlanner.ghToken", BASEKEY=KEY+".base";
-const ENC_PATH="plans/"+COURSE.id+".enc.json", STUDENT_PATH="student/"+COURSE.id+".html";
-let remoteIv=null, remoteExists=false, dirty=false, publishing=false;
+const PLAN_PATH="plans/"+COURSE.id+".json";
+const STUDENT_URL="?course="+encodeURIComponent(COURSE.id)+"&view=student";
+const STUDENT_MODE=(()=>{try{return new URLSearchParams(location.search).get("view")==="student";}catch(e){return false;}})();
+let remoteHash=null, remoteExists=false, dirty=false, publishing=false;
 function setSync(mode,msg){
   const el=document.getElementById("syncChip"); if(!el) return;
   el.dataset.mode=mode;
-  el.textContent={synced:"● Published",dirty:"● Unpublished changes",saving:"● Publishing…",offline:"● Offline",unprotected:"● Not published yet",conflict:"● Conflict"}[mode]||mode;
+  el.textContent={synced:"● Published",dirty:"● Unpublished changes",saving:"● Publishing…",offline:"● Offline",unprotected:"● New course (not published)",conflict:"● Conflict"}[mode]||mode;
   el.title=msg||{synced:"This browser matches the published plan",dirty:"Click Publish to put your changes on GitHub",
     saving:"Publishing to GitHub…",offline:"Couldn't reach GitHub — changes are kept in this browser",
-    unprotected:"This course hasn't been published yet. Publish once to encrypt it and create the student page.",conflict:"The published plan changed since you loaded it"}[mode]||"";
+    unprotected:"This course has no plan on GitHub yet. Publish to create it.",conflict:"The published plan changed since you loaded it"}[mode]||"";
   const pb=document.getElementById("publishBtn"); if(pb) pb.classList.toggle("primary",mode==="dirty"||mode==="unprotected");
 }
 function cloudPayload(){const {ui,...rest}=state; return rest;}
@@ -567,14 +571,12 @@ const TOKEN_PATH="plans/_token.enc.json";
 let sharedToken="", saveTokenFile=false;
 try{localStorage.removeItem(TOKKEY);}catch(e){} /* older builds kept it in the browser */
 const ghToken=()=>sharedToken;
-async function loadSharedToken(pass){
-  try{
-    let env=null;
-    const res=await fetch(TOKEN_PATH+"?t="+Date.now(),{cache:"no-store"});
-    if(res.ok) env=await res.json();
-    if(env){const o=await decryptPlan(env,pass); if(o&&o.token) sharedToken=o.token;}
-  }catch(e){}
-  return !!sharedToken;
+async function loadSharedToken(pass){ /* -> "ok" | "missing" | "bad" */
+  let env=null;
+  try{const res=await fetch(TOKEN_PATH+"?t="+Date.now(),{cache:"no-store"}); if(res.status===404) return "missing"; if(res.ok) env=await res.json();}catch(e){return "missing";}
+  if(!env) return "missing";
+  try{const o=await decryptPlan(env,pass); if(o&&o.token){sharedToken=o.token; return "ok";}}catch(e){}
+  return "bad";
 }
 function ghUrl(path){return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`;}
 async function ghGet(path){ /* -> {sha,text} or null if missing */
@@ -590,12 +592,26 @@ async function ghPut(path,text,sha,message){
   if(!res.ok) throw new Error("GitHub "+res.status+" on "+path);
   return res.json();
 }
-async function fetchEnvelope(){ /* latest published envelope, or null */
-  if(ghToken()){try{const r=await ghGet(ENC_PATH); return r?JSON.parse(r.text):null;}catch(e){/* fall back to Pages */}}
-  const res=await fetch(ENC_PATH+"?t="+Date.now(),{cache:"no-store"});
-  if(res.status===404) return null;
-  if(!res.ok) throw new Error("HTTP "+res.status);
-  return res.json();
+async function hashText(t){return b64e(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t))));}
+function parsePlan(text){const d=JSON.parse(text); delete d.ui; return d;}
+async function fetchPlan(){ /* latest published plan -> {data,hash} or null */
+  let text=null;
+  if(ghToken()){try{const r=await ghGet(PLAN_PATH); if(!r) return null; text=r.text;}catch(e){/* fall back to Pages */}}
+  if(text===null){
+    const res=await fetch(PLAN_PATH+"?t="+Date.now(),{cache:"no-store"});
+    if(res.status===404) return null;
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    text=await res.text();
+  }
+  const data=parsePlan(text);
+  return {data, hash:await hashText(JSON.stringify(data))};
+}
+async function bootStudent(){
+  let p=null; try{p=await fetchPlan();}catch(e){}
+  if(!p){document.body.innerHTML='<p style="font-family:sans-serif;padding:40px">This schedule isn\'t available right now. Try again later.</p>'; document.body.classList.remove("locked"); return;}
+  state=p.data; state.ui={view:"calendar",calSection:"all",compact:false}; migrate();
+  for(let i=0;i<60&&!katexReady;i++) await new Promise(r=>setTimeout(r,100));
+  const html=buildStudentHTML(); document.open(); document.write(html); document.close();
 }
 /* -- lock screen -- */
 function askPassword(msg){
@@ -610,25 +626,20 @@ function askPassword(msg){
   });
 }
 async function bootStorage(){
-  let env=null;
-  try{env=await fetchEnvelope();}catch(e){setSync("offline"); document.body.classList.remove("locked"); return;}
-  if(!env){ /* never published: plain seed (or local draft) */
-    remoteExists=false;
-    const raw=localStorage.getItem(KEY);
-    if(!raw && COURSE.seed){
-      try{const res=await fetch(COURSE.seed+"?t="+Date.now(),{cache:"no-store"}); if(res.ok){const data=await res.json(); if(data.weeks&&data.sections){const keepUi=state.ui; state=data; if(keepUi) state.ui=keepUi; migrate(); lastSnap=snap();}}}catch(e){}
-    }
-    document.body.classList.remove("locked"); render(); setSync("unprotected"); return;
-  }
-  remoteExists=true; remoteIv=env.iv;
-  let pass=localStorage.getItem(PASSKEY), data=null, msg="";
+  if(STUDENT_MODE) return bootStudent();
+  let pass=localStorage.getItem(PASSKEY), msg="";
   for(;;){
     if(!pass) pass=await askPassword(msg);
-    try{data=await decryptPlan(env,pass); break;}
-    catch(e){localStorage.removeItem(PASSKEY); pass=null; msg="Wrong password — try again.";}
+    const r=await loadSharedToken(pass);
+    if(r==="ok"||r==="missing") break;   /* "missing": no token saved yet, nothing to check against */
+    localStorage.removeItem(PASSKEY); pass=null; msg="Wrong password — try again.";
   }
   localStorage.setItem(PASSKEY,pass);
-  loadSharedToken(pass);
+  let p=null;
+  try{p=await fetchPlan();}catch(e){setSync("offline"); document.body.classList.remove("locked"); render(); return;}
+  if(!p){remoteExists=false; document.body.classList.remove("locked"); render(); setSync("unprotected"); return;}
+  remoteExists=true; remoteHash=p.hash;
+  const data=p.data;
   const raw=localStorage.getItem(KEY), base=localStorage.getItem(BASEKEY);
   let useDraft=false;
   if(raw){
@@ -636,12 +647,13 @@ async function bootStorage(){
     if(draft && draft.weeks){
       const {ui,...dr}=draft;
       const differs=JSON.stringify(dr)!==JSON.stringify(data);
-      if(differs && base===env.iv) useDraft=true;   /* unpublished edits on top of the current version */
-      else if(differs && base) useDraft=!confirm("A newer version of this plan was published since your unpublished changes here.\n\nOK = load the published version (discard local changes)\nCancel = keep my local changes");
+      if(differs && base===p.hash) useDraft=true;   /* unpublished edits on top of the current version */
+      else if(differs && base) useDraft=!confirm("The published plan changed since you made unpublished changes in this browser.\n\nOK = load the published version (discard local changes)\nCancel = keep my local changes");
       if(useDraft){const keepUi=state.ui; state=draft; state.ui=draft.ui||keepUi;}
     }
   }
-  if(!useDraft){const keepUi=state.ui; state=data; state.ui=keepUi; localStorage.setItem(BASEKEY,env.iv);}
+  if(!useDraft){const keepUi=state.ui; state=data; state.ui=keepUi;}
+  localStorage.setItem(BASEKEY,p.hash);
   migrate(); lastSnap=snap(); undoStack.length=0; redoStack.length=0;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
   dirty=useDraft;
@@ -651,40 +663,36 @@ function markDirty(){ if(document.body.classList.contains("locked")) return; dir
 async function publish(){
   if(publishing) return;
   let pass=localStorage.getItem(PASSKEY);
-  if(!pass){
-    pass=prompt(remoteExists?"Plan password:":"Choose a password for this plan (needed to view or edit it):");
-    if(!pass) return; pass=pass.trim(); localStorage.setItem(PASSKEY,pass);
+  if(!pass){pass=prompt("Plan password:"); if(!pass) return; pass=pass.trim(); localStorage.setItem(PASSKEY,pass);}
+  if(!ghToken()){
+    const r=await loadSharedToken(pass);
+    if(r==="bad"){toast("That password doesn't match — use File → Lock, then unlock with the right one."); return;}
+    if(r==="missing"){
+      const t=prompt("Publishing needs a GitHub token for this repo (fine-grained, Contents: read & write).\nYou only enter it once: it is saved in the repo, encrypted with the plan password, so anyone with the password can publish.\n\nPaste token:");
+      if(!t||!t.trim()) return; sharedToken=t.trim(); saveTokenFile=true;
+    }
   }
-  if(!ghToken() && !(await loadSharedToken(pass))){
-    const t=prompt("Publishing needs a GitHub token for this repo (fine-grained, Contents: read & write).\nYou only enter it once: it is saved in the repo, encrypted with the plan password, so anyone with the password can publish.\n\nPaste token:");
-    if(!t||!t.trim()) return; sharedToken=t.trim(); saveTokenFile=true;
-  }
-  if(!katexReady){toast("Math is still loading — try again in a second."); return;}
   publishing=true; setSync("saving");
   try{
-    const cur=await ghGet(ENC_PATH);
+    const cur=await ghGet(PLAN_PATH);
     if(cur){
-      const curEnv=JSON.parse(cur.text);
-      if(curEnv.iv!==localStorage.getItem(BASEKEY) &&
-         !confirm("Someone published this plan after you loaded it.\n\nOK = overwrite it with your version\nCancel = stop (reload to get theirs)")){publishing=false; setSync("conflict"); return;}
-      try{await decryptPlan(curEnv,pass);}catch(e){
-        if(!confirm("Your saved password doesn't open the published plan. Publishing will re-encrypt it with your password.\n\nContinue?")){publishing=false; setSync("dirty"); return;}
-      }
+      const h=await hashText(JSON.stringify(parsePlan(cur.text)));
+      if(h!==localStorage.getItem(BASEKEY) &&
+         !confirm("The plan on GitHub changed after you loaded it (someone else published, or Claude edited it).\n\nOK = overwrite it with your version\nCancel = stop (reload to get the latest)")){publishing=false; setSync("conflict"); return;}
     }
-    const env=await encryptPlan(cloudPayload(),pass);
-    await ghPut(ENC_PATH,JSON.stringify(env),cur&&cur.sha,`Publish ${COURSE.id} plan`);
-    const st=await ghGet(STUDENT_PATH).catch(()=>null);
-    await ghPut(STUDENT_PATH,buildStudentHTML(),st&&st.sha,`Update ${COURSE.id} student schedule`);
+    const payload=cloudPayload();
+    await ghPut(PLAN_PATH,JSON.stringify(payload,null,2)+"\n",cur&&cur.sha,`Publish ${COURSE.id} plan`);
     if(saveTokenFile){
       const tk=await ghGet(TOKEN_PATH).catch(()=>null);
       await ghPut(TOKEN_PATH,JSON.stringify(await encryptPlan({token:sharedToken},pass)),tk&&tk.sha,"Update encrypted publish token");
       saveTokenFile=false;
     }
-    remoteIv=env.iv; remoteExists=true; localStorage.setItem(BASEKEY,env.iv); dirty=false;
+    const h=await hashText(JSON.stringify(JSON.parse(JSON.stringify(payload))));
+    remoteHash=h; remoteExists=true; localStorage.setItem(BASEKEY,h); dirty=false;
     setSync("synced","Published "+new Date().toLocaleTimeString()+". Live on the site within a minute or two.");
     toast("Published");
   }catch(e){
-    if(/GitHub 401|GitHub 403/.test(e.message)){sharedToken=""; toast("GitHub refused the token (expired?) — publish again to enter a new one.");}
+    if(/GitHub 401|GitHub 403/.test(e.message)){sharedToken=""; toast("GitHub refused the token (expired?) — use File → GitHub token… to enter a new one.");}
     else toast("Publish failed: "+e.message);
     setSync("dirty");
   }
@@ -1029,7 +1037,7 @@ document.getElementById("publishBtn").addEventListener("click",publish);
   const sel=document.getElementById("courseSel");
   sel.innerHTML=COURSES.map(c=>`<option value="${c.id}"${c.id===COURSE.id?" selected":""}>${c.label}</option>`).join("");
   sel.addEventListener("change",()=>{const u=new URL(location.href); u.searchParams.set("course",sel.value); location.href=u.toString();});
-  const sl=document.getElementById("lockStudent"); if(sl){sl.href=STUDENT_PATH;}
+  const sl=document.getElementById("lockStudent"); if(sl){sl.href=STUDENT_URL;}
 })();
 bootStorage();
 

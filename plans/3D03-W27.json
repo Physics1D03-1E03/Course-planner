@@ -1,0 +1,501 @@
+{
+  "courseTitle": "PHYSICS 3D03 (W27)",
+  "categories": [
+    {
+      "id": "c81m8fq",
+      "name": "Concept / Idea",
+      "bg": "#FFF1B8",
+      "edge": "#E3B31C"
+    },
+    {
+      "id": "rcw91fl",
+      "name": "Math Skill",
+      "bg": "#FAD2DC",
+      "edge": "#D55278"
+    },
+    {
+      "id": "djscln8",
+      "name": "Physics Skill",
+      "bg": "#CFE5FA",
+      "edge": "#4889CC"
+    }
+  ],
+  "weeks": [
+    {
+      "id": "xcar2uq",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "qrq8unp",
+          "title": "Course Intro & Overview",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "gw6ccub",
+          "title": "Force & Newton's Laws",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "w7sna6h",
+          "title": "Force in Two Dimensions",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "dtmzzt8",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "cych0og",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "vzw35jk",
+          "title": "2D Vectors & the Crane",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "tnpe9ca",
+          "title": "Friction",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "y9uq0vk",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "yfdp1pk",
+          "title": "Torque & Statics",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "bf1lf60",
+          "title": "More Torque & Statics",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "h0djp5w",
+          "title": "Problem Solving Template",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "leh9zrn",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "9ey6r8e",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "cx7c7wh",
+          "title": "Statics with Increasing Complexity",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "m4gj91o",
+          "title": "Our Final Statics Example",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "66xusbm",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "gnghgw4",
+          "title": "Unbalanced Forces",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "tix4gye",
+          "title": "Force & Motion ($F=ma$)",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "qrqy0ix",
+          "title": "Equations of Motion (1D)",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "skmmfki",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "ob2mjfn",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "8dznl3f",
+          "title": "Motion Under Gravity",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "f9i2l4g",
+          "title": "Kinematics in Two Dimensions",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "h89so3k",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "75fgq3c",
+          "title": "Kinematics Problem Solving",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "q01tvpc",
+          "title": "Circular Motion & Centripetal Acceleration",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "x0is7qw",
+          "title": "More Circular Motion",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "by5eich",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "98w8nm0",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "s210eew",
+          "title": "Angular Velocity & Geosynchronous Orbit",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "r5ltefs",
+          "title": "Angular Motion",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "wt68x0k",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "6omzh8a",
+          "title": "Momentum & its Conservation",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "caa5gyb",
+          "title": "Collisions & Momentum in 2D",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "t4swikz",
+          "title": "Introduction to Energy",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "chmawkn",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "sms1mly",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "u84b7q5",
+          "title": "Work & Kinetic Energy",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "q6n3bls",
+          "title": "Springs & Elastic Potential Energy",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "04klcqf",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "3loflhb",
+          "title": "Potential Energy Curves",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "hrmpezv",
+          "title": "Energy Problem Solving",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "3nk07gt",
+          "title": "Power & Efficiency",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "czy5fzh",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "r2j95b6",
+          "title": "Lab Skills",
+          "type": "lab",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "r1g6dyg",
+          "title": "The Physics of Simple Machines",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        },
+        {
+          "id": "aac0zeb",
+          "title": "The Physics of Simple Machines Continued",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    },
+    {
+      "id": "p3k7kvs",
+      "prelecture": "",
+      "lectures": [
+        {
+          "id": "ot6o7ij",
+          "title": "Mechanical Advantage / Culminating Simple Machines",
+          "type": "lecture",
+          "notes": [],
+          "tb": ""
+        }
+      ]
+    }
+  ],
+  "term": {
+    "start": "2026-09-08",
+    "end": "2026-12-10"
+  },
+  "noClass": [
+    {
+      "id": "53fio2c",
+      "start": "2026-09-30",
+      "end": "2026-09-30",
+      "reason": "Truth & Reconciliation"
+    },
+    {
+      "id": "mz18lh0",
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "reason": "Mid-term recess"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bp3y3fb",
+      "name": "C01",
+      "days": [
+        2,
+        3,
+        5
+      ],
+      "time": "",
+      "len": 50,
+      "room": "BSB 147",
+      "instructor": ""
+    },
+    {
+      "id": "8ma9lt2",
+      "name": "C02",
+      "days": [
+        1,
+        3,
+        4
+      ],
+      "time": "",
+      "len": 50,
+      "room": "BSB 147",
+      "instructor": ""
+    },
+    {
+      "id": "5fq9n6g",
+      "name": "C03",
+      "days": [
+        2,
+        3,
+        5
+      ],
+      "time": "",
+      "len": 50,
+      "room": "BSB 147",
+      "instructor": ""
+    },
+    {
+      "id": "ociskxu",
+      "name": "C04",
+      "days": [
+        2,
+        4,
+        5
+      ],
+      "time": "",
+      "len": 50,
+      "room": "BSB 147",
+      "instructor": ""
+    }
+  ],
+  "midterms": [
+    {
+      "id": "hfzq6gj",
+      "label": "Midterm 1",
+      "date": "2026-10-08",
+      "start": "19:00",
+      "end": "20:45"
+    },
+    {
+      "id": "1be2asc",
+      "label": "Midterm 2",
+      "date": "2026-11-12",
+      "start": "19:00",
+      "end": "20:45"
+    }
+  ],
+  "labs": [
+    {
+      "id": "fj5z8zx",
+      "name": "Unit 1 · Session 1",
+      "start": "2026-09-21",
+      "weeks": 2
+    },
+    {
+      "id": "j2wxn2r",
+      "name": "Unit 1 · Session 2",
+      "start": "2026-10-05",
+      "weeks": 2
+    },
+    {
+      "id": "lbqwq0f",
+      "name": "Unit 2",
+      "start": "2026-10-19",
+      "weeks": 2
+    },
+    {
+      "id": "c3trcql",
+      "name": "Unit 3 · Session 1",
+      "start": "2026-11-02",
+      "weeks": 2
+    },
+    {
+      "id": "5u0nkci",
+      "name": "Unit 3 · Session 2",
+      "start": "2026-11-16",
+      "weeks": 2
+    }
+  ],
+  "hw": {
+    "day": 5,
+    "first": "2026-09-18",
+    "count": 10,
+    "overrides": {},
+    "skips": []
+  },
+  "preday": 0,
+  "labLabel": "Lab Skills",
+  "labStart": "2026-09-21",
+  "labDayStart": {},
+  "labUseNoClass": true,
+  "labSkips": [],
+  "tuts": [],
+  "tutUseNoClass": true,
+  "tutSkips": [],
+  "tutMissed": [],
+  "bandFirstPar": "even",
+  "skips": []
+}
