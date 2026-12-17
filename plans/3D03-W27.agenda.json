@@ -164,7 +164,7 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "Getting to Know You",
+      "name": "Getting to Know You (quiz)",
       "due": "2027-01-10",
       "venues": [
         "avenue"
@@ -217,10 +217,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A1 self reflection",
+      "name": "A1 Presentation Self Reflection (quiz)",
       "due": "2027-01-24",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -255,10 +255,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "Poster session reflection",
+      "name": "Fourth Year Thesis Poster Activity (quiz)",
       "due": "2027-01-31",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -294,10 +294,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A2 self reflection",
+      "name": "A2 Self Reflection and Team Evaluation (quiz)",
       "due": "2027-02-07",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -425,10 +425,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A5 presentation reflection",
+      "name": "A5 Self Reflection and Team Evaluation (quiz)",
       "due": "2027-04-07",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -443,6 +443,58 @@
       "venues": [
         "avenue"
       ]
+    },
+    {
+      "id": "dki8dia",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "Pick your partner (or ask to be assigned) and your preferred presentation day. Form linked on Avenue.",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 Group and Date Preferences (form)",
+      "due": "2027-01-24"
+    },
+    {
+      "id": "c3z34kz",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "Add your topic to the shared list so topics aren't repeated. Linked on Avenue.",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 Topic Selection",
+      "due": "2027-01-27"
+    },
+    {
+      "id": "ybwbufm",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "",
+      "weight": "2 pts",
+      "tbc": true,
+      "name": "A2 Pair Contract",
+      "due": "2027-01-27"
+    },
+    {
+      "id": "2wlzhp1",
+      "type": "reflection",
+      "venues": [
+        "avenue"
+      ],
+      "parent": null,
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "Engagement Self Evaluation (quiz)",
+      "due": "2027-04-07"
     }
   ]
 }
