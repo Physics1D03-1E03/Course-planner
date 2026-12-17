@@ -1,1292 +1,1298 @@
 {
- "hw": {
-  "day": 4,
-  "count": 10,
-  "first": "2027-01-14",
-  "skips": [],
-  "overrides": {
-   "1": "2027-01-14",
-   "2": "2027-01-21",
-   "3": "2027-02-01",
-   "4": "2027-02-11",
-   "5": "2027-03-04",
-   "6": "2027-03-11",
-   "7": "2027-03-18",
-   "8": "2027-03-25",
-   "9": "2027-04-01",
-   "10": "2027-04-07"
+  "hw": {
+    "day": 4,
+    "count": 10,
+    "first": "2027-01-14",
+    "skips": [],
+    "overrides": {
+      "1": "2027-01-14",
+      "2": "2027-01-21",
+      "3": "2027-02-01",
+      "4": "2027-02-11",
+      "5": "2027-03-04",
+      "6": "2027-03-11",
+      "7": "2027-03-18",
+      "8": "2027-03-25",
+      "9": "2027-04-01",
+      "10": "2027-04-07"
+    }
+  },
+  "labs": [
+    {
+      "id": "q6936in",
+      "name": "Lab 1 (Exploring Circuits pt. 1)",
+      "start": "2027-01-11",
+      "weeks": 2
+    },
+    {
+      "id": "3ccu2er",
+      "name": "Lab 2 (Exploring Circuits pt. 2)",
+      "start": "2027-01-25",
+      "weeks": 2
+    },
+    {
+      "id": "1qfjgy0",
+      "name": "Lab 3 (Dropping Magnets)",
+      "start": "2027-02-08",
+      "weeks": 2
+    },
+    {
+      "id": "qmzp1pg",
+      "name": "Lab 4 (Project Lab pt. 1)",
+      "start": "2027-03-01",
+      "weeks": 2
+    },
+    {
+      "id": "otx88tz",
+      "name": "Lab 5 (Project Lab pt. 2)",
+      "start": "2027-03-15",
+      "weeks": 2
+    }
+  ],
+  "term": {
+    "start": "2027-01-04",
+    "end": "2027-04-07"
+  },
+  "tuts": [
+    {
+      "id": "g2d5d7y",
+      "name": "Tutorial 1 (Propagation of Uncertainty & Pre-Survey)",
+      "start": "2027-01-18",
+      "weeks": 2
+    },
+    {
+      "id": "g1lmesr",
+      "name": "Tutorial 2 (Linearization of Data)",
+      "start": "2027-02-01",
+      "weeks": 2
+    },
+    {
+      "id": "bz4eudp",
+      "name": "Tutorial 3 (Model Building)",
+      "start": "2027-02-22",
+      "weeks": 2
+    },
+    {
+      "id": "o22k23i",
+      "name": "Tutorial 4 (Writing Project Lab Research Proposal)",
+      "start": "2027-03-08",
+      "weeks": 2
+    },
+    {
+      "id": "db9xwyh",
+      "name": "Tutorial 5 (Post Survey)",
+      "weeks": 2,
+      "start": "2027-03-22"
+    }
+  ],
+  "skips": [
+    {
+      "id": "6g37kn6",
+      "secId": "hxt2ee1",
+      "date": "2027-04-07",
+      "reason": "Cancelled: online class for all sections"
+    },
+    {
+      "id": "49dnuaa",
+      "secId": "ehnt2fz",
+      "date": "2027-04-07",
+      "reason": "Cancelled: online class for all sections"
+    },
+    {
+      "id": "3qdyk3u",
+      "secId": "y48cmgc",
+      "date": "2027-04-07",
+      "reason": "Cancelled: online class for all sections"
+    }
+  ],
+  "weeks": [
+    {
+      "id": "vmjgei9",
+      "lectures": [
+        {
+          "id": "1gzwe3k",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "81iopx5",
+              "text": "Course outline, grading, norms; collaborative and active class",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "mxo3lc5",
+              "text": "Properties of charge: quantized, conserved; conductors vs. insulators",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "j30mb83",
+              "text": "Coulomb's law $\\vec{F}=k\\frac{q_1q_2}{r^2}\\hat{r}$; superposition of forces",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Course intro; electric charge and Coulomb's law"
+        },
+        {
+          "id": "n8lgqks",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "faubqs7",
+              "text": "Field as the mediator of the electric force; $\\vec{F}=q\\vec{E}$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "9hmsyuo",
+              "text": "Field of a point charge",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "ow5hsy3",
+              "text": "Superposition of fields from several point charges (vector addition)",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "x5r4vad",
+              "text": "Sketch field lines; line density represents field strength",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "The electric field"
+        },
+        {
+          "id": "j2eosbx",
+          "tb": "",
+          "type": "lab",
+          "notes": [
+            {
+              "id": "ini6vwv",
+              "text": "Course AI policy: what is allowed, how to disclose it, why it matters",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "s4mzeop",
+              "text": "Research integrity: honest reporting of data and uncertainty",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "tt0ua9k",
+              "text": "Add uncorrelated uncertainties in quadrature; rules for sums, products, powers",
+              "catId": "taftfqm"
+            },
+            {
+              "id": "g503yz7",
+              "text": "General rule $\\delta R=\\sqrt{\\sum(\\frac{\\partial R}{\\partial x_i}\\delta x_i)^2}$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "btdcmmg",
+              "text": "Propagate uncertainty in Python; e.g. $R=V/I$ for Lab 1",
+              "catId": "zwnszrg"
+            }
+          ],
+          "title": "AI policy and research integrity; propagation of uncertainty"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 5.1–5.4"
+    },
+    {
+      "id": "y9703a2",
+      "lectures": [
+        {
+          "id": "rn9vgnd",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "kjxkf5r",
+              "text": "Uniform field between parallel plates",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "onrbbpj",
+              "text": "Motion of a charged particle in a uniform field (kinematics review)",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "772o4kq",
+              "text": "Deflection problems: time between plates, vertical acceleration, required field",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "70ac3dy",
+              "text": "Aside: dipole field on its axes; torque but no net force in a uniform field",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Charges in uniform electric fields"
+        },
+        {
+          "id": "e4rnb1g",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "snvovoa",
+              "text": "Treat an extended object as many point charges $dq$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "oic854j",
+              "text": "Linear charge density $\\lambda$; $dq=\\lambda\\,dx$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "jy1mpvg",
+              "text": "7-step procedure: coordinates, $dq$, change of variables, limits, direction, integrate",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "quzu51n",
+              "text": "Field on the axis of a uniformly charged rod",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Fields of continuous charge distributions"
+        },
+        {
+          "id": "s2smpec",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "dqibco3",
+              "text": "Use symmetry to identify cancelling components",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "6o5stpe",
+              "text": "Integrate vector components separately",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "51xpidn",
+              "text": "Field of a semicircle at its centre, including non-uniform $\\lambda(\\theta)$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Continuous distributions in 2D and 3D"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 5.5, 5.7"
+    },
+    {
+      "id": "pwk47dv",
+      "lectures": [
+        {
+          "id": "m130cur",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "omwh8i1",
+              "text": "Field of a ring on its axis (guided, in groups)",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "6a5jxhz",
+              "text": "Thin arc of arbitrary angle (students lead the 7 steps)",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "3mlqfa2",
+              "text": "Disk result by extension; limiting cases as checks",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "v5bw5dk",
+              "text": "Check answers with units and limits ($x\\gg R$ gives a point charge)",
+              "catId": "2zya7pm"
+            }
+          ],
+          "title": "Continuous distributions: practice"
+        },
+        {
+          "id": "y0ol78i",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "hxxgxvo",
+              "text": "Flux as the number of field lines through a surface",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "c919336",
+              "text": "Area vector $\\vec{A}$; $\\Phi_E=\\vec{E}\\cdot\\vec{A}$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "wcyidiu",
+              "text": "General flux $\\Phi_E=\\int\\vec{E}\\cdot d\\vec{A}$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "6jcwywn",
+              "text": "Flux through tilted surfaces and faces of a closed surface",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Electric flux"
+        },
+        {
+          "id": "ljs1shq",
+          "tb": "",
+          "type": "lab",
+          "notes": [
+            {
+              "id": "i2zk4oq",
+              "text": "Why linearize: identify power-law vs. exponential relationships",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "q8ew87f",
+              "text": "Log-log plots for $y=Ax^B$; semi-log plots for $y=Ae^{Bx}$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "lj4268j",
+              "text": "Relate slope and intercept to model parameters",
+              "catId": "taftfqm"
+            },
+            {
+              "id": "mi11ate",
+              "text": "Propagate uncertainty into $\\ln y$: $\\delta(\\ln y)=\\delta y/y$",
+              "catId": "taftfqm"
+            },
+            {
+              "id": "fz78n3x",
+              "text": "Prep for Lab 2: LED and thermistor data; plan data spacing",
+              "catId": "zwnszrg"
+            }
+          ],
+          "title": "Linearization"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 5.5, 6.1"
+    },
+    {
+      "id": "j8nf5kd",
+      "lectures": [
+        {
+          "id": "lkoslro",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "1o9orwr",
+              "text": "Net flux out of a closed surface depends only on enclosed charge",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "nyfxxju",
+              "text": "Flux of a point charge through a sphere",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "x7m7tlu",
+              "text": "$\\oint\\vec{E}\\cdot d\\vec{A}=Q_{enc}/\\epsilon_0$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "0t6ggvm",
+              "text": "Find enclosed charge from fluxes, and vice versa",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Gauss's law"
+        },
+        {
+          "id": "vo5l46v",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "ms96lmt",
+              "text": "5-step method for symmetric charge distributions",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "mgvhmj9",
+              "text": "Uniformly charged sphere, inside and outside",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "gztbc13",
+              "text": "Hollow spherical shell: $E=0$ inside",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "8finc1k",
+              "text": "Enclosed charge from volume charge density $\\rho$",
+              "catId": "2zya7pm"
+            }
+          ],
+          "title": "Gauss's law: spherical symmetry"
+        },
+        {
+          "id": "fzh3o16",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "w5ov9vc",
+              "text": "Infinite line charge and cylindrical shells",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "b36ayv5",
+              "text": "Infinite sheet of charge",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "s4k2mld",
+              "text": "Choose a Gaussian surface to match the symmetry",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Gauss's law: cylindrical and planar symmetry"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 6.2, 6.3"
+    },
+    {
+      "id": "z8vab05",
+      "lectures": [
+        {
+          "id": "01mzsrl",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "kneoiz6",
+              "text": "$E=0$ inside a conductor in equilibrium",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "stipre3",
+              "text": "Excess charge resides on the surface; $\\vec{E}$ normal at the surface",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "a5u2ks1",
+              "text": "Charges induced on concentric conducting spheres and shells",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Conductors in electrostatic equilibrium"
+        },
+        {
+          "id": "3h4cgcd",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "9fghtxn",
+              "text": "Electrostatic force is conservative; potential energy $U$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "f3hawnl",
+              "text": "Potential $V=U/q$ and potential difference",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "51s9ifr",
+              "text": "$\\Delta V=-\\int\\vec{E}\\cdot d\\vec{s}$; uniform field $\\Delta V=-Ed$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Electric potential energy and potential"
+        },
+        {
+          "id": "axv2war",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "6rd1jqs",
+              "text": "$V=kq/r$; superposition of potentials (scalar sum)",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "pzi7gok",
+              "text": "Potential energy of systems of charges; energy conservation problems",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "0usbg3h",
+              "text": "Equipotential surfaces are perpendicular to field lines",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Potential of point charges; equipotentials"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 6.4, 7.1–7.3"
+    },
+    {
+      "id": "tbr8xrv",
+      "lectures": [
+        {
+          "id": "74x8umu",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "hco69i2",
+              "text": "$\\vec{E}=-\\nabla V$; $E_x=-\\partial V/\\partial x$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "6z2bbgv",
+              "text": "$V$ of conducting and non-conducting spheres from $\\vec{E}$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "dol6uo9",
+              "text": "Conductors are equipotentials; connected conductors share a potential",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "ca79679",
+              "text": "Potential of a ring on its axis by scalar integration",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Relating $\\vec{E}$ and $V$; potential of spheres and rings"
+        },
+        {
+          "id": "oqf24ct",
+          "tb": "",
+          "type": "lab",
+          "notes": [
+            {
+              "id": "5c4qgow",
+              "text": "Experimental physics is iterative; new experiments come from old ones",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "loeq4wv",
+              "text": "Four types of research questions: precision, application, model testing, model building",
+              "catId": "zwnszrg"
+            },
+            {
+              "id": "r6ufawx",
+              "text": "Justify a research question from previous work (prep for project lab)",
+              "catId": "zwnszrg"
+            },
+            {
+              "id": "uutl513",
+              "text": "Bias, responsible conduct, collaboration and inclusion in physics",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Research questions; people do physics"
+        },
+        {
+          "id": "aq14c1t",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "albtokr",
+              "text": "Capacitor and capacitance $C=Q/\\Delta V$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "s7cx5qm",
+              "text": "Parallel-plate capacitor $C=\\epsilon_0A/d$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "ihovlvp",
+              "text": "Spherical and cylindrical capacitors",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "7g2r019",
+              "text": "General recipe: Gauss for $E$, integrate for $\\Delta V$, divide",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Capacitance"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 7.3–7.5, 8.1"
+    },
+    {
+      "id": "po9khhw",
+      "lectures": [
+        {
+          "id": "sqo19n9",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "5xtc14l",
+              "text": "Energy stored $U=\\frac{1}{2}C(\\Delta V)^2$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "u238k7n",
+              "text": "Energy density $u=\\frac{1}{2}\\epsilon_0E^2$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "mqgcly5",
+              "text": "Dielectrics (brief; covered in their engineering course): $C=\\kappa C_0$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "68q0yae",
+              "text": "Constant charge vs. constant voltage when geometry changes",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Energy stored in capacitors; dielectrics"
+        },
+        {
+          "id": "mob678l",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "d84z236",
+              "text": "Parallel: common $\\Delta V$, $C_{eq}=\\sum C_i$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "hwzpho2",
+              "text": "Series: common $Q$, $1/C_{eq}=\\sum 1/C_i$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "dxshb5f",
+              "text": "Reduce capacitor networks; reconnecting charged capacitors",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Capacitor combinations"
+        },
+        {
+          "id": "n5fh7dv",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "hr4ko6a",
+              "text": "Current $I=dQ/dt$; drift velocity; current density $J=nqv_d$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "ao2w7su",
+              "text": "Resistivity; $R=\\rho L/A$; Ohm's law $V=IR$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "at20b4p",
+              "text": "Power $P=IV=I^2R=V^2/R$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Current, resistance, Ohm's law and power"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 8.2–8.4, 9.1–9.5"
+    },
+    {
+      "id": "ypx6wk7",
+      "lectures": [
+        {
+          "id": "64e5e1f",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "qkr3i1e",
+              "text": "emf as work per unit charge; internal resistance and terminal voltage",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "o15o8vw",
+              "text": "Series and parallel resistors",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "bn5b94i",
+              "text": "Reduce resistor networks; find currents and power",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "emf, real batteries and resistor combinations"
+        },
+        {
+          "id": "cr60ccb",
+          "tb": "",
+          "type": "lab",
+          "notes": [
+            {
+              "id": "o633hvh",
+              "text": "Why we communicate results; know your audience",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "x3zga4l",
+              "text": "Figure best practices: scales, labels, one claim per figure, intentional colour",
+              "catId": "zwnszrg"
+            },
+            {
+              "id": "jm6ic0d",
+              "text": "Presentation strategies: message, structure, aesthetics, delivery",
+              "catId": "zwnszrg"
+            },
+            {
+              "id": "zgyyenq",
+              "text": "Critique and revise a figure from your own project-lab data",
+              "catId": "zwnszrg"
+            }
+          ],
+          "title": "Figures and presentations"
+        },
+        {
+          "id": "f0t0ncu",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "xouwmue",
+              "text": "Junction rule (charge conservation); loop rule (energy conservation)",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "f7lqfdx",
+              "text": "Set up and solve simultaneous equations for multi-loop circuits",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "lx7yexv",
+              "text": "Sign conventions for emf and resistor crossings",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Kirchhoff's rules"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 10.1–10.3"
+    },
+    {
+      "id": "diod4is",
+      "lectures": [
+        {
+          "id": "qv8tytw",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "dofysyl",
+              "text": "Capacitor behaviour at $t=0$ and $t\\to\\infty$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "2lyzruu",
+              "text": "Separation of variables for $dq/dt$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "mlp5o4f",
+              "text": "$q(t)=C\\varepsilon(1-e^{-t/RC})$; time constant $\\tau=RC$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "ko9cd3n",
+              "text": "Current $I(t)$ while charging",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "RC circuits: charging"
+        },
+        {
+          "id": "dm3uzen",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "57grzq1",
+              "text": "Discharging $q(t)=q_0e^{-t/RC}$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "2x33heb",
+              "text": "Effective resistance and $\\tau$ in more complex RC circuits",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "tdx9uwz",
+              "text": "Semi-log plot of $V_C(t)$ to extract $\\tau$ (links to linearization)",
+              "catId": "taftfqm"
+            }
+          ],
+          "title": "RC circuits: discharging and analysis"
+        },
+        {
+          "id": "29acq08",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "hmsdilz",
+              "text": "Magnets, field lines; no magnetic monopoles",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "yf0m7cq",
+              "text": "$\\vec{F}=q\\vec{v}\\times\\vec{B}$; units of $B$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "e00hiqi",
+              "text": "Cross products and right-hand rule; into/out-of-page notation",
+              "catId": "2zya7pm"
+            }
+          ],
+          "title": "Magnetic fields and forces on moving charges"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 10.5, 11.1–11.3"
+    },
+    {
+      "id": "dd0nzgq",
+      "lectures": [
+        {
+          "id": "pgpxxad",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "s2vesph",
+              "text": "Force on a current-carrying wire $\\vec{F}=I\\vec{L}\\times\\vec{B}$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "gwhqcpo",
+              "text": "Curved wires: $d\\vec{F}=I\\,d\\vec{s}\\times\\vec{B}$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "v0ruj27",
+              "text": "Torque on a current loop; $\\vec{\\mu}=NI\\vec{A}$, $\\vec{\\tau}=\\vec{\\mu}\\times\\vec{B}$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Forces and torques on currents"
+        },
+        {
+          "id": "ih1nvlw",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "82vv8mn",
+              "text": "Circular motion: $r=mv/qB$; cyclotron",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "nwf1u3z",
+              "text": "Helical motion",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "n7603ry",
+              "text": "Combined $\\vec{E}$ and $\\vec{B}$: velocity selector, mass spectrometer",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Charged particles in magnetic fields"
+        },
+        {
+          "id": "c3nf29l",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "zutw890",
+              "text": "Moving charges and currents create magnetic fields",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "190zluz",
+              "text": "Biot–Savart law $d\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{s}\\times\\hat{r}}{r^2}$",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "fxhqoae",
+              "text": "Long straight wire; arcs and loop centre",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "sq7ou6m",
+              "text": "Field on the axis of a loop; Helmholtz coils",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Sources of magnetic field: Biot–Savart law"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 11.4, 11.5, 11.7, 12.1, 12.2, 12.4"
+    },
+    {
+      "id": "z9hk1ww",
+      "lectures": [
+        {
+          "id": "8zzmh84",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "bpwygb1",
+              "text": "Force between parallel currents (attract/repel)",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "qtqe81i",
+              "text": "Ampère's law $\\oint\\vec{B}\\cdot d\\vec{s}=\\mu_0I_{enc}$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "5rvouja",
+              "text": "Sign of enclosed current from the right-hand rule",
+              "catId": "2zya7pm"
+            }
+          ],
+          "title": "Parallel wires and Ampère's law"
+        },
+        {
+          "id": "t6j6ppn",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "6e9r9xm",
+              "text": "Field inside/outside a thick wire; coaxial cable",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "feomchd",
+              "text": "Solenoid $B=\\mu_0nI$; magnetic flux through a solenoid",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "ort73f1",
+              "text": "Choose Amperian loops using symmetry",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Applying Ampère's law; solenoids"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 12.3, 12.5, 12.6"
+    },
+    {
+      "id": "88fq6df",
+      "lectures": [
+        {
+          "id": "176o1u6",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "kcxr815",
+              "text": "Magnetic flux $\\Phi_B=\\int\\vec{B}\\cdot d\\vec{A}$; Gauss's law for magnetism",
+              "catId": "2zya7pm"
+            },
+            {
+              "id": "y5rjjd0",
+              "text": "Induction: emf only when flux changes (callback to Lab 3)",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "exvqe05",
+              "text": "Faraday's law $\\varepsilon=-N\\,d\\Phi_B/dt$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "6cb7yoe",
+              "text": "Lenz's law: direction of the induced current",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "Faraday's and Lenz's laws"
+        },
+        {
+          "id": "00ohilv",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "f47nl53",
+              "text": "Motional emf $\\varepsilon=B\\ell v$; force and power on a moving rod",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "93e3qye",
+              "text": "Self-induction opposes changes in current",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "gueggx7",
+              "text": "Inductance $L=N\\Phi_B/I$; long solenoid; $\\varepsilon=-L\\,dI/dt$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Motional emf and self-inductance"
+        },
+        {
+          "id": "9um9roc",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "ytckowr",
+              "text": "Current growth and decay; $\\tau=L/R$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "op4b1hu",
+              "text": "Energy stored $U=\\frac{1}{2}LI^2$",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "7hm6jet",
+              "text": "Energy density $u_B=B^2/2\\mu_0$",
+              "catId": "5j1y7ma"
+            }
+          ],
+          "title": "RL circuits and energy in magnetic fields"
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 13.1–13.3, 14.2–14.4"
+    },
+    {
+      "id": "3abvr6s",
+      "lectures": [
+        {
+          "id": "k48mstm",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "b767zwa",
+              "text": "Same math, different element: compare $\\tau=RC$ and $\\tau=L/R$",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "dsbnyei",
+              "text": "Energy stored in $\\vec{E}$ vs. $\\vec{B}$ fields",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "5qttxef",
+              "text": "Behaviour at $t=0$ and $t\\to\\infty$ for both circuits",
+              "catId": "ow2gtr4"
+            },
+            {
+              "id": "30lgj12",
+              "text": "Linearize RC and RL data to extract $\\tau$",
+              "catId": "taftfqm"
+            }
+          ],
+          "title": "RC and RL circuits side by side"
+        },
+        {
+          "id": "6n73i1g",
+          "tb": "",
+          "type": "lecture",
+          "notes": [
+            {
+              "id": "hs9geo4",
+              "text": "Displacement current completes Ampère's law",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "m6z4e68",
+              "text": "The four Maxwell equations as a summary of the course",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "93cz12d",
+              "text": "Changing E and B fields sustain each other: EM waves",
+              "catId": "5j1y7ma"
+            },
+            {
+              "id": "2q3p0cw",
+              "text": "Wave speed $c=1/\\sqrt{\\mu_0\\epsilon_0}$",
+              "catId": "ow2gtr4"
+            }
+          ],
+          "title": "Maxwell's equations and EM waves",
+          "onlineAll": true
+        }
+      ],
+      "prelecture": "",
+      "readings": "OpenStax Vol. 2: 16.1"
+    }
+  ],
+  "preday": 0,
+  "noClass": [
+    {
+      "id": "pxol0ga",
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "reason": "Mid-term recess"
+    },
+    {
+      "id": "j13j56j",
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "reason": "Good Friday"
+    }
+  ],
+  "labLabel": "Lab Skills",
+  "labSkips": [],
+  "labStart": "2027-01-11",
+  "midterms": [
+    {
+      "id": "g0aa3io",
+      "end": "20:40",
+      "date": "2027-02-04",
+      "label": "Midterm 1",
+      "start": "19:00"
+    },
+    {
+      "id": "vlrg0dc",
+      "end": "20:40",
+      "date": "2027-03-09",
+      "label": "Midterm 2",
+      "start": "19:00"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hxt2ee1",
+      "len": 50,
+      "days": [
+        2,
+        3,
+        5
+      ],
+      "name": "C01",
+      "room": "BSB 147",
+      "time": "09:30",
+      "instructor": "Corrigan"
+    },
+    {
+      "id": "ehnt2fz",
+      "len": 50,
+      "days": [
+        1,
+        3,
+        4
+      ],
+      "name": "C02",
+      "room": "BSB 147",
+      "time": "12:30",
+      "instructor": "Shi"
+    },
+    {
+      "id": "y48cmgc",
+      "len": 50,
+      "days": [
+        2,
+        3,
+        5
+      ],
+      "name": "C03",
+      "room": "BSB 147",
+      "time": "15:30",
+      "instructor": "Shaaran"
+    },
+    {
+      "id": "p16uhsc",
+      "len": 50,
+      "days": [
+        2,
+        4,
+        5
+      ],
+      "name": "C04",
+      "room": "BSB 147",
+      "time": "11:30",
+      "instructor": "Corrigan"
+    }
+  ],
+  "tutSkips": [],
+  "tutStart": "2027-01-18",
+  "tutMissed": [
+    {
+      "id": "gfnomk1",
+      "date": "2027-03-26",
+      "reason": "Good Friday (no make-up)"
+    }
+  ],
+  "categories": [
+    {
+      "bg": "#FFF1B8",
+      "id": "5j1y7ma",
+      "edge": "#E3B31C",
+      "name": "Concept / Idea"
+    },
+    {
+      "bg": "#FAD2DC",
+      "id": "2zya7pm",
+      "edge": "#D55278",
+      "name": "Math Skill"
+    },
+    {
+      "bg": "#CFE5FA",
+      "id": "ow2gtr4",
+      "edge": "#4889CC",
+      "name": "Physics Skill"
+    },
+    {
+      "bg": "#DCEFC7",
+      "id": "zwnszrg",
+      "edge": "#6FA84B",
+      "name": "Lab Skills"
+    },
+    {
+      "bg": "#FCDFC0",
+      "id": "taftfqm",
+      "edge": "#D98A3D",
+      "name": "Statistical Tools"
+    }
+  ],
+  "courseTitle": "PHYSICS 1E03 — Waves, Electricity and Magnetic Fields (W27)",
+  "labDayStart": {},
+  "tutDayStart": {},
+  "bandFirstPar": "odd",
+  "labUseNoClass": true,
+  "tutUseNoClass": true,
+  "ui": {
+    "view": "calendar",
+    "calSection": "all",
+    "compact": false
   }
- },
- "labs": [
-  {
-   "id": "q6936in",
-   "name": "Lab 1 (Exploring Circuits pt. 1)",
-   "start": "2027-01-11",
-   "weeks": 2
-  },
-  {
-   "id": "3ccu2er",
-   "name": "Lab 2 (Exploring Circuits pt. 2)",
-   "start": "2027-01-25",
-   "weeks": 2
-  },
-  {
-   "id": "1qfjgy0",
-   "name": "Lab 3 (Dropping Magnets)",
-   "start": "2027-02-08",
-   "weeks": 2
-  },
-  {
-   "id": "qmzp1pg",
-   "name": "Lab 4 (Project Lab pt. 1)",
-   "start": "2027-03-01",
-   "weeks": 2
-  },
-  {
-   "id": "otx88tz",
-   "name": "Lab 5 (Project Lab pt. 2)",
-   "start": "2027-03-15",
-   "weeks": 2
-  }
- ],
- "term": {
-  "start": "2027-01-04",
-  "end": "2027-04-07"
- },
- "tuts": [
-  {
-   "id": "g2d5d7y",
-   "name": "Tutorial 1 (Propagation of Uncertainty & Pre-Survey)",
-   "start": "2027-01-11",
-   "weeks": 2
-  },
-  {
-   "id": "g1lmesr",
-   "name": "Tutorial 2 (Linearization of Data)",
-   "start": "2027-01-25",
-   "weeks": 2
-  },
-  {
-   "id": "bz4eudp",
-   "name": "Tutorial 3 (Model Building)",
-   "start": "2027-02-08",
-   "weeks": 2
-  },
-  {
-   "id": "o22k23i",
-   "name": "Tutorial 4 (Writing Project Lab Research Proposal)",
-   "start": "2027-03-01",
-   "weeks": 2
-  },
-  {
-   "id": "db9xwyh",
-   "name": "Tutorial 5 (Post Survey)",
-   "weeks": 2,
-   "start": "2027-03-15"
-  }
- ],
- "skips": [
-  {
-   "id": "6g37kn6",
-   "secId": "hxt2ee1",
-   "date": "2027-04-07",
-   "reason": "Cancelled: online class for all sections"
-  },
-  {
-   "id": "49dnuaa",
-   "secId": "ehnt2fz",
-   "date": "2027-04-07",
-   "reason": "Cancelled: online class for all sections"
-  },
-  {
-   "id": "3qdyk3u",
-   "secId": "y48cmgc",
-   "date": "2027-04-07",
-   "reason": "Cancelled: online class for all sections"
-  }
- ],
- "weeks": [
-  {
-   "id": "vmjgei9",
-   "lectures": [
-    {
-     "id": "1gzwe3k",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "81iopx5",
-       "text": "Course outline, grading, norms; collaborative and active class",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "mxo3lc5",
-       "text": "Properties of charge: quantized, conserved; conductors vs. insulators",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "j30mb83",
-       "text": "Coulomb's law $\\vec{F}=k\\frac{q_1q_2}{r^2}\\hat{r}$; superposition of forces",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Course intro; electric charge and Coulomb's law"
-    },
-    {
-     "id": "n8lgqks",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "faubqs7",
-       "text": "Field as the mediator of the electric force; $\\vec{F}=q\\vec{E}$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "9hmsyuo",
-       "text": "Field of a point charge",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "ow5hsy3",
-       "text": "Superposition of fields from several point charges (vector addition)",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "x5r4vad",
-       "text": "Sketch field lines; line density represents field strength",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "The electric field"
-    },
-    {
-     "id": "j2eosbx",
-     "tb": "",
-     "type": "lab",
-     "notes": [
-      {
-       "id": "ini6vwv",
-       "text": "Course AI policy: what is allowed, how to disclose it, why it matters",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "s4mzeop",
-       "text": "Research integrity: honest reporting of data and uncertainty",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "tt0ua9k",
-       "text": "Add uncorrelated uncertainties in quadrature; rules for sums, products, powers",
-       "catId": "taftfqm"
-      },
-      {
-       "id": "g503yz7",
-       "text": "General rule $\\delta R=\\sqrt{\\sum(\\frac{\\partial R}{\\partial x_i}\\delta x_i)^2}$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "btdcmmg",
-       "text": "Propagate uncertainty in Python; e.g. $R=V/I$ for Lab 1",
-       "catId": "zwnszrg"
-      }
-     ],
-     "title": "AI policy and research integrity; propagation of uncertainty"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 5.1–5.4"
-  },
-  {
-   "id": "y9703a2",
-   "lectures": [
-    {
-     "id": "rn9vgnd",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "kjxkf5r",
-       "text": "Uniform field between parallel plates",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "onrbbpj",
-       "text": "Motion of a charged particle in a uniform field (kinematics review)",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "772o4kq",
-       "text": "Deflection problems: time between plates, vertical acceleration, required field",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "70ac3dy",
-       "text": "Aside: dipole field on its axes; torque but no net force in a uniform field",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Charges in uniform electric fields"
-    },
-    {
-     "id": "e4rnb1g",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "snvovoa",
-       "text": "Treat an extended object as many point charges $dq$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "oic854j",
-       "text": "Linear charge density $\\lambda$; $dq=\\lambda\\,dx$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "jy1mpvg",
-       "text": "7-step procedure: coordinates, $dq$, change of variables, limits, direction, integrate",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "quzu51n",
-       "text": "Field on the axis of a uniformly charged rod",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Fields of continuous charge distributions"
-    },
-    {
-     "id": "s2smpec",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "dqibco3",
-       "text": "Use symmetry to identify cancelling components",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "6o5stpe",
-       "text": "Integrate vector components separately",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "51xpidn",
-       "text": "Field of a semicircle at its centre, including non-uniform $\\lambda(\\theta)$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Continuous distributions in 2D and 3D"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 5.5, 5.7"
-  },
-  {
-   "id": "pwk47dv",
-   "lectures": [
-    {
-     "id": "m130cur",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "omwh8i1",
-       "text": "Field of a ring on its axis (guided, in groups)",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "6a5jxhz",
-       "text": "Thin arc of arbitrary angle (students lead the 7 steps)",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "3mlqfa2",
-       "text": "Disk result by extension; limiting cases as checks",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "v5bw5dk",
-       "text": "Check answers with units and limits ($x\\gg R$ gives a point charge)",
-       "catId": "2zya7pm"
-      }
-     ],
-     "title": "Continuous distributions: practice"
-    },
-    {
-     "id": "y0ol78i",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "hxxgxvo",
-       "text": "Flux as the number of field lines through a surface",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "c919336",
-       "text": "Area vector $\\vec{A}$; $\\Phi_E=\\vec{E}\\cdot\\vec{A}$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "wcyidiu",
-       "text": "General flux $\\Phi_E=\\int\\vec{E}\\cdot d\\vec{A}$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "6jcwywn",
-       "text": "Flux through tilted surfaces and faces of a closed surface",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Electric flux"
-    },
-    {
-     "id": "ljs1shq",
-     "tb": "",
-     "type": "lab",
-     "notes": [
-      {
-       "id": "i2zk4oq",
-       "text": "Why linearize: identify power-law vs. exponential relationships",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "q8ew87f",
-       "text": "Log-log plots for $y=Ax^B$; semi-log plots for $y=Ae^{Bx}$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "lj4268j",
-       "text": "Relate slope and intercept to model parameters",
-       "catId": "taftfqm"
-      },
-      {
-       "id": "mi11ate",
-       "text": "Propagate uncertainty into $\\ln y$: $\\delta(\\ln y)=\\delta y/y$",
-       "catId": "taftfqm"
-      },
-      {
-       "id": "fz78n3x",
-       "text": "Prep for Lab 2: LED and thermistor data; plan data spacing",
-       "catId": "zwnszrg"
-      }
-     ],
-     "title": "Linearization"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 5.5, 6.1"
-  },
-  {
-   "id": "j8nf5kd",
-   "lectures": [
-    {
-     "id": "lkoslro",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "1o9orwr",
-       "text": "Net flux out of a closed surface depends only on enclosed charge",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "nyfxxju",
-       "text": "Flux of a point charge through a sphere",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "x7m7tlu",
-       "text": "$\\oint\\vec{E}\\cdot d\\vec{A}=Q_{enc}/\\epsilon_0$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "0t6ggvm",
-       "text": "Find enclosed charge from fluxes, and vice versa",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Gauss's law"
-    },
-    {
-     "id": "vo5l46v",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "ms96lmt",
-       "text": "5-step method for symmetric charge distributions",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "mgvhmj9",
-       "text": "Uniformly charged sphere, inside and outside",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "gztbc13",
-       "text": "Hollow spherical shell: $E=0$ inside",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "8finc1k",
-       "text": "Enclosed charge from volume charge density $\\rho$",
-       "catId": "2zya7pm"
-      }
-     ],
-     "title": "Gauss's law: spherical symmetry"
-    },
-    {
-     "id": "fzh3o16",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "w5ov9vc",
-       "text": "Infinite line charge and cylindrical shells",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "b36ayv5",
-       "text": "Infinite sheet of charge",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "s4k2mld",
-       "text": "Choose a Gaussian surface to match the symmetry",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Gauss's law: cylindrical and planar symmetry"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 6.2, 6.3"
-  },
-  {
-   "id": "z8vab05",
-   "lectures": [
-    {
-     "id": "01mzsrl",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "kneoiz6",
-       "text": "$E=0$ inside a conductor in equilibrium",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "stipre3",
-       "text": "Excess charge resides on the surface; $\\vec{E}$ normal at the surface",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "a5u2ks1",
-       "text": "Charges induced on concentric conducting spheres and shells",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Conductors in electrostatic equilibrium"
-    },
-    {
-     "id": "3h4cgcd",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "9fghtxn",
-       "text": "Electrostatic force is conservative; potential energy $U$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "f3hawnl",
-       "text": "Potential $V=U/q$ and potential difference",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "51s9ifr",
-       "text": "$\\Delta V=-\\int\\vec{E}\\cdot d\\vec{s}$; uniform field $\\Delta V=-Ed$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Electric potential energy and potential"
-    },
-    {
-     "id": "axv2war",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "6rd1jqs",
-       "text": "$V=kq/r$; superposition of potentials (scalar sum)",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "pzi7gok",
-       "text": "Potential energy of systems of charges; energy conservation problems",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "0usbg3h",
-       "text": "Equipotential surfaces are perpendicular to field lines",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Potential of point charges; equipotentials"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 6.4, 7.1–7.3"
-  },
-  {
-   "id": "tbr8xrv",
-   "lectures": [
-    {
-     "id": "74x8umu",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "hco69i2",
-       "text": "$\\vec{E}=-\\nabla V$; $E_x=-\\partial V/\\partial x$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "6z2bbgv",
-       "text": "$V$ of conducting and non-conducting spheres from $\\vec{E}$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "dol6uo9",
-       "text": "Conductors are equipotentials; connected conductors share a potential",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "ca79679",
-       "text": "Potential of a ring on its axis by scalar integration",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Relating $\\vec{E}$ and $V$; potential of spheres and rings"
-    },
-    {
-     "id": "oqf24ct",
-     "tb": "",
-     "type": "lab",
-     "notes": [
-      {
-       "id": "5c4qgow",
-       "text": "Experimental physics is iterative; new experiments come from old ones",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "loeq4wv",
-       "text": "Four types of research questions: precision, application, model testing, model building",
-       "catId": "zwnszrg"
-      },
-      {
-       "id": "r6ufawx",
-       "text": "Justify a research question from previous work (prep for project lab)",
-       "catId": "zwnszrg"
-      },
-      {
-       "id": "uutl513",
-       "text": "Bias, responsible conduct, collaboration and inclusion in physics",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Research questions; people do physics"
-    },
-    {
-     "id": "aq14c1t",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "albtokr",
-       "text": "Capacitor and capacitance $C=Q/\\Delta V$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "s7cx5qm",
-       "text": "Parallel-plate capacitor $C=\\epsilon_0A/d$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "ihovlvp",
-       "text": "Spherical and cylindrical capacitors",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "7g2r019",
-       "text": "General recipe: Gauss for $E$, integrate for $\\Delta V$, divide",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Capacitance"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 7.3–7.5, 8.1"
-  },
-  {
-   "id": "po9khhw",
-   "lectures": [
-    {
-     "id": "sqo19n9",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "5xtc14l",
-       "text": "Energy stored $U=\\frac{1}{2}C(\\Delta V)^2$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "u238k7n",
-       "text": "Energy density $u=\\frac{1}{2}\\epsilon_0E^2$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "mqgcly5",
-       "text": "Dielectrics (brief; covered in their engineering course): $C=\\kappa C_0$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "68q0yae",
-       "text": "Constant charge vs. constant voltage when geometry changes",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Energy stored in capacitors; dielectrics"
-    },
-    {
-     "id": "mob678l",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "d84z236",
-       "text": "Parallel: common $\\Delta V$, $C_{eq}=\\sum C_i$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "hwzpho2",
-       "text": "Series: common $Q$, $1/C_{eq}=\\sum 1/C_i$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "dxshb5f",
-       "text": "Reduce capacitor networks; reconnecting charged capacitors",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Capacitor combinations"
-    },
-    {
-     "id": "n5fh7dv",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "hr4ko6a",
-       "text": "Current $I=dQ/dt$; drift velocity; current density $J=nqv_d$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "ao2w7su",
-       "text": "Resistivity; $R=\\rho L/A$; Ohm's law $V=IR$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "at20b4p",
-       "text": "Power $P=IV=I^2R=V^2/R$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Current, resistance, Ohm's law and power"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 8.2–8.4, 9.1–9.5"
-  },
-  {
-   "id": "ypx6wk7",
-   "lectures": [
-    {
-     "id": "64e5e1f",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "qkr3i1e",
-       "text": "emf as work per unit charge; internal resistance and terminal voltage",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "o15o8vw",
-       "text": "Series and parallel resistors",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "bn5b94i",
-       "text": "Reduce resistor networks; find currents and power",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "emf, real batteries and resistor combinations"
-    },
-    {
-     "id": "cr60ccb",
-     "tb": "",
-     "type": "lab",
-     "notes": [
-      {
-       "id": "o633hvh",
-       "text": "Why we communicate results; know your audience",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "x3zga4l",
-       "text": "Figure best practices: scales, labels, one claim per figure, intentional colour",
-       "catId": "zwnszrg"
-      },
-      {
-       "id": "jm6ic0d",
-       "text": "Presentation strategies: message, structure, aesthetics, delivery",
-       "catId": "zwnszrg"
-      },
-      {
-       "id": "zgyyenq",
-       "text": "Critique and revise a figure from your own project-lab data",
-       "catId": "zwnszrg"
-      }
-     ],
-     "title": "Figures and presentations"
-    },
-    {
-     "id": "f0t0ncu",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "xouwmue",
-       "text": "Junction rule (charge conservation); loop rule (energy conservation)",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "f7lqfdx",
-       "text": "Set up and solve simultaneous equations for multi-loop circuits",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "lx7yexv",
-       "text": "Sign conventions for emf and resistor crossings",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Kirchhoff's rules"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 10.1–10.3"
-  },
-  {
-   "id": "diod4is",
-   "lectures": [
-    {
-     "id": "qv8tytw",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "dofysyl",
-       "text": "Capacitor behaviour at $t=0$ and $t\\to\\infty$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "2lyzruu",
-       "text": "Separation of variables for $dq/dt$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "mlp5o4f",
-       "text": "$q(t)=C\\varepsilon(1-e^{-t/RC})$; time constant $\\tau=RC$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "ko9cd3n",
-       "text": "Current $I(t)$ while charging",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "RC circuits: charging"
-    },
-    {
-     "id": "dm3uzen",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "57grzq1",
-       "text": "Discharging $q(t)=q_0e^{-t/RC}$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "2x33heb",
-       "text": "Effective resistance and $\\tau$ in more complex RC circuits",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "tdx9uwz",
-       "text": "Semi-log plot of $V_C(t)$ to extract $\\tau$ (links to linearization)",
-       "catId": "taftfqm"
-      }
-     ],
-     "title": "RC circuits: discharging and analysis"
-    },
-    {
-     "id": "29acq08",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "hmsdilz",
-       "text": "Magnets, field lines; no magnetic monopoles",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "yf0m7cq",
-       "text": "$\\vec{F}=q\\vec{v}\\times\\vec{B}$; units of $B$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "e00hiqi",
-       "text": "Cross products and right-hand rule; into/out-of-page notation",
-       "catId": "2zya7pm"
-      }
-     ],
-     "title": "Magnetic fields and forces on moving charges"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 10.5, 11.1–11.3"
-  },
-  {
-   "id": "dd0nzgq",
-   "lectures": [
-    {
-     "id": "pgpxxad",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "s2vesph",
-       "text": "Force on a current-carrying wire $\\vec{F}=I\\vec{L}\\times\\vec{B}$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "gwhqcpo",
-       "text": "Curved wires: $d\\vec{F}=I\\,d\\vec{s}\\times\\vec{B}$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "v0ruj27",
-       "text": "Torque on a current loop; $\\vec{\\mu}=NI\\vec{A}$, $\\vec{\\tau}=\\vec{\\mu}\\times\\vec{B}$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Forces and torques on currents"
-    },
-    {
-     "id": "ih1nvlw",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "82vv8mn",
-       "text": "Circular motion: $r=mv/qB$; cyclotron",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "nwf1u3z",
-       "text": "Helical motion",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "n7603ry",
-       "text": "Combined $\\vec{E}$ and $\\vec{B}$: velocity selector, mass spectrometer",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Charged particles in magnetic fields"
-    },
-    {
-     "id": "c3nf29l",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "zutw890",
-       "text": "Moving charges and currents create magnetic fields",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "190zluz",
-       "text": "Biot–Savart law $d\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{s}\\times\\hat{r}}{r^2}$",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "fxhqoae",
-       "text": "Long straight wire; arcs and loop centre",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "sq7ou6m",
-       "text": "Field on the axis of a loop; Helmholtz coils",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Sources of magnetic field: Biot–Savart law"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 11.4, 11.5, 11.7, 12.1, 12.2, 12.4"
-  },
-  {
-   "id": "z9hk1ww",
-   "lectures": [
-    {
-     "id": "8zzmh84",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "bpwygb1",
-       "text": "Force between parallel currents (attract/repel)",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "qtqe81i",
-       "text": "Ampère's law $\\oint\\vec{B}\\cdot d\\vec{s}=\\mu_0I_{enc}$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "5rvouja",
-       "text": "Sign of enclosed current from the right-hand rule",
-       "catId": "2zya7pm"
-      }
-     ],
-     "title": "Parallel wires and Ampère's law"
-    },
-    {
-     "id": "t6j6ppn",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "6e9r9xm",
-       "text": "Field inside/outside a thick wire; coaxial cable",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "feomchd",
-       "text": "Solenoid $B=\\mu_0nI$; magnetic flux through a solenoid",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "ort73f1",
-       "text": "Choose Amperian loops using symmetry",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Applying Ampère's law; solenoids"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 12.3, 12.5, 12.6"
-  },
-  {
-   "id": "88fq6df",
-   "lectures": [
-    {
-     "id": "176o1u6",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "kcxr815",
-       "text": "Magnetic flux $\\Phi_B=\\int\\vec{B}\\cdot d\\vec{A}$; Gauss's law for magnetism",
-       "catId": "2zya7pm"
-      },
-      {
-       "id": "y5rjjd0",
-       "text": "Induction: emf only when flux changes (callback to Lab 3)",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "exvqe05",
-       "text": "Faraday's law $\\varepsilon=-N\\,d\\Phi_B/dt$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "6cb7yoe",
-       "text": "Lenz's law: direction of the induced current",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "Faraday's and Lenz's laws"
-    },
-    {
-     "id": "00ohilv",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "f47nl53",
-       "text": "Motional emf $\\varepsilon=B\\ell v$; force and power on a moving rod",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "93e3qye",
-       "text": "Self-induction opposes changes in current",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "gueggx7",
-       "text": "Inductance $L=N\\Phi_B/I$; long solenoid; $\\varepsilon=-L\\,dI/dt$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Motional emf and self-inductance"
-    },
-    {
-     "id": "9um9roc",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "ytckowr",
-       "text": "Current growth and decay; $\\tau=L/R$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "op4b1hu",
-       "text": "Energy stored $U=\\frac{1}{2}LI^2$",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "7hm6jet",
-       "text": "Energy density $u_B=B^2/2\\mu_0$",
-       "catId": "5j1y7ma"
-      }
-     ],
-     "title": "RL circuits and energy in magnetic fields"
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 13.1–13.3, 14.2–14.4"
-  },
-  {
-   "id": "3abvr6s",
-   "lectures": [
-    {
-     "id": "k48mstm",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "b767zwa",
-       "text": "Same math, different element: compare $\\tau=RC$ and $\\tau=L/R$",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "dsbnyei",
-       "text": "Energy stored in $\\vec{E}$ vs. $\\vec{B}$ fields",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "5qttxef",
-       "text": "Behaviour at $t=0$ and $t\\to\\infty$ for both circuits",
-       "catId": "ow2gtr4"
-      },
-      {
-       "id": "30lgj12",
-       "text": "Linearize RC and RL data to extract $\\tau$",
-       "catId": "taftfqm"
-      }
-     ],
-     "title": "RC and RL circuits side by side"
-    },
-    {
-     "id": "6n73i1g",
-     "tb": "",
-     "type": "lecture",
-     "notes": [
-      {
-       "id": "hs9geo4",
-       "text": "Displacement current completes Ampère's law",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "m6z4e68",
-       "text": "The four Maxwell equations as a summary of the course",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "93cz12d",
-       "text": "Changing E and B fields sustain each other: EM waves",
-       "catId": "5j1y7ma"
-      },
-      {
-       "id": "2q3p0cw",
-       "text": "Wave speed $c=1/\\sqrt{\\mu_0\\epsilon_0}$",
-       "catId": "ow2gtr4"
-      }
-     ],
-     "title": "Maxwell's equations and EM waves",
-     "onlineAll": true
-    }
-   ],
-   "prelecture": "",
-   "readings": "OpenStax Vol. 2: 16.1"
-  }
- ],
- "preday": 0,
- "noClass": [
-  {
-   "id": "pxol0ga",
-   "start": "2027-02-15",
-   "end": "2027-02-21",
-   "reason": "Mid-term recess"
-  },
-  {
-   "id": "j13j56j",
-   "start": "2027-03-26",
-   "end": "2027-03-26",
-   "reason": "Good Friday"
-  }
- ],
- "labLabel": "Lab Skills",
- "labSkips": [],
- "labStart": "2027-01-11",
- "midterms": [
-  {
-   "id": "g0aa3io",
-   "end": "20:40",
-   "date": "2027-02-04",
-   "label": "Midterm 1",
-   "start": "19:00"
-  },
-  {
-   "id": "vlrg0dc",
-   "end": "20:40",
-   "date": "2027-03-09",
-   "label": "Midterm 2",
-   "start": "19:00"
-  }
- ],
- "sections": [
-  {
-   "id": "hxt2ee1",
-   "len": 50,
-   "days": [
-    2,
-    3,
-    5
-   ],
-   "name": "C01",
-   "room": "BSB 147",
-   "time": "09:30",
-   "instructor": "Corrigan"
-  },
-  {
-   "id": "ehnt2fz",
-   "len": 50,
-   "days": [
-    1,
-    3,
-    4
-   ],
-   "name": "C02",
-   "room": "BSB 147",
-   "time": "12:30",
-   "instructor": "Shi"
-  },
-  {
-   "id": "y48cmgc",
-   "len": 50,
-   "days": [
-    2,
-    3,
-    5
-   ],
-   "name": "C03",
-   "room": "BSB 147",
-   "time": "15:30",
-   "instructor": "Shaaran"
-  },
-  {
-   "id": "p16uhsc",
-   "len": 50,
-   "days": [
-    2,
-    4,
-    5
-   ],
-   "name": "C04",
-   "room": "BSB 147",
-   "time": "11:30",
-   "instructor": "Corrigan"
-  }
- ],
- "tutSkips": [],
- "tutStart": "2027-01-11",
- "tutMissed": [],
- "categories": [
-  {
-   "bg": "#FFF1B8",
-   "id": "5j1y7ma",
-   "edge": "#E3B31C",
-   "name": "Concept / Idea"
-  },
-  {
-   "bg": "#FAD2DC",
-   "id": "2zya7pm",
-   "edge": "#D55278",
-   "name": "Math Skill"
-  },
-  {
-   "bg": "#CFE5FA",
-   "id": "ow2gtr4",
-   "edge": "#4889CC",
-   "name": "Physics Skill"
-  },
-  {
-   "bg": "#DCEFC7",
-   "id": "zwnszrg",
-   "edge": "#6FA84B",
-   "name": "Lab Skills"
-  },
-  {
-   "bg": "#FCDFC0",
-   "id": "taftfqm",
-   "edge": "#D98A3D",
-   "name": "Statistical Tools"
-  }
- ],
- "courseTitle": "PHYSICS 1E03 — Waves, Electricity and Magnetic Fields (W27)",
- "labDayStart": {},
- "tutDayStart": {},
- "bandFirstPar": "odd",
- "labUseNoClass": true,
- "tutUseNoClass": true,
- "ui": {
-  "view": "calendar",
-  "calSection": "all",
-  "compact": false
- }
 }
