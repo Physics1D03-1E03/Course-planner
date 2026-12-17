@@ -80,7 +80,8 @@
   .sess .sl{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:3px;}
   .sess .sn{font-size:11.5px; color:var(--muted); margin-top:3px; white-space:pre-wrap; overflow-wrap:anywhere;}
   .s-class{background:#c2e0f4; border-color:#4889CC;}
-  .s-wp{background:rgba(191,237,210,.45); border:1.5px dashed #6FBF8F!important; border-left:4px dashed #3FA06A!important;}
+  .s-wp{background:rgba(191,237,210,.28); border-color:#3FA06A;}
+  .sess.s-wp, .pl-sess.s-wp{border-top:1.5px dotted #6FBF8F; border-right:1.5px dotted #6FBF8F; border-bottom:1.5px dotted #6FBF8F;}
   .s-wpin{background:#eccafa; border-color:#9B59C0;}
   .s-pres{background:#fbeeb8; border-color:#D1A91E;}
   .s-off{background:#e3e7eb; border-color:#9AA5B1; color:var(--muted);}
@@ -102,7 +103,7 @@
   .pl-col{padding:12px 15px 14px; min-width:0;}
   .pl-col + .pl-col{border-left:1px solid var(--line-soft);}
   .col-h{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:8px;}
-  .pl-sess{border-left:5px solid; border-radius:4px; padding:8px 10px; margin-bottom:8px;}
+  .pl-sess{border-left-width:5px; border-left-style:solid; border-radius:4px; padding:8px 10px; margin-bottom:8px;}
   .pl-sess .top{display:flex; gap:8px; align-items:center; margin-bottom:6px;}
   .pl-sess .dl{font-family:var(--mono); font-size:12.5px; font-weight:700; color:var(--slate); text-transform:uppercase; min-width:86px;}
   .pl-sess select{font:inherit; font-size:12.5px; padding:4px 6px; border:1px solid rgba(0,0,0,.18); border-radius:4px; background:rgba(255,255,255,.75); margin-left:auto; max-width:60%;}
@@ -267,7 +268,7 @@ const COURSES=[
 const SESSION_TYPES=[
   {id:"class", label:"Class", short:"Class", cls:"s-class", color:"#c2e0f4"},
   {id:"wp",    label:"Work period (no class)", short:"Work period", cls:"s-wp", color:"#bfedd2"},
-  {id:"wpin",  label:"Work period in class (instructor/TA support)", short:"Work period · in class", cls:"s-wpin", color:"#eccafa"},
+  {id:"wpin",  label:"Work period in class (instructor/TA support)", short:"Work period • TA/Instructor support", cls:"s-wpin", color:"#eccafa"},
   {id:"pres",  label:"Presentations", short:"Presentations", cls:"s-pres", color:"#fbeeb8"},
   {id:"off",   label:"No class", short:"No class", cls:"s-off", color:"#ced4d9"}
 ];
@@ -596,7 +597,7 @@ const inClass=x=>(x.venues||[]).includes("inclass");
 function typeTag(id){const t=iType(id); return `<span class="tt" style="background:${t.bg};border-color:${t.color};color:${t.ink}">${esc(t.label)}</span>`;}
 function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime:""; }
 function legendHTML(){
-  const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}${t.id==="wp"?";opacity:.6;border:1.5px dashed #3FA06A":""}"></i>${esc(t.label)}</span>`).join("");
+  const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}${t.id==="wp"?";opacity:.5;border:1.5px dotted #3FA06A":""}"></i>${esc(t.label)}</span>`).join("");
   const v=VENUES.filter(x=>x.id!=="none").map(x=>venueHTML(x.id)).join("");
   return `<span class="lbl">Classes</span>${s}<span class="gap"></span><span class="lbl">Submit on</span>${v}`;
 }
