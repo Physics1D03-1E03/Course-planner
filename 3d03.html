@@ -47,48 +47,53 @@
   /* type tags */
   .tt{font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:1.5px 6px; border-radius:3px; border:1px solid; display:inline-block; white-space:nowrap;}
 
-  /* ===== weekly agenda ===== */
-  .wk{background:var(--paper); border:1.5px solid var(--slate); border-radius:6px; box-shadow:var(--off); margin-bottom:18px; overflow:hidden; scroll-margin-top:120px;}
+  /* ===== weekly agenda: one 7-day calendar per week ===== */
+  .wk{background:var(--paper); border:1.5px solid var(--slate); border-radius:6px; box-shadow:var(--off); margin-bottom:18px; overflow:hidden; scroll-margin-top:var(--stick,130px);}
   .wk.now{border-color:var(--accent); box-shadow:3px 3px 0 rgba(224,102,46,.25);}
-  .wk-head{display:flex; align-items:center; gap:11px; padding:10px 15px; border-bottom:1.5px solid var(--line); background:#F1F5F8; flex-wrap:wrap;}
+  .wk-head{display:flex; align-items:center; gap:11px; padding:9px 14px; border-bottom:1.5px solid var(--line); background:#F1F5F8; flex-wrap:wrap;}
   .wbadge{font-family:var(--mono); font-weight:700; font-size:13px; color:#fff; background:var(--slate); padding:2px 10px; border-radius:3px;}
   .wk.now .wbadge{background:var(--accent);}
   .wdates{font-family:var(--mono); font-weight:600; font-size:13.5px;}
   .wnote{font-size:12.5px; color:var(--muted);}
   .wnow{margin-left:auto; font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent);}
-  .wk-body{display:grid; grid-template-columns:1fr 1fr; gap:0;}
-  .wk-col{padding:12px 15px 14px;}
-  .wk-col + .wk-col{border-left:1px solid var(--line-soft);}
-  .col-h{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:8px;}
-  .wk.break .wk-body{display:block; background:repeating-linear-gradient(45deg,#e4e8ec,#e4e8ec 10px,#eef1f4 10px,#eef1f4 20px);}
-  .wk.break .wk-col{border:none;}
-  .break-msg{font-weight:600; color:#48545f;}
-  @media(max-width:760px){ .wk-body{grid-template-columns:1fr;} .wk-col + .wk-col{border-left:none; border-top:1px solid var(--line-soft);} main{padding:14px;} }
+  .wgrid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr));}
+  .dcell{border-right:1px solid var(--line-soft); padding:7px 7px 9px; min-height:120px; position:relative; min-width:0;}
+  .dcell:last-child{border-right:none;}
+  .dcell.wkend{background:#FAFBFC;}
+  .dcell.off{background:repeating-linear-gradient(45deg,#e4e8ec,#e4e8ec 9px,#eef1f4 9px,#eef1f4 18px);}
+  .dcell.out{background:#F4F6F8;}
+  .dcell.today{box-shadow:inset 0 4px 0 var(--accent); background:#FDF4EE;}
+  .dlab{font-family:var(--mono); font-size:12px; margin-bottom:6px; display:flex; gap:6px; align-items:baseline;}
+  .dlab .dw{font-weight:800; color:var(--slate); text-transform:uppercase; letter-spacing:.04em;}
+  .dlab b{font-weight:600;}
+  .offlab{font-size:12px; font-weight:600; color:#48545f; margin-bottom:6px;}
+  @media(max-width:820px){
+    .wgrid{grid-template-columns:1fr;}
+    .dcell{border-right:none; border-bottom:1px solid var(--line-soft); min-height:0;}
+    .dcell.empty{display:none;}
+    main{padding:14px;}
+  }
 
-  .sess{display:block; width:100%; text-align:left; border:none; border-left:5px solid; border-radius:4px; padding:8px 10px; margin-bottom:7px; color:var(--ink); font-size:14px; line-height:1.35;}
-  .sess .sd{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
-  .sess .dw{font-family:var(--mono); font-weight:800; font-size:12.5px; color:var(--slate); text-transform:uppercase; letter-spacing:.04em;}
-  .sess .dt{font-family:var(--mono); font-size:12.5px; font-weight:600;}
-  .sess .sk{font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:rgba(34,48,60,.7); margin-left:auto;}
-  .sess .st{font-weight:600; margin-top:3px;}
-  .sess .sn{font-size:12.5px; color:var(--muted); margin-top:3px; white-space:pre-wrap;}
-  .sess.today{outline:2px solid var(--accent); outline-offset:1px;}
+  .sess{display:block; width:100%; text-align:left; border:none; border-left:4px solid; border-radius:4px; padding:6px 7px; margin-bottom:6px; color:var(--ink); font-size:13px; line-height:1.35;}
+  .sess .sk{display:block; font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:rgba(34,48,60,.72);}
+  .sess .st{font-weight:600; margin-top:2px; overflow-wrap:anywhere;}
+  .sess .sl{font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:3px;}
+  .sess .sn{font-size:11.5px; color:var(--muted); margin-top:3px; white-space:pre-wrap; overflow-wrap:anywhere;}
   .s-class{background:#c2e0f4; border-color:#4889CC;}
   .s-wp{background:#bfedd2; border-color:#3FA06A;}
   .s-wpin{background:#eccafa; border-color:#9B59C0;}
   .s-pres{background:#fbeeb8; border-color:#D1A91E;}
   .s-off{background:#e3e7eb; border-color:#9AA5B1; color:var(--muted);}
 
-  .due{display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; background:#FAFBFC; border:1px solid var(--line-soft); border-left:4px solid var(--tc,#93A2B1); border-radius:4px; padding:7px 9px; margin-bottom:6px; color:var(--ink); font-size:13.5px; line-height:1.35;}
-  .due .dd{font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--slate); min-width:62px; padding-top:1px; text-transform:uppercase;}
-  .due .dd span{display:block; font-weight:500; color:var(--muted); text-transform:none;}
-  .due .dm{flex:1; min-width:0;}
-  .due .dn{font-weight:600;}
-  .due .dmeta{display:flex; gap:5px; flex-wrap:wrap; margin-top:4px; align-items:center;}
-  .due .dpar{font-size:11.5px; color:var(--muted);}
-  .due .dnote{font-size:12px; color:var(--muted); margin-top:3px; white-space:pre-wrap;}
+  .due{display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line-soft); border-left:4px solid var(--tc,#93A2B1); border-radius:4px; padding:6px 7px; margin-bottom:6px; color:var(--ink); font-size:12.5px; line-height:1.35;}
+  .due .dn{font-weight:600; overflow-wrap:anywhere;}
+  .due .dmeta{display:flex; gap:4px; flex-wrap:wrap; margin-top:4px; align-items:center;}
+  .due .dtime{font-family:var(--mono); font-size:10.5px; color:var(--muted);}
+  .due .dpar{font-size:11px; color:var(--muted); margin-top:3px;}
+  .due .dnote{font-size:11.5px; color:var(--muted); margin-top:3px; white-space:pre-wrap; overflow-wrap:anywhere;}
   .due.past{opacity:.6;}
   .none{font-size:13px; color:var(--faint); font-style:italic;}
+  .ven{font-size:10.5px;}
 
   /* ===== deliverables list ===== */
   .dlist{background:var(--paper); border:1.5px solid var(--slate); border-radius:6px; box-shadow:var(--off); overflow:hidden;}
@@ -314,21 +319,21 @@ function fmtTime(t){if(!t) return ""; const[h,m]=t.split(":").map(Number); const
 function seedState(){
   const S=(type,title,notes)=>({type,title,notes:notes||""});
   const it=[];
-  const add=(o)=>{const x=Object.assign({id:uid(),type:"assignment",venue:"avenue",parent:null,notes:"",weight:"",tbc:false},o); it.push(x); return x.id;};
+  const add=(o)=>{const x=Object.assign({id:uid(),type:"assignment",venue:"avenue",parent:null,notes:"",weight:"",tbc:false},o); x.venues=x.venue==="both"?["avenue","peerscholar"]:x.venue==="none"?[]:[x.venue]; delete x.venue; it.push(x); return x.id;};
   const ENG="Engagement", PR="Peer review 2%";
   add({name:"Getting to Know You", type:"task", due:"2027-01-10", tbc:true, weight:ENG});
   add({name:"Video Introduction", type:"task", due:"2027-01-10", tbc:true, weight:ENG});
-  const a1=add({name:"Assignment 1: 3-minute recorded presentation + one-page paper summary", due:"2027-01-17", weight:"15%", notes:"Individual."});
+  const a1=add({name:"Assignment 1: 3-minute recorded presentation + one-page paper summary", due:"2027-01-17", venue:"both", weight:"15%", notes:"Individual."});
   add({name:"A1 peer feedback on recorded presentations", type:"feedback", venue:"peerscholar", parent:a1, due:"2027-01-24", tbc:true, weight:PR});
   add({name:"A1 self reflection", type:"reflection", venue:"peerscholar", parent:a1, due:"2027-01-24", tbc:true, weight:ENG});
-  const a2=add({name:"Assignment 2: Poster", due:"2027-01-31", weight:"15%", notes:"In pairs."});
+  const a2=add({name:"Assignment 2: Poster", due:"2027-01-31", venue:"both", weight:"15%", notes:"In pairs."});
   const ps=add({name:"Attend 4th-year thesis poster session", type:"event", venue:"none", due:"2027-01-28", tbc:true, notes:"W26: Thu Jan 29, 3–6 pm, ABB 273. Confirm 2027 date and room."});
   add({name:"Poster session reflection", type:"reflection", venue:"peerscholar", parent:ps, due:"2027-01-31", tbc:true, weight:ENG});
   add({name:"A2 poster presentation", type:"presentation", venue:"inclass", parent:a2, due:"2027-02-02", tbc:true, notes:"Presenting Feb 2 or Feb 4."});
   add({name:"A2 peer feedback on poster presentations", type:"feedback", venue:"peerscholar", parent:a2, due:"2027-02-07", tbc:true, weight:PR});
   add({name:"A2 self reflection", type:"reflection", venue:"peerscholar", parent:a2, due:"2027-02-07", tbc:true, weight:ENG});
   const a3=add({name:"Assignment 3: Persuasive writing (final version)", due:"2027-03-05", weight:"15%", notes:"Individual. E.g. research proposal or paper comparison."});
-  add({name:"A3 draft for peer review", type:"draft", venue:"peerscholar", parent:a3, due:"2027-02-22", tbc:true, notes:"W26 was due Monday before class."});
+  add({name:"A3 draft for peer review", type:"draft", venue:"both", parent:a3, due:"2027-02-22", tbc:true, notes:"W26 was due Monday before class."});
   add({name:"A3 peer reviews", type:"peerreview", venue:"peerscholar", parent:a3, due:"2027-02-26", weight:PR});
   const a4=add({name:"Assignment 4: Communicating physics to different audiences", due:"2027-03-11", tbc:true, weight:"10%", notes:"Groups of 3–4. Shared in class Mar 11."});
   add({name:"A4 group assessment and reflection", type:"reflection", venue:"peerscholar", parent:a4, due:"2027-03-14", tbc:true, weight:PR});
@@ -472,7 +477,7 @@ async function bootStorage(){
   localStorage.setItem(PASSKEY,pass);
   let p=null;
   try{p=await fetchPlan();}catch(e){setSync("offline"); document.body.classList.remove("locked"); render(); return;}
-  if(!p){remoteExists=false; document.body.classList.remove("locked"); render(); setSync("unprotected"); return;}
+  if(!p){remoteExists=false; document.body.classList.remove("locked"); render(); setSync("unprotected"); scrollToNow(); return;}
   remoteExists=true; remoteHash=p.hash;
   const data=p.data;
   const raw=localStorage.getItem(KEY), base=localStorage.getItem(BASEKEY);
@@ -492,8 +497,9 @@ async function bootStorage(){
   migrate(); lastSnap=snap(); undoStack.length=0;
   try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
   dirty=useDraft;
-  document.body.classList.remove("locked"); render(); setSync(dirty?"dirty":"synced");
+  document.body.classList.remove("locked"); render(); setSync(dirty?"dirty":"synced"); scrollToNow();
 }
+function scrollToNow(){ if(state.ui.view!=="agenda") return; const w=markNow(); if(w) requestAnimationFrame(()=>w.scrollIntoView({block:"start"})); }
 function markDirty(){ if(document.body.classList.contains("locked")) return; dirty=true; setSync("dirty"); }
 async function publish(){
   if(publishing) return;
@@ -544,6 +550,7 @@ function migrate(){
   state.sessions=state.sessions||{}; state.items=state.items||[]; state.noClass=state.noClass||[];
   state.meet=state.meet||{days:[2,4],start:"",end:"",room:""};
   if(state.dueTime==null) state.dueTime="11:59 pm";
+  state.items.forEach(x=>{ if(!Array.isArray(x.venues)){ x.venues=(x.venue&&x.venue!=="none")?[x.venue]:[]; } delete x.venue; });
 }
 migrate();
 const undoStack=[];
@@ -593,46 +600,52 @@ function weeks(){ /* Mon-start weeks covering the term; teaching weeks numbered,
 
 /* ============================ shared renderers (editor + student page) ============================ */
 function venueHTML(id){const v=venue(id); if(v.id==="none") return ""; return `<span class="ven ven-${v.id}">${v.icon}${esc(v.label)}</span>`;}
+function venuesHTML(x){return (x.venues||[]).map(venueHTML).join("");}
+const inClass=x=>(x.venues||[]).includes("inclass");
 function typeTag(id){const t=iType(id); return `<span class="tt" style="background:${t.bg};border-color:${t.color};color:${t.ink}">${esc(t.label)}</span>`;}
-function dueWhen(x){ return x.venue==="inclass" ? "in class" : (x.type==="event"?"":state.dueTime); }
+function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime:""; }
 function legendHTML(){
   const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}"></i>${esc(t.label)}</span>`).join("");
   const v=VENUES.filter(x=>x.id!=="none").map(x=>venueHTML(x.id)).join("");
   return `<span class="lbl">Classes</span>${s}<span class="gap"></span><span class="lbl">Submit on</span>${v}`;
 }
 function sessionHTML(s,ro){
-  const nc=noClassOn(s), se=sessionAt(s);
-  const d=pd(s), when=(state.meet.start?fmtTime(state.meet.start)+(state.meet.end?"–"+fmtTime(state.meet.end):""):"");
-  if(nc) return `<div class="sess s-off"><div class="sd"><span class="dw">${DOW[d.getDay()]}</span><span class="dt">${fmtShort(s)}</span><span class="sk">No class</span></div><div class="st">${esc(nc.label)}</div></div>`;
+  const se=sessionAt(s);
   const t=sType(se?se.type:"class");
+  const tag=ro?"div":"button", attrs=ro?"":` data-sess="${s}"`;
+  const when=state.meet.start?fmtTime(state.meet.start)+(state.meet.end?"–"+fmtTime(state.meet.end):""):"";
+  const loc=(t.id!=="wp")?[when,state.meet.room].filter(Boolean).join(" · "):"";
   const title=se&&se.title?esc(se.title):(ro?"":"Add a topic…");
-  const attrs=ro?"":` data-sess="${s}"`;
-  const tag=ro?"div":"button";
-  const loc=(t.id!=="wp"&&t.id!=="off")?[when,state.meet.room].filter(Boolean).join(" · "):"";
-  return `<${tag} class="sess ${t.cls}${!se||!se.title?" blank":""}" data-date="${s}"${attrs}><div class="sd"><span class="dw">${DOW[d.getDay()]}</span><span class="dt">${fmtShort(s)}</span>${loc?`<span class="dt" style="font-weight:500;color:var(--muted)">${esc(loc)}</span>`:""}<span class="sk">${esc(t.short)}</span></div>${title?`<div class="st">${title}</div>`:""}${se&&se.notes?`<div class="sn">${esc(se.notes)}</div>`:""}</${tag}>`;
+  return `<${tag} class="sess ${t.cls}${!se||!se.title?" blank":""}"${attrs}><span class="sk">${esc(t.short)}</span>${title?`<div class="st">${title}</div>`:""}${loc?`<div class="sl">${esc(loc)}</div>`:""}${se&&se.notes?`<div class="sn">${esc(se.notes)}</div>`:""}</${tag}>`;
 }
 function dueHTML(x,ro){
-  const t=iType(x.type), p=x.parent?itemById(x.parent):null, d=pd(x.due);
+  const t=iType(x.type), p=x.parent?itemById(x.parent):null;
   const tag=ro?"div":"button", attrs=ro?"":` data-item="${x.id}"`;
   const when=dueWhen(x);
   return `<${tag} class="due${(!ro&&x.tbc)?" tbc":""}" style="--tc:${t.color}" data-due="${x.due}"${attrs}>
-    <div class="dd">${DOW[d.getDay()]}<span>${fmtShort(x.due)}</span></div>
-    <div class="dm"><div class="dn">${esc(x.name)}${(!ro&&x.tbc)?` <span class="tbc-flag">TBC</span>`:""}</div>
-      <div class="dmeta">${typeTag(x.type)}${venueHTML(x.venue)}${when?`<span class="dpar">${esc(when)}</span>`:""}${p?`<span class="dpar">· part of ${esc(p.name.split(":")[0])}</span>`:""}</div>
-      ${x.notes?`<div class="dnote">${esc(x.notes)}</div>`:""}</div></${tag}>`;
+    <div class="dn">${esc(x.name)}${(!ro&&x.tbc)?` <span class="tbc-flag">TBC</span>`:""}</div>
+    <div class="dmeta">${typeTag(x.type)}${venuesHTML(x)}${when?`<span class="dtime">${esc(when)}</span>`:""}</div>
+    ${p?`<div class="dpar">Part of ${esc(p.name.split(":")[0])}</div>`:""}${x.notes?`<div class="dnote">${esc(x.notes)}</div>`:""}</${tag}>`;
 }
 function agendaHTML(ro){
   const ws=weeks(), items=sortedItems();
-  const last=ws[ws.length-1];
   return ws.map((w,i)=>{
     const isLast=i===ws.length-1;
-    const due=items.filter(x=>x.due>=w.mon && (x.due<=w.sun || (isLast && x.due>w.sun)));
-    const notes=state.noClass.filter(r=>r.start<=w.sun && r.end>=w.mon && !w.brk).map(r=>`${esc(r.label)} (${r.start===r.end?fmtShort(r.start):fmtShort(r.start)+"–"+fmtShort(r.end)})`);
-    const head=`<div class="wk-head">${w.num?`<span class="wbadge">Week ${w.num}</span>`:`<span class="wbadge" style="background:#7d8895">Break</span>`}<span class="wdates">${fmtShort(w.mon)} – ${fmtShort(w.sun)}</span>${notes.length?`<span class="wnote">${notes.join(" · ")}</span>`:""}<span class="wnow" hidden>This week</span></div>`;
-    const dueCol=`<div class="wk-col"><div class="col-h">Due this week</div>${due.length?due.map(x=>dueHTML(x,ro)).join(""):`<div class="none">Nothing due</div>`}${ro?"":`<button class="add" data-additem="${w.mon}">+ Add deliverable</button>`}</div>`;
-    if(w.brk) return `<section class="wk break" id="wk-${w.mon}" data-mon="${w.mon}" data-sun="${w.sun}">${head}<div class="wk-body"><div class="wk-col"><div class="break-msg">${esc(w.breakLabel||"No classes")} — no classes</div></div>${due.length?dueCol:""}</div></section>`;
-    const sess=w.meets.map(s=>sessionHTML(s,ro)).join("")||`<div class="none">No classes</div>`;
-    return `<section class="wk" id="wk-${w.mon}" data-mon="${w.mon}" data-sun="${w.sun}">${head}<div class="wk-body"><div class="wk-col"><div class="col-h">Classes</div>${sess}</div>${dueCol}</div></section>`;
+    const notes=state.noClass.filter(r=>r.start<=w.sun && r.end>=w.mon && !w.brk).map(r=>`${esc(r.label)}`);
+    const head=`<div class="wk-head">${w.num?`<span class="wbadge">Week ${w.num}</span>`:`<span class="wbadge" style="background:#7d8895">${esc(w.breakLabel||"Break")}</span>`}<span class="wdates">${fmtShort(w.mon)} – ${fmtShort(w.sun)}</span>${notes.length?`<span class="wnote">${notes.join(" · ")}</span>`:""}<span class="wnow" hidden>This week</span></div>`;
+    const cells=w.days.map((s,di)=>{
+      const d=pd(s), inTerm=s>=state.term.start&&s<=state.term.end, nc=inTerm?noClassOn(s):null;
+      const meets=inTerm&&state.meet.days.includes(d.getDay());
+      const due=items.filter(x=>x.due===s || (isLast&&di===6&&x.due>s));
+      let inner="";
+      if(nc && (s===nc.start||di===0)) inner+=`<div class="offlab">${esc(nc.label)}${meets?" — no class":""}</div>`;
+      else if(nc && meets) inner+=`<div class="offlab">No class</div>`;
+      if(meets && !nc) inner+=sessionHTML(s,ro);
+      inner+=due.map(x=>dueHTML(x,ro)).join("");
+      const cls=["dcell", di>=5?"wkend":"", nc?"off":"", !inTerm?"out":"", inner?"":"empty"].filter(Boolean).join(" ");
+      return `<div class="${cls}" data-date="${s}"><div class="dlab"><span class="dw">${DOW[d.getDay()]}</span><b>${fmtShort(s)}</b></div>${inner}</div>`;
+    }).join("");
+    return `<section class="wk${w.brk?" break":""}" id="wk-${w.mon}" data-mon="${w.mon}" data-sun="${w.sun}">${head}<div class="wgrid">${cells}</div></section>`;
   }).join("");
 }
 function listHTML(ro){
@@ -640,7 +653,7 @@ function listHTML(ro){
   const tops=items.filter(x=>!x.parent||!itemById(x.parent));
   const kids=id=>items.filter(x=>x.parent===id);
   const row=(x,child)=>{const tag=ro?"div":"button"; const attrs=ro?"":` data-item="${x.id}"`;
-    return `<${tag} class="drow${child?" child":""}"${attrs}><span class="rd">${fmtDay(x.due)}</span><span class="rn">${esc(x.name)}${x.weight?`<span class="rw">${esc(x.weight)}</span>`:""}${(!ro&&x.tbc)?` <span class="tbc-flag">TBC</span>`:""}</span>${typeTag(x.type)}${venueHTML(x.venue)||"<span></span>"}</${tag}>`;};
+    return `<${tag} class="drow${child?" child":""}"${attrs}><span class="rd">${fmtDay(x.due)}</span><span class="rn">${esc(x.name)}${x.weight?`<span class="rw">${esc(x.weight)}</span>`:""}${(!ro&&x.tbc)?` <span class="tbc-flag">TBC</span>`:""}</span>${typeTag(x.type)}<span>${venuesHTML(x)}</span></${tag}>`;};
   /* group: parent first, then its children in date order (a chain may start before the parent's due date) */
   const groups=tops.map(t=>{const ch=kids(t.id); const first=[t].concat(ch).reduce((m,x)=>x.due<m?x.due:m,t.due); return {t,ch,first};})
     .sort((a,b)=>a.first.localeCompare(b.first));
@@ -664,7 +677,7 @@ function monthHTML(ro){
           inner+=`<${tag} class="msess ${t.cls}"${ro?"":` data-sess="${s}"`} title="${esc(t.label+(se&&se.title?": "+se.title:""))}">${esc(se&&se.title?se.title:t.short)}</${tag}>`;}
         if(nc && inTerm && (s===nc.start||d.getDay()===1)) inner+=`<div class="moff">${esc(nc.label)}</div>`;
         items.filter(x=>x.due===s).forEach(x=>{const tag=ro?"div":"button";
-          inner+=`<${tag} class="mdue" style="--tc:${iType(x.type).color}"${ro?"":` data-item="${x.id}"`} title="${esc(iType(x.type).label+" · "+venue(x.venue).label)}"><i></i><span>${esc(x.name)}</span></${tag}>`;});
+          inner+=`<${tag} class="mdue" style="--tc:${iType(x.type).color}"${ro?"":` data-item="${x.id}"`} title="${esc(iType(x.type).label+((x.venues||[]).length?" · "+x.venues.map(v=>venue(v).label).join(" + "):""))}"><i></i><span>${esc(x.name)}</span></${tag}>`;});
       }
       cells+=`<div class="mcell${out?" out":""}${(!out&&nc&&inTerm)?" off":""}" data-date="${s}">${out?"":inner}</div>`;
     }
@@ -677,7 +690,7 @@ function markNow(){
   var d=new Date(), t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var cur=null;
   document.querySelectorAll('.wk').forEach(function(w){var on=t>=w.getAttribute('data-mon')&&t<=w.getAttribute('data-sun'); w.classList.toggle('now',on); var n=w.querySelector('.wnow'); if(n) n.hidden=!on; if(on) cur=w;});
-  document.querySelectorAll('.sess[data-date]').forEach(function(s){s.classList.toggle('today',s.getAttribute('data-date')===t);});
+  document.querySelectorAll('.dcell[data-date]').forEach(function(s){s.classList.toggle('today',s.getAttribute('data-date')===t);});
   document.querySelectorAll('.mcell[data-date]').forEach(function(c){c.classList.toggle('today',c.getAttribute('data-date')===t);});
   document.querySelectorAll('.due[data-due]').forEach(function(x){x.classList.toggle('past',x.getAttribute('data-due')<t);});
   return cur;
@@ -692,9 +705,10 @@ function render(){
   const warn=orph.length?`<div class="tbc-flag" style="font-size:12px;padding:6px 10px;margin-bottom:12px;display:block;font-family:var(--sans)">${orph.length} session topic${orph.length>1?"s are":" is"} on dates that are no longer class days (${orph.map(fmtShort).join(", ")}). Fix in Setup → “Move topics onto class days”.</div>`:"";
   const tbcN=state.items.filter(x=>x.tbc).length;
   const bar=`<div class="vbar"><span class="count">${state.items.length} deliverables${tbcN?` · <span class="tbc-flag">${tbcN} TBC</span> (dashed; not shown as TBC to students)`:""}</span><span class="sp"></span>
-    ${state.ui.view==="agenda"?`<button class="btn" id="jumpNow">Jump to this week</button>`:""}<button class="btn" id="addItemTop">+ Add deliverable</button></div>`;
+    ${state.ui.view==="agenda"?`<span class="count">Click an empty spot on a day to add there.</span><button class="btn" id="jumpNow">Jump to this week</button>`:""}<button class="btn" id="addItemTop">+ Add deliverable</button></div>`;
   const body=state.ui.view==="list"?listHTML(false):state.ui.view==="month"?monthHTML(false):agendaHTML(false);
   $("#app").innerHTML=warn+bar+body;
+  document.documentElement.style.setProperty("--stick",($("header.bar").offsetHeight+12)+"px");
   markNow();
 }
 
@@ -724,11 +738,11 @@ function editSession(s){
 }
 function editItem(id,defDue){
   const isNew=!id;
-  const x=isNew?{id:uid(),name:"",type:"assignment",due:defDue||state.term.start,venue:"avenue",parent:null,notes:"",weight:"",tbc:false}:itemById(id);
+  const x=isNew?{id:uid(),name:"",type:"assignment",due:defDue||state.term.start,venues:["avenue"],parent:null,notes:"",weight:"",tbc:false}:itemById(id);
   const parents=sortedItems().filter(p=>p.id!==x.id && p.parent!==x.id);
   const body=`<label class="fl">Name</label><input class="fi" type="text" id="fName" value="${esc(x.name)}">
     <label class="fl">Type</label>${optsHTML(ITEM_TYPES,x.type,"itype",t=>t.color)}
-    <label class="fl">Submitted on</label>${optsHTML(VENUES.map(v=>v.id==="none"?{id:"none",label:"Nothing to submit"}:v),x.venue,"iven")}
+    <label class="fl">Submitted on (pick any)</label><div class="opts">${VENUES.filter(v=>v.id!=="none").map(v=>`<button type="button" data-iven="${v.id}" class="${(x.venues||[]).includes(v.id)?"on":""}">${esc(v.label)}</button>`).join("")}</div><div class="hint2">None selected = nothing to submit (e.g. an event).</div>
     <div class="hint2">Online items are due ${esc(state.dueTime)} (change in Setup). “In class” items are shown as due in class.</div>
     <div class="frow"><div><label class="fl">Due date</label><input class="fi" type="date" id="fDue" value="${x.due}"></div>
       <div><label class="fl">Weight (optional)</label><input class="fi" type="text" id="fWeight" value="${esc(x.weight||"")}" placeholder="e.g. 10%"></div></div>
@@ -739,10 +753,10 @@ function editItem(id,defDue){
   openPop(isNew?"New deliverable":"Edit deliverable",body,foot,()=>{
     const name=$("#fName").value.trim(); if(!name){toast("Give it a name"); return false;}
     const due=$("#fDue").value; if(!due){toast("Pick a due date"); return false;}
-    Object.assign(x,{name,due,type:picked("itype")||"assignment",venue:picked("iven")||"avenue",parent:$("#fParent").value||null,notes:$("#fNotes").value.trim(),weight:$("#fWeight").value.trim(),tbc:$("#fTbc").checked});
+    Object.assign(x,{name,due,type:picked("itype")||"assignment",venues:[...$("#popBody").querySelectorAll("[data-iven].on")].map(b=>b.dataset.iven),parent:$("#fParent").value||null,notes:$("#fNotes").value.trim(),weight:$("#fWeight").value.trim(),tbc:$("#fTbc").checked});
     if(isNew) state.items.push(x);
   });
-  wireOpts("itype"); wireOpts("iven");
+  wireOpts("itype"); $("#popBody").querySelectorAll("[data-iven]").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("on")));
   if(!isNew) $("#popDel").onclick=()=>{
     const kids=state.items.filter(k=>k.parent===x.id);
     if(!confirm(`Delete “${x.name}”?`+(kids.length?`\n${kids.length} linked item(s) will be kept but unlinked.`:""))) return;
@@ -795,6 +809,7 @@ document.addEventListener("click",e=>{
   const ai=e.target.closest("[data-additem]"); if(ai){editItem(null,iso(addDays(pd(ai.dataset.additem),6))); return;}
   if(e.target.closest("#addItemTop")){editItem(null,todayISO()>=state.term.start&&todayISO()<=state.term.end?todayISO():state.term.start); return;}
   if(e.target.closest("#jumpNow")){const w=markNow()||document.querySelector(".wk"); if(w) w.scrollIntoView({behavior:"smooth"}); return;}
+  const dc=e.target.closest(".dcell[data-date]"); if(dc && !dc.classList.contains("out")){editItem(null,dc.dataset.date); return;}
   const mc=e.target.closest(".mcell[data-date]"); if(mc && !mc.classList.contains("out") && !e.target.closest("button")){editItem(null,mc.dataset.date); return;}
   if(!e.target.closest(".menu-wrap")) document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"));
 });
@@ -832,31 +847,24 @@ function buildStudentHTML(){
 .shead .sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
 .srow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 .jump{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--slate);box-shadow:var(--off-sm);}
-.view{display:none;} .view.on{display:block;}
 .foot{font-size:12px;color:var(--faint);text-align:center;padding:10px 0 30px;}
 @media(max-width:640px){.shead{position:static;padding:12px 14px;}}
 </style></head><body>
 <div class="shead"><div class="shead-in"><div class="kicker">${esc(state.courseTitle)}</div><h1>Course schedule</h1>
 <div class="sub">${esc(meet)}${state.dueTime?` · Online work is due at ${esc(state.dueTime)} unless marked “in class”`:""}</div>
-<div class="srow"><div class="seg"><button class="active" data-v="agenda">Weekly agenda</button><button data-v="list">All deliverables</button><button data-v="month">Month</button></div><button class="jump" id="jump">This week</button></div>
+<div class="srow"><button class="jump" id="jump">Jump to this week</button></div>
 <div class="legend">${legendHTML()}</div></div></div>
-<main>
-<div class="view on" data-v="agenda">${agendaHTML(true)}</div>
-<div class="view" data-v="list">${listHTML(true)}</div>
-<div class="view" data-v="month">${monthHTML(true)}</div>
+<main>${agendaHTML(true)}
 <div class="foot">Updated ${esc(updated)}</div>
 </main>
 <script>
 ${markNow.toString()}
 var cur=markNow();
-document.querySelectorAll('[data-v]').forEach(function(b){if(b.tagName!=='BUTTON')return; b.addEventListener('click',function(){
-  var v=b.getAttribute('data-v');
-  document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('active',x===b);});
-  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===v);});
-  document.getElementById('jump').style.visibility=v==='agenda'?'visible':'hidden';
-});});
-document.getElementById('jump').addEventListener('click',function(){var w=cur||document.querySelector('.wk'); if(w) w.scrollIntoView({behavior:'smooth'});});
-if(!cur) document.getElementById('jump').textContent='Back to top';
+function stick(){var h=document.querySelector('.shead'); var st=getComputedStyle(h).position==='sticky'?h.offsetHeight+12:12; document.documentElement.style.setProperty('--stick',st+'px');}
+stick(); window.addEventListener('resize',stick);
+function go(smooth){var w=cur||document.querySelector('.wk'); if(w) w.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
+document.getElementById('jump').addEventListener('click',function(){go(true);});
+if(cur) requestAnimationFrame(function(){go(false);}); else document.getElementById('jump').textContent='Back to top';
 <\/script></body></html>`;
 }
 $("#studentBtn").addEventListener("click",()=>{

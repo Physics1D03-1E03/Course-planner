@@ -160,244 +160,289 @@
     {
       "id": "1f6qdpw",
       "type": "task",
-      "venue": "avenue",
       "parent": null,
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "Getting to Know You",
-      "due": "2027-01-10"
+      "due": "2027-01-10",
+      "venues": [
+        "avenue"
+      ]
     },
     {
       "id": "a7u0exf",
       "type": "task",
-      "venue": "avenue",
       "parent": null,
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "Video Introduction",
-      "due": "2027-01-10"
+      "due": "2027-01-10",
+      "venues": [
+        "avenue"
+      ]
     },
     {
       "id": "2dmphc1",
       "type": "assignment",
-      "venue": "avenue",
       "parent": null,
       "notes": "Individual.",
       "weight": "15%",
       "tbc": false,
       "name": "Assignment 1: 3-minute recorded presentation + one-page paper summary",
-      "due": "2027-01-17"
+      "due": "2027-01-17",
+      "venues": [
+        "avenue",
+        "peerscholar"
+      ]
     },
     {
       "id": "y5g74s2",
       "type": "feedback",
-      "venue": "peerscholar",
       "parent": "2dmphc1",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A1 peer feedback on recorded presentations",
-      "due": "2027-01-24"
+      "due": "2027-01-24",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "702ubjr",
       "type": "reflection",
-      "venue": "peerscholar",
       "parent": "2dmphc1",
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "A1 self reflection",
-      "due": "2027-01-24"
+      "due": "2027-01-24",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "jrutqjj",
       "type": "assignment",
-      "venue": "avenue",
       "parent": null,
       "notes": "In pairs.",
       "weight": "15%",
       "tbc": false,
       "name": "Assignment 2: Poster",
-      "due": "2027-01-31"
+      "due": "2027-01-31",
+      "venues": [
+        "avenue",
+        "peerscholar"
+      ]
     },
     {
       "id": "3qqj0ks",
       "type": "event",
-      "venue": "none",
       "parent": null,
       "notes": "W26: Thu Jan 29, 3–6 pm, ABB 273. Confirm 2027 date and room.",
       "weight": "",
       "tbc": true,
       "name": "Attend 4th-year thesis poster session",
-      "due": "2027-01-28"
+      "due": "2027-01-28",
+      "venues": []
     },
     {
       "id": "lmusql9",
       "type": "reflection",
-      "venue": "peerscholar",
       "parent": "3qqj0ks",
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "Poster session reflection",
-      "due": "2027-01-31"
+      "due": "2027-01-31",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "2xvsaqo",
       "type": "presentation",
-      "venue": "inclass",
       "parent": "jrutqjj",
       "notes": "Presenting Feb 2 or Feb 4.",
       "weight": "",
       "tbc": true,
       "name": "A2 poster presentation",
-      "due": "2027-02-02"
+      "due": "2027-02-02",
+      "venues": [
+        "inclass"
+      ]
     },
     {
       "id": "4g4g8dk",
       "type": "feedback",
-      "venue": "peerscholar",
       "parent": "jrutqjj",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A2 peer feedback on poster presentations",
-      "due": "2027-02-07"
+      "due": "2027-02-07",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "etcpnmz",
       "type": "reflection",
-      "venue": "peerscholar",
       "parent": "jrutqjj",
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "A2 self reflection",
-      "due": "2027-02-07"
+      "due": "2027-02-07",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "5wcmc3p",
       "type": "assignment",
-      "venue": "avenue",
       "parent": null,
       "notes": "Individual. E.g. research proposal or paper comparison.",
       "weight": "15%",
       "tbc": false,
       "name": "Assignment 3: Persuasive writing (final version)",
-      "due": "2027-03-05"
+      "due": "2027-03-05",
+      "venues": [
+        "avenue"
+      ]
     },
     {
       "id": "tklcedf",
       "type": "draft",
-      "venue": "peerscholar",
       "parent": "5wcmc3p",
       "notes": "W26 was due Monday before class.",
       "weight": "",
       "tbc": true,
       "name": "A3 draft for peer review",
-      "due": "2027-02-22"
+      "due": "2027-02-22",
+      "venues": [
+        "avenue",
+        "peerscholar"
+      ]
     },
     {
       "id": "ce8qcop",
       "type": "peerreview",
-      "venue": "peerscholar",
       "parent": "5wcmc3p",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": false,
       "name": "A3 peer reviews",
-      "due": "2027-02-26"
+      "due": "2027-02-26",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "r73nj7d",
       "type": "assignment",
-      "venue": "avenue",
       "parent": null,
       "notes": "Groups of 3–4. Shared in class Mar 11.",
       "weight": "10%",
       "tbc": true,
       "name": "Assignment 4: Communicating physics to different audiences",
-      "due": "2027-03-11"
+      "due": "2027-03-11",
+      "venues": [
+        "avenue"
+      ]
     },
     {
       "id": "zuzp62q",
       "type": "reflection",
-      "venue": "peerscholar",
       "parent": "r73nj7d",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A4 group assessment and reflection",
-      "due": "2027-03-14"
+      "due": "2027-03-14",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "h47hloc",
       "type": "presentation",
-      "venue": "inclass",
       "parent": null,
       "notes": "In pairs. Presentations run Mar 30 – Apr 6.",
       "weight": "20%",
       "tbc": true,
       "name": "Assignment 5: 12-minute conference-style talk",
-      "due": "2027-03-30"
+      "due": "2027-03-30",
+      "venues": [
+        "inclass"
+      ]
     },
     {
       "id": "54lwyyf",
       "type": "assignment",
-      "venue": "avenue",
       "parent": "h47hloc",
       "notes": "",
       "weight": "",
       "tbc": false,
       "name": "A5 Part 1: Abstract",
-      "due": "2027-03-25"
+      "due": "2027-03-25",
+      "venues": [
+        "avenue"
+      ]
     },
     {
       "id": "1o4fbij",
       "type": "feedback",
-      "venue": "peerscholar",
       "parent": "h47hloc",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A5 presentation feedback (week 12)",
-      "due": "2027-04-04"
+      "due": "2027-04-04",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "aeygkjr",
       "type": "feedback",
-      "venue": "peerscholar",
       "parent": "h47hloc",
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A5 presentation feedback (week 13)",
-      "due": "2027-04-07"
+      "due": "2027-04-07",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "6nutcyt",
       "type": "reflection",
-      "venue": "peerscholar",
       "parent": "h47hloc",
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
       "name": "A5 presentation reflection",
-      "due": "2027-04-07"
+      "due": "2027-04-07",
+      "venues": [
+        "peerscholar"
+      ]
     },
     {
       "id": "bkn706l",
       "type": "assignment",
-      "venue": "avenue",
       "parent": null,
       "notes": "Written portion individual.",
       "weight": "10%",
       "tbc": false,
       "name": "Assignment 6: Colloquium critique or researcher interview",
-      "due": "2027-04-07"
+      "due": "2027-04-07",
+      "venues": [
+        "avenue"
+      ]
     }
   ]
 }
