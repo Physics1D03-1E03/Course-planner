@@ -1,4 +1,4 @@
-# Corrigan Physics Course Planner
+# Dr. Corrigan Physics Course Planner
 
 Open `index.html` (GitHub Pages). Pick a course in the header menu, or link straight to one with `?course=<id>`.
 
