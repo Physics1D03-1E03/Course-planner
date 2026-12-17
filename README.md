@@ -11,5 +11,7 @@ Site: https://physics1d03-1e03.github.io/Course-planner/ (pick a course in the h
 ## Courses
 Listed in the `COURSES` array near the top of the script in `index.html`.
 
+**PHYSICS 3D03 (W27)** has its own single-section agenda planner, `3d03.html` (sessions by date, deliverables with type and submission venue). Plan: `plans/3D03-W27.agenda.json`. Student view: `3d03.html?view=student` (`student/3D03-W27.html` redirects there). Same password and token as the other courses.
+
 ## GitHub token
 A fine-grained token (resource owner Physics1D03-1E03, repository `Course-planner` only, Contents: read and write). It is entered once (File → GitHub token…, then Publish) and saved encrypted with the plan password. When it expires, regenerate it on GitHub and enter it the same way.

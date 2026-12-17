@@ -1,0 +1,403 @@
+{
+  "v": 1,
+  "courseTitle": "PHYSICS 3D03 (W27)",
+  "term": {
+    "start": "2027-01-04",
+    "end": "2027-04-07"
+  },
+  "meet": {
+    "days": [
+      2,
+      4
+    ],
+    "start": "14:30",
+    "end": "16:20",
+    "room": ""
+  },
+  "dueTime": "11:59 pm",
+  "noClass": [
+    {
+      "id": "dqsdndq",
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "label": "Reading week"
+    },
+    {
+      "id": "6t5qfqq",
+      "start": "2027-03-26",
+      "end": "2027-03-26",
+      "label": "Good Friday"
+    }
+  ],
+  "sessions": {
+    "2027-01-05": {
+      "type": "class",
+      "title": "Introduction",
+      "notes": ""
+    },
+    "2027-01-07": {
+      "type": "class",
+      "title": "Library resources",
+      "notes": ""
+    },
+    "2027-01-12": {
+      "type": "class",
+      "title": "Presentations",
+      "notes": ""
+    },
+    "2027-01-14": {
+      "type": "wp",
+      "title": "Assignment 1",
+      "notes": ""
+    },
+    "2027-01-19": {
+      "type": "wp",
+      "title": "Peer feedback on A1",
+      "notes": ""
+    },
+    "2027-01-21": {
+      "type": "class",
+      "title": "Posters",
+      "notes": ""
+    },
+    "2027-01-26": {
+      "type": "wp",
+      "title": "Assignment 2",
+      "notes": ""
+    },
+    "2027-01-28": {
+      "type": "wpin",
+      "title": "Assignment 2",
+      "notes": ""
+    },
+    "2027-02-02": {
+      "type": "pres",
+      "title": "Poster presentations",
+      "notes": ""
+    },
+    "2027-02-04": {
+      "type": "pres",
+      "title": "Poster presentations",
+      "notes": ""
+    },
+    "2027-02-09": {
+      "type": "class",
+      "title": "Writing for different purposes",
+      "notes": ""
+    },
+    "2027-02-11": {
+      "type": "wp",
+      "title": "Assignment 3",
+      "notes": ""
+    },
+    "2027-02-23": {
+      "type": "wpin",
+      "title": "Peer feedback on A3",
+      "notes": ""
+    },
+    "2027-02-25": {
+      "type": "wpin",
+      "title": "Peer feedback on A3",
+      "notes": ""
+    },
+    "2027-03-02": {
+      "type": "class",
+      "title": "Teaching and communicating science",
+      "notes": ""
+    },
+    "2027-03-04": {
+      "type": "wp",
+      "title": "Physics for Everyone",
+      "notes": ""
+    },
+    "2027-03-09": {
+      "type": "wp",
+      "title": "Physics for Everyone",
+      "notes": ""
+    },
+    "2027-03-11": {
+      "type": "pres",
+      "title": "Sharing Assignment 4",
+      "notes": ""
+    },
+    "2027-03-16": {
+      "type": "class",
+      "title": "Scientific presentations",
+      "notes": ""
+    },
+    "2027-03-18": {
+      "type": "wp",
+      "title": "Presentations",
+      "notes": ""
+    },
+    "2027-03-23": {
+      "type": "wp",
+      "title": "Presentations",
+      "notes": ""
+    },
+    "2027-03-25": {
+      "type": "class",
+      "title": "Careers and next steps",
+      "notes": ""
+    },
+    "2027-03-30": {
+      "type": "pres",
+      "title": "Presentations",
+      "notes": ""
+    },
+    "2027-04-01": {
+      "type": "pres",
+      "title": "Presentations",
+      "notes": ""
+    },
+    "2027-04-06": {
+      "type": "pres",
+      "title": "Presentations",
+      "notes": ""
+    }
+  },
+  "items": [
+    {
+      "id": "zzcdfps",
+      "type": "task",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "Getting to Know You",
+      "due": "2027-01-10"
+    },
+    {
+      "id": "iffruy3",
+      "type": "task",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "Video Introduction",
+      "due": "2027-01-10"
+    },
+    {
+      "id": "i244paa",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "Individual.",
+      "weight": "15%",
+      "tbc": false,
+      "name": "Assignment 1: 3-minute recorded presentation + one-page paper summary",
+      "due": "2027-01-17"
+    },
+    {
+      "id": "ipdzvdr",
+      "type": "feedback",
+      "venue": "peerscholar",
+      "parent": "i244paa",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": true,
+      "name": "A1 peer feedback on recorded presentations",
+      "due": "2027-01-24"
+    },
+    {
+      "id": "2k3hjrk",
+      "type": "reflection",
+      "venue": "peerscholar",
+      "parent": "i244paa",
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "A1 self reflection",
+      "due": "2027-01-24"
+    },
+    {
+      "id": "qym7vvo",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "In pairs.",
+      "weight": "15%",
+      "tbc": false,
+      "name": "Assignment 2: Poster",
+      "due": "2027-01-31"
+    },
+    {
+      "id": "1ajaj16",
+      "type": "event",
+      "venue": "none",
+      "parent": null,
+      "notes": "W26: Thu Jan 29, 3–6 pm, ABB 273. Confirm 2027 date and room.",
+      "weight": "",
+      "tbc": true,
+      "name": "Attend 4th-year thesis poster session",
+      "due": "2027-01-28"
+    },
+    {
+      "id": "vt90byx",
+      "type": "reflection",
+      "venue": "peerscholar",
+      "parent": "1ajaj16",
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "Poster session reflection",
+      "due": "2027-01-31"
+    },
+    {
+      "id": "8sguudu",
+      "type": "presentation",
+      "venue": "inclass",
+      "parent": "qym7vvo",
+      "notes": "Presenting Feb 2 or Feb 4.",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 poster presentation",
+      "due": "2027-02-02"
+    },
+    {
+      "id": "f6x13vg",
+      "type": "feedback",
+      "venue": "peerscholar",
+      "parent": "qym7vvo",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": true,
+      "name": "A2 peer feedback on poster presentations",
+      "due": "2027-02-07"
+    },
+    {
+      "id": "xwo3mrr",
+      "type": "reflection",
+      "venue": "peerscholar",
+      "parent": "qym7vvo",
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "A2 self reflection",
+      "due": "2027-02-07"
+    },
+    {
+      "id": "312w81s",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "Individual. E.g. research proposal or paper comparison.",
+      "weight": "15%",
+      "tbc": false,
+      "name": "Assignment 3: Persuasive writing (final version)",
+      "due": "2027-03-05"
+    },
+    {
+      "id": "da0nyn0",
+      "type": "draft",
+      "venue": "peerscholar",
+      "parent": "312w81s",
+      "notes": "W26 was due Monday before class.",
+      "weight": "",
+      "tbc": true,
+      "name": "A3 draft for peer review",
+      "due": "2027-02-22"
+    },
+    {
+      "id": "5syp48r",
+      "type": "peerreview",
+      "venue": "peerscholar",
+      "parent": "312w81s",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": false,
+      "name": "A3 peer reviews",
+      "due": "2027-02-26"
+    },
+    {
+      "id": "wnqhyg1",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "Groups of 3–4. Shared in class Mar 11.",
+      "weight": "10%",
+      "tbc": true,
+      "name": "Assignment 4: Communicating physics to different audiences",
+      "due": "2027-03-11"
+    },
+    {
+      "id": "33dvcla",
+      "type": "reflection",
+      "venue": "peerscholar",
+      "parent": "wnqhyg1",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": true,
+      "name": "A4 group assessment and reflection",
+      "due": "2027-03-14"
+    },
+    {
+      "id": "ffl5dxc",
+      "type": "presentation",
+      "venue": "inclass",
+      "parent": null,
+      "notes": "In pairs. Presentations run Mar 30 – Apr 6.",
+      "weight": "20%",
+      "tbc": true,
+      "name": "Assignment 5: 12-minute conference-style talk",
+      "due": "2027-03-30"
+    },
+    {
+      "id": "s13f444",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": "ffl5dxc",
+      "notes": "",
+      "weight": "",
+      "tbc": false,
+      "name": "A5 Part 1: Abstract",
+      "due": "2027-03-25"
+    },
+    {
+      "id": "z4an9gy",
+      "type": "feedback",
+      "venue": "peerscholar",
+      "parent": "ffl5dxc",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": true,
+      "name": "A5 presentation feedback (week 12)",
+      "due": "2027-04-04"
+    },
+    {
+      "id": "nq6nots",
+      "type": "feedback",
+      "venue": "peerscholar",
+      "parent": "ffl5dxc",
+      "notes": "",
+      "weight": "Peer review 2%",
+      "tbc": true,
+      "name": "A5 presentation feedback (week 13)",
+      "due": "2027-04-07"
+    },
+    {
+      "id": "pqrkkwy",
+      "type": "reflection",
+      "venue": "peerscholar",
+      "parent": "ffl5dxc",
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "A5 presentation reflection",
+      "due": "2027-04-07"
+    },
+    {
+      "id": "lnv0f0r",
+      "type": "assignment",
+      "venue": "avenue",
+      "parent": null,
+      "notes": "Written portion individual.",
+      "weight": "10%",
+      "tbc": false,
+      "name": "Assignment 6: Colloquium critique or researcher interview",
+      "due": "2027-04-07"
+    }
+  ]
+}
