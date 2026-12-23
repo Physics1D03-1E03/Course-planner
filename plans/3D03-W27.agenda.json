@@ -189,8 +189,8 @@
       "id": "2dmphc1",
       "type": "assignment",
       "parent": null,
-      "notes": "Individual. Split between video and summary TBC.",
-      "weight": "15%",
+      "notes": "Individual.",
+      "weight": "10%",
       "tbc": true,
       "name": "Assignment 1: one-page paper summary (final version)",
       "due": "2027-01-29",
@@ -540,7 +540,7 @@
       "due": "2027-01-15",
       "grace": "2027-01-18",
       "notes": "",
-      "weight": "",
+      "weight": "5% (video)",
       "tbc": true
     }
   ]
