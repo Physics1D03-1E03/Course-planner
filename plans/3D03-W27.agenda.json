@@ -61,8 +61,8 @@
       "notes": ""
     },
     "2027-01-26": {
-      "type": "wp",
-      "title": "Assignment 2",
+      "type": "class",
+      "title": "Writing for different purposes",
       "notes": ""
     },
     "2027-01-28": {
@@ -71,23 +71,23 @@
       "notes": ""
     },
     "2027-02-02": {
-      "type": "pres",
-      "title": "Poster presentations",
+      "type": "wp",
+      "title": "Assignment 2",
       "notes": ""
     },
     "2027-02-04": {
+      "type": "wp",
+      "title": "Assignments 2 and 3",
+      "notes": ""
+    },
+    "2027-02-09": {
       "type": "pres",
       "title": "Poster presentations",
       "notes": ""
     },
-    "2027-02-09": {
-      "type": "class",
-      "title": "Writing for different purposes",
-      "notes": ""
-    },
     "2027-02-11": {
-      "type": "wp",
-      "title": "Assignment 3",
+      "type": "pres",
+      "title": "Poster presentations",
       "notes": ""
     },
     "2027-02-23": {
@@ -193,11 +193,11 @@
       "weight": "15%",
       "tbc": true,
       "name": "Assignment 1: 3-minute recorded presentation + one-page paper summary (final version)",
-      "due": "2027-02-05",
+      "due": "2027-01-29",
       "venues": [
         "avenue"
       ],
-      "grace": "2027-02-08"
+      "grace": "2027-02-01"
     },
     {
       "id": "y5g74s2",
@@ -220,7 +220,7 @@
       "weight": "Engagement",
       "tbc": true,
       "name": "A1 Presentation Self Reflection (quiz)",
-      "due": "2027-02-05",
+      "due": "2027-01-29",
       "venues": [
         "avenue"
       ]
@@ -233,12 +233,12 @@
       "weight": "15%",
       "tbc": true,
       "name": "Assignment 2: Poster",
-      "due": "2027-01-29",
+      "due": "2027-02-05",
       "venues": [
         "avenue",
         "peerscholar"
       ],
-      "grace": "2027-02-01"
+      "grace": "2027-02-08"
     },
     {
       "id": "3qqj0ks",
@@ -269,11 +269,11 @@
       "id": "2xvsaqo",
       "type": "presentation",
       "parent": "jrutqjj",
-      "notes": "Presenting Feb 2 or Feb 4.",
+      "notes": "Presenting Feb 9 or Feb 11.",
       "weight": "",
       "tbc": true,
       "name": "A2 poster presentation",
-      "due": "2027-02-02",
+      "due": "2027-02-09",
       "venues": [
         "inclass"
       ]
@@ -282,11 +282,11 @@
       "id": "4g4g8dk",
       "type": "feedback",
       "parent": "jrutqjj",
-      "notes": "Opens Tue Feb 2.",
+      "notes": "Opens Tue Feb 9.",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A2 peer feedback on poster presentations",
-      "due": "2027-02-05",
+      "due": "2027-02-12",
       "venues": [
         "peerscholar"
       ]
@@ -299,7 +299,7 @@
       "weight": "Engagement",
       "tbc": true,
       "name": "A2 Self Reflection and Team Evaluation (quiz)",
-      "due": "2027-02-12",
+      "due": "2027-02-26",
       "venues": [
         "avenue"
       ]
@@ -476,7 +476,7 @@
       "weight": "",
       "tbc": true,
       "name": "A2 Topic Selection",
-      "due": "2027-01-22"
+      "due": "2027-01-29"
     },
     {
       "id": "u5tsnnd",
@@ -489,7 +489,7 @@
       "weight": "2 pts",
       "tbc": true,
       "name": "A2 Pair Contract",
-      "due": "2027-01-22"
+      "due": "2027-01-29"
     },
     {
       "id": "udur4iy",
