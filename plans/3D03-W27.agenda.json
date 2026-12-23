@@ -57,21 +57,21 @@
     },
     "2027-01-21": {
       "type": "class",
-      "title": "Posters",
-      "notes": ""
-    },
-    "2027-01-26": {
-      "type": "class",
       "title": "Writing for different purposes",
       "notes": ""
     },
-    "2027-01-28": {
-      "type": "wpin",
-      "title": "Assignment 2",
+    "2027-01-26": {
+      "type": "wp",
+      "title": "Assignment 1 revisions",
       "notes": ""
     },
+    "2027-01-28": {
+      "type": "class",
+      "title": "Posters",
+      "notes": "Includes time to finalize topics and pair contracts."
+    },
     "2027-02-02": {
-      "type": "wp",
+      "type": "wpin",
       "title": "Assignment 2",
       "notes": ""
     },
@@ -220,7 +220,7 @@
       "weight": "Engagement",
       "tbc": true,
       "name": "A1 Presentation Self Reflection (quiz)",
-      "due": "2027-01-29",
+      "due": "2027-02-05",
       "venues": [
         "avenue"
       ]
@@ -326,12 +326,11 @@
       "weight": "",
       "tbc": true,
       "name": "A3 draft for peer review",
-      "due": "2027-02-19",
+      "due": "2027-02-22",
       "venues": [
         "avenue",
         "peerscholar"
-      ],
-      "grace": "2027-02-22"
+      ]
     },
     {
       "id": "ce8qcop",
@@ -476,7 +475,7 @@
       "weight": "",
       "tbc": true,
       "name": "A2 Topic Selection",
-      "due": "2027-01-29"
+      "due": "2027-01-28"
     },
     {
       "id": "u5tsnnd",
@@ -489,7 +488,7 @@
       "weight": "2 pts",
       "tbc": true,
       "name": "A2 Pair Contract",
-      "due": "2027-01-29"
+      "due": "2027-01-28"
     },
     {
       "id": "udur4iy",

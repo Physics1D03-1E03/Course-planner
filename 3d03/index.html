@@ -166,6 +166,7 @@
   .sess,.due{cursor:pointer;}
   .sess:hover,.due:hover{filter:brightness(.96);}
   .tbc{border-style:dashed!important; border-left-style:solid!important;}
+  .grace-tag{font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1.5px 6px; border-radius:3px; border:1px dashed #8A9AAB; color:#48545F; background:repeating-linear-gradient(-45deg,#fff 0 4px,#EEF2F5 4px 8px); white-space:nowrap;}
   .grace-end{display:block; width:100%; text-align:left; background:repeating-linear-gradient(-45deg,#fff 0 5px,#F4F6F8 5px 10px); border:1px dashed #B7C2CD; border-radius:4px; padding:4px 6px; margin-bottom:6px; font-size:11px; color:var(--muted); cursor:pointer;}
   .tbc-flag{font-family:var(--mono); font-size:9.5px; font-weight:700; color:#A03A2E; border:1px dashed #E3A198; border-radius:3px; padding:0 5px; background:#FBEDEA;}
   .add{font-size:12.5px; color:var(--muted); border:1px dashed var(--line); background:none; border-radius:4px; padding:5px 11px; margin-top:2px;}
@@ -596,7 +597,8 @@ function venueHTML(id){const v=venue(id); if(v.id==="none") return ""; return `<
 function venuesHTML(x){return (x.venues||[]).map(venueHTML).join("");}
 const inClass=x=>(x.venues||[]).includes("inclass");
 function typeTag(id){const t=iType(id); return `<span class="tt" style="background:${t.bg};border-color:${t.color};color:${t.ink}">${esc(t.label)}</span>`;}
-function dueWhen(x,ro){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime+((x.grace&&!ro)?` · grace to ${fmtDay(x.grace)}`:""):""; } /* grace is planner-only, never on the student page */
+function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime:""; }
+const graceTag=x=>x.grace?`<span class="grace-tag">Grace to ${fmtDay(x.grace)}</span>`:""; /* grace is planner-only, never on the student page */
 function legendHTML(){
   const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}${t.id==="wp"?";opacity:.5;border:1.5px dotted #3FA06A":""}"></i>${esc(t.label)}</span>`).join("");
   const v=VENUES.filter(x=>x.id!=="none").map(x=>venueHTML(x.id)).join("");
@@ -614,10 +616,10 @@ function sessionHTML(s,ro){
 function dueHTML(x,ro){
   const t=iType(x.type), p=x.parent?itemById(x.parent):null;
   const tag=ro?"div":"button", attrs=ro?"":` data-item="${x.id}"`;
-  const when=dueWhen(x,ro);
+  const when=dueWhen(x);
   return `<${tag} class="due${(!ro&&x.tbc)?" tbc":""}" style="--tc:${t.color}" data-due="${x.due}"${attrs}>
     <div class="dn">${esc(x.name)}${(!ro&&x.tbc)?` <span class="tbc-flag">TBC</span>`:""}</div>
-    <div class="dmeta">${typeTag(x.type)}${venuesHTML(x)}${when?`<span class="dtime">${esc(when)}</span>`:""}</div>
+    <div class="dmeta">${typeTag(x.type)}${venuesHTML(x)}${when?`<span class="dtime">${esc(when)}</span>`:""}${ro?"":graceTag(x)}</div>
     ${p?`<div class="dpar">Part of ${esc(p.name.split(":")[0])}</div>`:""}${x.notes?`<div class="dnote">${esc(x.notes)}</div>`:""}</${tag}>`;
 }
 function agendaHTML(ro){
@@ -657,7 +659,7 @@ function planHTML(){
         <input data-k="title" value="${esc(se.title)}" placeholder="Topic / title"><input class="nt" data-k="notes" value="${esc(se.notes)}" placeholder="Notes for students (optional)"></div>`;
     }).join("")||`<div class="none">No classes</div>`;
     const list=due.map(x=>{const t=iType(x.type), d=pd(x.due);
-      return `<button class="pl-item${x.tbc?" tbc":""}" style="--tc:${t.color}" data-item="${x.id}"><span class="pd">${DOW[d.getDay()]}<span>${fmtShort(x.due)}</span></span><span><span class="pn">${esc(x.name)}${x.tbc?` <span class="tbc-flag">TBC</span>`:""}</span><span class="pm">${typeTag(x.type)}${venuesHTML(x)}${x.grace?`<span class="dtime">grace to ${fmtDay(x.grace)}</span>`:""}${x.weight?`<span class="dtime">${esc(x.weight)}</span>`:""}</span></span></button>`;}).join("")||`<div class="none">Nothing due</div>`;
+      return `<button class="pl-item${x.tbc?" tbc":""}" style="--tc:${t.color}" data-item="${x.id}"><span class="pd">${DOW[d.getDay()]}<span>${fmtShort(x.due)}</span></span><span><span class="pn">${esc(x.name)}${x.tbc?` <span class="tbc-flag">TBC</span>`:""}</span><span class="pm">${typeTag(x.type)}${venuesHTML(x)}${graceTag(x)}${x.weight?`<span class="dtime">${esc(x.weight)}</span>`:""}</span></span></button>`;}).join("")||`<div class="none">Nothing due</div>`;
     return `<section class="wk${w.brk?" break":""}" id="wk-${w.mon}" data-mon="${w.mon}" data-sun="${w.sun}">${head}<div class="pl-body"><div class="pl-col"><div class="col-h">Classes</div>${w.brk?`<div class="pl-off">${esc(w.breakLabel||"Break")} — no classes</div>`:sess}</div><div class="pl-col"><div class="col-h">Due this week</div>${list}<button class="add" data-additem="${w.mon}">+ Add deliverable</button></div></div></section>`;
   }).join("");
 }
