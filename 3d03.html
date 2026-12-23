@@ -208,7 +208,6 @@
       <span class="kicker">Physics Course Planner</span>
       <div id="courseTitle" contenteditable="true" spellcheck="false"></div>
     </div>
-    <select id="courseSel" class="course-sel" title="Switch course"></select>
     <div class="seg" id="viewSeg">
       <button data-view="plan">Plan</button>
       <button data-view="calendar">Weekly calendar</button>
@@ -261,12 +260,6 @@
 "use strict";
 /* ============================ constants ============================ */
 const COURSE={id:"3D03-W27", title:"PHYSICS 3D03 (W27)"};
-/* Course menu: the other courses live in index.html. */
-const COURSES=[
-  {id:"1E03-W27", label:"1E03 · Winter 2027", href:"index.html?course=1E03-W27"},
-  {id:"1D03-F27", label:"1D03 · Fall 2027 (archive)", href:"index.html?course=1D03-F27"},
-  {id:"3D03-W27", label:"3D03 · Winter 2027", href:"3d03.html"}
-];
 const SESSION_TYPES=[
   {id:"class", label:"Class", short:"Class", cls:"s-class", color:"#c2e0f4"},
   {id:"wp",    label:"Work period (no class)", short:"Work period", cls:"s-wp", color:"#bfedd2"},
@@ -813,9 +806,6 @@ $("#courseTitle").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDe
 $("#syncChip").addEventListener("click",()=>{if(dirty||!remoteExists) publish();});
 $("#publishBtn").addEventListener("click",publish);
 (function(){
-  const sel=$("#courseSel");
-  sel.innerHTML=COURSES.map(c=>`<option value="${c.id}"${c.id===COURSE.id?" selected":""}>${c.label}</option>`).join("");
-  sel.addEventListener("change",()=>{const c=COURSES.find(x=>x.id===sel.value); if(c) location.href=c.href;});
   $("#lockStudent").href=STUDENT_URL;
 })();
 
