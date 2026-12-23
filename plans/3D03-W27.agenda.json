@@ -163,12 +163,13 @@
       "parent": null,
       "notes": "",
       "weight": "Engagement",
-      "tbc": false,
-      "name": "Getting to Know You",
-      "due": "2027-01-10",
+      "tbc": true,
+      "name": "Getting to Know You (quiz)",
+      "due": "2027-01-08",
       "venues": [
         "avenue"
-      ]
+      ],
+      "grace": "2027-01-11"
     },
     {
       "id": "a7u0exf",
@@ -176,12 +177,13 @@
       "parent": null,
       "notes": "",
       "weight": "Engagement",
-      "tbc": false,
+      "tbc": true,
       "name": "Video Introduction",
-      "due": "2027-01-10",
+      "due": "2027-01-08",
       "venues": [
         "avenue"
-      ]
+      ],
+      "grace": "2027-01-11"
     },
     {
       "id": "2dmphc1",
@@ -189,23 +191,24 @@
       "parent": null,
       "notes": "Individual.",
       "weight": "15%",
-      "tbc": false,
+      "tbc": true,
       "name": "Assignment 1: 3-minute recorded presentation + one-page paper summary",
-      "due": "2027-01-17",
+      "due": "2027-01-15",
       "venues": [
         "avenue",
         "peerscholar"
-      ]
+      ],
+      "grace": "2027-01-18"
     },
     {
       "id": "y5g74s2",
       "type": "feedback",
       "parent": "2dmphc1",
-      "notes": "",
+      "notes": "Opens Tue Jan 19.",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A1 peer feedback on recorded presentations",
-      "due": "2027-01-24",
+      "due": "2027-01-22",
       "venues": [
         "peerscholar"
       ]
@@ -217,10 +220,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A1 self reflection",
-      "due": "2027-01-24",
+      "name": "A1 Presentation Self Reflection (quiz)",
+      "due": "2027-01-29",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -229,13 +232,14 @@
       "parent": null,
       "notes": "In pairs.",
       "weight": "15%",
-      "tbc": false,
+      "tbc": true,
       "name": "Assignment 2: Poster",
-      "due": "2027-01-31",
+      "due": "2027-01-29",
       "venues": [
         "avenue",
         "peerscholar"
-      ]
+      ],
+      "grace": "2027-02-01"
     },
     {
       "id": "3qqj0ks",
@@ -255,11 +259,12 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "Poster session reflection",
-      "due": "2027-01-31",
+      "name": "Fourth Year Thesis Poster Activity (quiz)",
+      "due": "2027-01-29",
       "venues": [
-        "peerscholar"
-      ]
+        "avenue"
+      ],
+      "grace": "2027-02-01"
     },
     {
       "id": "2xvsaqo",
@@ -278,11 +283,11 @@
       "id": "4g4g8dk",
       "type": "feedback",
       "parent": "jrutqjj",
-      "notes": "",
+      "notes": "Opens Tue Feb 2.",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A2 peer feedback on poster presentations",
-      "due": "2027-02-07",
+      "due": "2027-02-05",
       "venues": [
         "peerscholar"
       ]
@@ -294,10 +299,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A2 self reflection",
-      "due": "2027-02-07",
+      "name": "A2 Self Reflection and Team Evaluation (quiz)",
+      "due": "2027-02-12",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -306,12 +311,13 @@
       "parent": null,
       "notes": "Individual. E.g. research proposal or paper comparison.",
       "weight": "15%",
-      "tbc": false,
+      "tbc": true,
       "name": "Assignment 3: Persuasive writing (final version)",
       "due": "2027-03-05",
       "venues": [
         "avenue"
-      ]
+      ],
+      "grace": "2027-03-08"
     },
     {
       "id": "tklcedf",
@@ -321,19 +327,20 @@
       "weight": "",
       "tbc": true,
       "name": "A3 draft for peer review",
-      "due": "2027-02-22",
+      "due": "2027-02-19",
       "venues": [
         "avenue",
         "peerscholar"
-      ]
+      ],
+      "grace": "2027-02-22"
     },
     {
       "id": "ce8qcop",
       "type": "peerreview",
       "parent": "5wcmc3p",
-      "notes": "",
+      "notes": "Opens Tue Feb 23.",
       "weight": "Peer review 2%",
-      "tbc": false,
+      "tbc": true,
       "name": "A3 peer reviews",
       "due": "2027-02-26",
       "venues": [
@@ -361,10 +368,11 @@
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A4 group assessment and reflection",
-      "due": "2027-03-14",
+      "due": "2027-03-12",
       "venues": [
         "peerscholar"
-      ]
+      ],
+      "grace": "2027-03-15"
     },
     {
       "id": "h47hloc",
@@ -385,22 +393,23 @@
       "parent": "h47hloc",
       "notes": "",
       "weight": "",
-      "tbc": false,
+      "tbc": true,
       "name": "A5 Part 1: Abstract",
       "due": "2027-03-25",
       "venues": [
         "avenue"
-      ]
+      ],
+      "grace": "2027-03-28"
     },
     {
       "id": "1o4fbij",
       "type": "feedback",
       "parent": "h47hloc",
-      "notes": "",
+      "notes": "Opens Tue Mar 30.",
       "weight": "Peer review 2%",
       "tbc": true,
       "name": "A5 presentation feedback (week 12)",
-      "due": "2027-04-04",
+      "due": "2027-04-02",
       "venues": [
         "peerscholar"
       ]
@@ -425,10 +434,10 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "A5 presentation reflection",
+      "name": "A5 Self Reflection and Team Evaluation (quiz)",
       "due": "2027-04-07",
       "venues": [
-        "peerscholar"
+        "avenue"
       ]
     },
     {
@@ -443,6 +452,58 @@
       "venues": [
         "avenue"
       ]
+    },
+    {
+      "id": "8jx0t8a",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "Pick your partner (or ask to be assigned) and your preferred presentation day. Form linked on Avenue.",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 Group and Date Preferences (form)",
+      "due": "2027-01-22"
+    },
+    {
+      "id": "fh81nv6",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "Add your topic to the shared list so topics aren't repeated. Linked on Avenue.",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 Topic Selection",
+      "due": "2027-01-22"
+    },
+    {
+      "id": "u5tsnnd",
+      "type": "task",
+      "venues": [
+        "avenue"
+      ],
+      "parent": "jrutqjj",
+      "notes": "",
+      "weight": "2 pts",
+      "tbc": true,
+      "name": "A2 Pair Contract",
+      "due": "2027-01-22"
+    },
+    {
+      "id": "udur4iy",
+      "type": "reflection",
+      "venues": [
+        "avenue"
+      ],
+      "parent": null,
+      "notes": "",
+      "weight": "Engagement",
+      "tbc": true,
+      "name": "Engagement Self Evaluation (quiz)",
+      "due": "2027-04-07"
     }
   ]
 }

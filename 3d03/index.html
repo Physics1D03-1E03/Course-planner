@@ -595,7 +595,7 @@ function venueHTML(id){const v=venue(id); if(v.id==="none") return ""; return `<
 function venuesHTML(x){return (x.venues||[]).map(venueHTML).join("");}
 const inClass=x=>(x.venues||[]).includes("inclass");
 function typeTag(id){const t=iType(id); return `<span class="tt" style="background:${t.bg};border-color:${t.color};color:${t.ink}">${esc(t.label)}</span>`;}
-function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime:""; }
+function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime+(x.grace?` · grace to ${fmtDay(x.grace)}`:""):""; }
 function legendHTML(){
   const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}${t.id==="wp"?";opacity:.5;border:1.5px dotted #3FA06A":""}"></i>${esc(t.label)}</span>`).join("");
   const v=VENUES.filter(x=>x.id!=="none").map(x=>venueHTML(x.id)).join("");
@@ -655,7 +655,7 @@ function planHTML(){
         <input data-k="title" value="${esc(se.title)}" placeholder="Topic / title"><input class="nt" data-k="notes" value="${esc(se.notes)}" placeholder="Notes for students (optional)"></div>`;
     }).join("")||`<div class="none">No classes</div>`;
     const list=due.map(x=>{const t=iType(x.type), d=pd(x.due);
-      return `<button class="pl-item${x.tbc?" tbc":""}" style="--tc:${t.color}" data-item="${x.id}"><span class="pd">${DOW[d.getDay()]}<span>${fmtShort(x.due)}</span></span><span><span class="pn">${esc(x.name)}${x.tbc?` <span class="tbc-flag">TBC</span>`:""}</span><span class="pm">${typeTag(x.type)}${venuesHTML(x)}${x.weight?`<span class="dtime">${esc(x.weight)}</span>`:""}</span></span></button>`;}).join("")||`<div class="none">Nothing due</div>`;
+      return `<button class="pl-item${x.tbc?" tbc":""}" style="--tc:${t.color}" data-item="${x.id}"><span class="pd">${DOW[d.getDay()]}<span>${fmtShort(x.due)}</span></span><span><span class="pn">${esc(x.name)}${x.tbc?` <span class="tbc-flag">TBC</span>`:""}</span><span class="pm">${typeTag(x.type)}${venuesHTML(x)}${x.grace?`<span class="dtime">grace to ${fmtDay(x.grace)}</span>`:""}${x.weight?`<span class="dtime">${esc(x.weight)}</span>`:""}</span></span></button>`;}).join("")||`<div class="none">Nothing due</div>`;
     return `<section class="wk${w.brk?" break":""}" id="wk-${w.mon}" data-mon="${w.mon}" data-sun="${w.sun}">${head}<div class="pl-body"><div class="pl-col"><div class="col-h">Classes</div>${w.brk?`<div class="pl-off">${esc(w.breakLabel||"Break")} — no classes</div>`:sess}</div><div class="pl-col"><div class="col-h">Due this week</div>${list}<button class="add" data-additem="${w.mon}">+ Add deliverable</button></div></div></section>`;
   }).join("");
 }
@@ -718,6 +718,7 @@ function editItem(id,defDue){
     <label class="fl">Submitted on (pick any)</label><div class="opts">${VENUES.filter(v=>v.id!=="none").map(v=>`<button type="button" data-iven="${v.id}" class="${(x.venues||[]).includes(v.id)?"on":""}">${esc(v.label)}</button>`).join("")}</div><div class="hint2">None selected = nothing to submit (e.g. an event).</div>
     <div class="hint2">Online items are due ${esc(state.dueTime)} (change in Setup). “In class” items are shown as due in class.</div>
     <div class="frow"><div><label class="fl">Due date</label><input class="fi" type="date" id="fDue" value="${x.due}"></div>
+      <div><label class="fl">Grace until (optional)</label><input class="fi" type="date" id="fGrace" value="${x.grace||""}"></div>
       <div><label class="fl">Weight (optional)</label><input class="fi" type="text" id="fWeight" value="${esc(x.weight||"")}" placeholder="e.g. 10%"></div></div>
     <label class="fl">Part of (multi-stage chain)</label><select class="fi" id="fParent"><option value="">— none —</option>${parents.map(p=>`<option value="${p.id}"${p.id===x.parent?" selected":""}>${esc(p.name)} (${fmtShort(p.due)})</option>`).join("")}</select>
     <label class="fl">Notes (shown to students)</label><textarea class="fi" id="fNotes">${esc(x.notes)}</textarea>
@@ -726,7 +727,7 @@ function editItem(id,defDue){
   openPop(isNew?"New deliverable":"Edit deliverable",body,foot,()=>{
     const name=$("#fName").value.trim(); if(!name){toast("Give it a name"); return false;}
     const due=$("#fDue").value; if(!due){toast("Pick a due date"); return false;}
-    Object.assign(x,{name,due,type:picked("itype")||"assignment",venues:[...$("#popBody").querySelectorAll("[data-iven].on")].map(b=>b.dataset.iven),parent:$("#fParent").value||null,notes:$("#fNotes").value.trim(),weight:$("#fWeight").value.trim(),tbc:$("#fTbc").checked});
+    Object.assign(x,{name,due,type:picked("itype")||"assignment",venues:[...$("#popBody").querySelectorAll("[data-iven].on")].map(b=>b.dataset.iven),parent:$("#fParent").value||null,notes:$("#fNotes").value.trim(),weight:$("#fWeight").value.trim(),grace:$("#fGrace").value||undefined,tbc:$("#fTbc").checked});
     if(isNew) state.items.push(x);
   });
   wireOpts("itype"); $("#popBody").querySelectorAll("[data-iven]").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("on")));
