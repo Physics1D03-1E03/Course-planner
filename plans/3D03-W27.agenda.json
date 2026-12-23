@@ -91,8 +91,8 @@
       "notes": ""
     },
     "2027-02-23": {
-      "type": "wpin",
-      "title": "Peer feedback on A3",
+      "type": "class",
+      "title": "Teaching and communicating science",
       "notes": ""
     },
     "2027-02-25": {
@@ -101,8 +101,8 @@
       "notes": ""
     },
     "2027-03-02": {
-      "type": "class",
-      "title": "Teaching and communicating science",
+      "type": "wpin",
+      "title": "Revising A3 with peer feedback",
       "notes": ""
     },
     "2027-03-04": {
@@ -282,14 +282,27 @@
       "id": "4g4g8dk",
       "type": "feedback",
       "parent": "jrutqjj",
-      "notes": "Opens Tue Feb 9.",
+      "notes": "Weight covers all presentation days.",
       "weight": "Peer review 2%",
       "tbc": true,
-      "name": "A2 peer feedback on poster presentations",
-      "due": "2027-02-12",
+      "name": "A2 peer feedback (Feb 9 posters)",
+      "due": "2027-02-09",
       "venues": [
         "peerscholar"
       ]
+    },
+    {
+      "id": "82z8g0h",
+      "type": "feedback",
+      "venues": [
+        "peerscholar"
+      ],
+      "parent": "jrutqjj",
+      "notes": "",
+      "weight": "",
+      "tbc": true,
+      "name": "A2 peer feedback (Feb 11 posters)",
+      "due": "2027-02-11"
     },
     {
       "id": "etcpnmz",
@@ -393,21 +406,21 @@
       "weight": "",
       "tbc": true,
       "name": "A5 Part 1: Abstract",
-      "due": "2027-03-25",
+      "due": "2027-03-19",
       "venues": [
         "avenue"
       ],
-      "grace": "2027-03-28"
+      "grace": "2027-03-22"
     },
     {
       "id": "1o4fbij",
       "type": "feedback",
       "parent": "h47hloc",
-      "notes": "Opens Tue Mar 30.",
+      "notes": "Weight covers all presentation days.",
       "weight": "Peer review 2%",
       "tbc": true,
-      "name": "A5 presentation feedback (week 12)",
-      "due": "2027-04-02",
+      "name": "A5 peer feedback (Mar 30 talks)",
+      "due": "2027-03-30",
       "venues": [
         "peerscholar"
       ]
@@ -419,11 +432,24 @@
       "notes": "",
       "weight": "Peer review 2%",
       "tbc": true,
-      "name": "A5 presentation feedback (week 13)",
-      "due": "2027-04-07",
+      "name": "A5 peer feedback (Apr 1 talks)",
+      "due": "2027-04-01",
       "venues": [
         "peerscholar"
       ]
+    },
+    {
+      "id": "2oap94e",
+      "type": "feedback",
+      "venues": [
+        "peerscholar"
+      ],
+      "parent": "h47hloc",
+      "notes": "",
+      "weight": "",
+      "tbc": true,
+      "name": "A5 peer feedback (Apr 6 talks)",
+      "due": "2027-04-06"
     },
     {
       "id": "6nutcyt",
