@@ -51,24 +51,24 @@
       "notes": ""
     },
     "2027-01-19": {
-      "type": "wp",
-      "title": "Peer feedback on A1",
-      "notes": ""
-    },
-    "2027-01-21": {
       "type": "class",
       "title": "Writing for different purposes",
       "notes": ""
     },
-    "2027-01-26": {
+    "2027-01-21": {
       "type": "wp",
-      "title": "Assignment 1 revisions",
+      "title": "Peer feedback on A1",
       "notes": ""
     },
-    "2027-01-28": {
+    "2027-01-26": {
       "type": "class",
       "title": "Posters",
       "notes": "Includes time to finalize topics and pair contracts."
+    },
+    "2027-01-28": {
+      "type": "wp",
+      "title": "Assignment 1 revisions",
+      "notes": ""
     },
     "2027-02-02": {
       "type": "wpin",
