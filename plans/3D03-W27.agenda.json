@@ -143,17 +143,17 @@
     "2027-03-30": {
       "type": "pres",
       "title": "A5 presentations",
-      "notes": ""
+      "notes": "(Slides must be uploaded the day before by 11:59pm to Avenue)"
     },
     "2027-04-01": {
       "type": "pres",
       "title": "A5 presentations",
-      "notes": ""
+      "notes": "(Slides must be uploaded the day before by 11:59pm to Avenue)"
     },
     "2027-04-06": {
       "type": "pres",
       "title": "A5 presentations",
-      "notes": ""
+      "notes": "(Slides must be uploaded the day before by 11:59pm to Avenue)"
     }
   },
   "items": [
@@ -442,7 +442,8 @@
         "avenue"
       ],
       "short": "A5 abstract",
-      "comp": "graded"
+      "comp": "graded",
+      "grace": "2027-03-22"
     },
     {
       "id": "1o4fbij",

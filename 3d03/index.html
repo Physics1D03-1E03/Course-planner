@@ -655,7 +655,7 @@ const compOf=x=>x.comp||defComp(x);
 const isBig=x=>compOf(x)==="graded";
 const aKey=x=>{const m=/^(?:Assignment\s*|A)(\d+)\b/i.exec(x.short||x.name); return m?"A"+m[1]:null;};
 const calLabel=x=>x.short||x.name;
-const graceLabel=x=>aKey(x)||calLabel(x);
+const graceLabel=x=>(!x.parent&&aKey(x))||calLabel(x); /* "A1 grace ends", but "A5 abstract grace ends" for a part */
 const submits=x=>(x.venues||[]).some(v=>v==="avenue"||v==="peerscholar");
 const isBar=x=>!!(x.opens&&x.opens<x.due);
 const fmtComma=s=>{const d=pd(s); return `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`;};
