@@ -277,39 +277,6 @@
   .pop-pill.lec{background:#EDF1F6; border-color:var(--slate); color:var(--slate);}
   .pop-pill.lab{background:var(--lab-bg); border-color:var(--lab); color:var(--lab-ink);}
 
-  /* ================= ics export dialog ================= */
-  .ics-sec{border:1px solid var(--line); border-radius:5px; margin-bottom:9px; overflow:hidden;}
-  .ics-sec-row{display:flex; align-items:center; gap:10px; padding:9px 11px; background:var(--paper);}
-  .ics-sec-row b{font-size:14px;}
-  .ics-sec-row .pat{font-family:var(--mono); font-size:10.5px; color:var(--faint); letter-spacing:.04em;}
-  .ics-sec-row .who{font-size:11.5px; color:var(--muted); font-style:italic;}
-  .ics-sec-row .sp{flex:1;}
-  .ics-exp{border:none; background:none; font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:4px 6px; border-radius:3px; display:flex; align-items:center; gap:4px;}
-  .ics-exp:hover{background:var(--bg); color:var(--ink);}
-  .ics-exp .chev{transition:transform .15s; display:inline-block;}
-  .ics-sec.open .ics-exp .chev{transform:rotate(90deg);}
-  .tri{display:inline-flex; border:1px solid var(--line); border-radius:4px; overflow:hidden; flex:none; background:var(--paper);}
-  .tri button{border:none; background:none; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; padding:4px 8px; color:var(--faint); border-left:1px solid var(--line); cursor:pointer;}
-  .tri button:first-child{border-left:none;}
-  .tri button:hover{color:var(--ink);}
-  .tri button.on[data-m="busy"]{background:var(--slate); color:#fff;}
-  .tri button.on[data-m="free"]{background:#EDF1F6; color:var(--slate); font-weight:700;}
-  .tri button.on[data-m="off"]{background:#F4F7F9; color:var(--muted); font-weight:700;}
-  .ics-lecs{display:none; border-top:1px solid var(--line-soft); background:#FAFBFC; max-height:260px; overflow-y:auto;}
-  .ics-sec.open .ics-lecs{display:block;}
-  .ics-lec{display:flex; align-items:center; gap:8px; padding:5px 11px; font-size:12.5px; border-top:1px solid var(--line-soft);}
-  .ics-lec:first-child{border-top:none;}
-  .ics-lec .d{font-family:var(--mono); font-size:11px; color:var(--muted); flex:none; width:86px;}
-  .ics-lec .n{font-family:var(--mono); font-size:11px; color:var(--faint); flex:none;}
-  .ics-lec .t{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .ics-lec .tri button{padding:3px 6px; font-size:9px;}
-  .ics-lec .rst{border:none; background:none; color:var(--accent); font-size:12px; padding:2px 4px; cursor:pointer; visibility:hidden;}
-  .ics-lec.ov .rst{visibility:visible;}
-  .ics-lec.ov .d{color:var(--accent); font-weight:700;}
-  .ics-extras{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
-  .ics-extras label{display:flex; gap:8px; align-items:center; font-size:13px;}
-  .ics-warn{background:var(--pre-bg); border-left:4px solid var(--pre); border-radius:3px; padding:7px 10px; font-size:12.5px; line-height:1.4; color:var(--pre-ink); margin-bottom:11px;}
-  .ics-foot{display:flex; justify-content:flex-end; gap:8px; padding:11px 16px; border-top:1px solid var(--line-soft); position:sticky; bottom:0; background:var(--paper);}
 
   /* ================= setup drawer ================= */
   .scrim{position:fixed; inset:0; background:rgba(34,48,60,.42); z-index:80; display:none;}
@@ -385,12 +352,8 @@
         <button class="btn primary" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
         <div class="menu" id="exportMenu">
           <div class="grp">Share</div>
-          <button id="studentBtn">Student calendar (HTML for Avenue)</button>
-          <div class="sep"></div>
-          <div class="grp">Calendar file</div>
-          <button id="icsBtn">Section schedule (.ics)</button>
-          <button id="icsPickBtn">Custom export (.ics)…</button>
-          <div class="hint">The live student page is first-year/?course=&lt;id&gt;&amp;view=student — it always shows the latest published plan. Link or embed that in Avenue. This button downloads a one-off copy.</div>
+          <button id="studentBtn">Copy Avenue embed code</button>
+          <div class="hint">Copies a one-line embed of the live student page for the course that's open. It always shows the latest published plan; paste it into an Avenue HTML page.</div>
         </div>
       </div>
     </div>
@@ -410,14 +373,6 @@
   <div class="pop">
     <div class="pop-head"><span class="pno" id="popNo"></span><span class="pt" id="popTitle"></span><button class="px" id="popClose">×</button></div>
     <div class="pop-body" id="popBody"></div>
-  </div>
-</div>
-
-<div class="pscrim" id="icsScrim">
-  <div class="pop" style="max-width:640px;">
-    <div class="pop-head"><span class="pt">Export calendar (.ics)</span><button class="px" id="icsClose">×</button></div>
-    <div class="pop-body" id="icsBody"></div>
-    <div class="ics-foot"><button class="btn" id="icsCancel">Cancel</button><button class="btn primary" id="icsGo">Export .ics</button></div>
   </div>
 </div>
 
@@ -1396,7 +1351,7 @@ function renderSetup(){
       <button class="ri-x" data-delnc="${r.id}">×</button></div>`).join("")}
     <button class="add-row" id="addNc">+ no-class date</button></div>
   <div class="sect"><h3>Sections</h3>
-    <p class="sub">Each section teaches the same sequence on its own meeting days. Class time is optional and only affects the .ics export (blank = all-day events).</p>
+    <p class="sub">Each section teaches the same sequence on its own meeting days. Class time is optional.</p>
     ${state.sections.map(s=>{const p=projectSection(s);
       return `<div class="sec-block" data-sec="${s.id}">
         <div class="sb-head"><input type="text" data-secname="${s.id}" value="${esc(s.name)}">
@@ -1580,152 +1535,6 @@ $("#drawerBody").addEventListener("click",e=>{
   else if(t.id==="addMid"){state.midterms.push({id:uid(),label:"Midterm "+(state.midterms.length+1),date:state.term.start,start:"19:00",end:"20:45"}); save(); renderSetup();}
 });
 
-/* ============================ .ics export ============================ */
-function icsDate(s){return s.replace(/-/g,"");}
-function icsDateTime(dateS,timeS){return icsDate(dateS)+"T"+timeS.replace(":","")+"00";}
-function buildICS(sec){
-  const p=projectSection(sec); const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Course Planner//EN","CALSCALE:GREGORIAN"];
-  const fold=t=>(t||"").replace(/\n/g,"\\n");
-  function ev(o){lines.push("BEGIN:VEVENT","UID:"+uid()+"@courseplanner","SUMMARY:"+fold(o.summary));
-    if(o.allday){lines.push("DTSTART;VALUE=DATE:"+icsDate(o.start),"DTEND;VALUE=DATE:"+icsDate(o.end));}
-    else{lines.push("DTSTART:"+icsDateTime(o.date,o.tstart),"DTEND:"+icsDateTime(o.date,o.tend));}
-    if(o.loc) lines.push("LOCATION:"+fold(o.loc)); lines.push("END:VEVENT");}
-  p.rows.filter(r=>r.kind==="lecture").forEach(r=>{const l=r.lec; const num=lectureNumber(l);
-    const title="L"+String(num).padStart(2,"0")+" — "+((l.type==="lab"?labPrefix(l)+" ":"")+(l.title||"")).replace(/\$/g,"");
-    if(sec.time && sec.len){const[h,mi]=sec.time.split(":").map(Number); const tEnd=new Date(0,0,0,h,mi+sec.len);
-      ev({summary:title,date:r.iso,tstart:sec.time,tend:String(tEnd.getHours()).padStart(2,"0")+":"+String(tEnd.getMinutes()).padStart(2,"0"),loc:sec.room});}
-    else ev({allday:true,summary:title,start:r.iso,end:iso(addDays(pd(r.iso),1)),loc:sec.room});
-  });
-  p.rows.filter(r=>r.kind==="skip").forEach(r=>ev({allday:true,summary:"No class — "+(r.reason||"cancelled"),start:r.iso,end:iso(addDays(pd(r.iso),1))}));
-  const ld=bandData("lab"), td=bandData("tut");
-  state.labs.forEach(L=>{const sp=ld.spans[L.id]; if(sp) ev({allday:true,summary:"Lab: "+L.name,start:sp.start,end:iso(addDays(pd(sp.end),1))});});
-  state.tuts.forEach(L=>{const sp=td.spans[L.id]; if(sp) ev({allday:true,summary:"Tutorial: "+L.name,start:sp.start,end:iso(addDays(pd(sp.end),1))});});
-  hwSchedule().forEach(x=>ev({allday:true,summary:"Weekly HW "+x.n+" due",start:x.date,end:iso(addDays(pd(x.date),1))}));
-  state.midterms.forEach(m=>ev({summary:m.label,date:m.date,tstart:m.start,tend:m.end}));
-  lines.push("END:VCALENDAR"); return lines.join("\r\n");
-}
-$("#icsBtn").addEventListener("click",()=>{
-  let s=state.sections.find(x=>x.id===state.ui.calSection);
-  if(!s){s=state.sections[0]; toast(`Exporting ${s.name} — pick a section in Calendar to export another`);}
-  else toast(`${s.name} schedule exported`);
-  const blob=new Blob([buildICS(s)],{type:"text/calendar"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=`${(state.courseTitle||"course").replace(/[^\w-]+/g,"-").toLowerCase()}-${s.name}.ics`; a.click(); URL.revokeObjectURL(a.href);
-});
-
-/* ---- custom .ics export: pick sections & individual classes, busy vs free ---- */
-/* Kept in localStorage (NOT the shared cloud plan) so each instructor's busy/free
-   choices stay their own — cloud sync is last-writer-wins and would clobber them. */
-const ICSKEY="coursePlanner.icsPrefs.v2";
-let icsMem=null; /* in-memory copy — localStorage is best-effort only, since sandboxed
-   viewers (e.g. an HTML preview pane) throw SecurityError on storage access */
-function icsPrefs(){
-  if(icsMem) return icsMem;
-  let p=null; try{p=JSON.parse(localStorage.getItem(ICSKEY));}catch(e){}
-  if(!p||typeof p!=="object") p={};
-  p.secs=p.secs||{}; p.ov=p.ov||{};
-  p.extras=Object.assign({labs:true,tuts:true,hw:true,mids:true},p.extras||{});
-  icsMem=p; return p;
-}
-function saveIcsPrefs(p){icsMem=p; try{localStorage.setItem(ICSKEY,JSON.stringify(p));}catch(e){}}
-function secMode(p,secId){return p.secs[secId]||"free";}
-function dayMode(p,secId,dow){return (p.ov[secId]&&p.ov[secId][dow])||secMode(p,secId);}
-
-const MODE_LBL={busy:"Busy",free:"Free",off:"Off"};
-function triHTML(cur,attrs){
-  return `<span class="tri">`+["busy","free","off"].map(m=>
-    `<button data-m="${m}" ${attrs} class="${cur===m?"on":""}" title="${m==="busy"?"Blocks time in your calendar":m==="free"?"Shows for reference, doesn't block time":"Not exported"}">${MODE_LBL[m]}</button>`).join("")+`</span>`;
-}
-function renderIcsDialog(){
-  const p=icsPrefs();
-  const anyTimed=state.sections.some(s=>s.time&&s.len);
-  const warn=anyTimed?"":`<div class="ics-warn">No section has a class time set, so lectures export as <b>all-day events</b> — most calendar apps treat those as free regardless of the Busy setting. Add times in Setup → Sections for Busy to actually block time.</div>`;
-  const secs=state.sections.map(sec=>{
-    const mode=secMode(p,sec.id);
-    const proj=projectSection(sec);
-    const rows=sec.days.map(dow=>{
-      const eff=dayMode(p,sec.id,dow), ov=p.ov[sec.id]&&p.ov[sec.id][dow];
-      const n=proj.rows.filter(r=>r.kind==="lecture"&&pd(r.iso).getDay()===dow).length;
-      return `<div class="ics-lec ${ov?"ov":""}"><span class="d">${["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"][dow]}</span><span class="t">${n} class${n===1?"":"es"}</span>${triHTML(eff,`data-icsday="${sec.id}" data-dow="${dow}"`)}<button class="rst" data-icsrst="${sec.id}" data-dow="${dow}" title="Reset to section default">↺</button></div>`;
-    }).join("");
-    return `<div class="ics-sec" data-icssec-wrap="${sec.id}">
-      <div class="ics-sec-row"><b>${esc(sec.name)}</b><span class="pat">${pat(sec.days)}</span>${sec.instructor?`<span class="who">${esc(sec.instructor)}</span>`:""}<span class="sp"></span>${triHTML(mode,`data-icssec="${sec.id}"`)}<button class="ics-exp" data-icsexp="${sec.id}"><span class="chev">▸</span> days</button></div>
-      <div class="ics-lecs">${rows||`<div class="ics-lec"><span class="t pop-empty">No scheduled classes.</span></div>`}</div>
-    </div>`;
-  }).join("");
-  $("#icsBody").innerHTML=`${warn}
-    <div class="pop-sub">Sections</div>${secs}
-    <div class="hint" style="padding:0 2px 8px;">Set a whole section, then expand <b>days</b> to override one weekday — e.g. mark a colleague's section Free but its Fridays Busy if you're covering that slot.</div>
-    <div class="pop-sub">Also include (once, not per section)</div>
-    <div class="ics-extras">
-      <label><input type="checkbox" data-icsx="labs" ${p.extras.labs?"checked":""}> Lab bands (all-day, free)</label>
-      <label><input type="checkbox" data-icsx="tuts" ${p.extras.tuts?"checked":""}> Tutorial bands (all-day, free)</label>
-      <label><input type="checkbox" data-icsx="hw" ${p.extras.hw?"checked":""}> Homework due dates (all-day, free)</label>
-      <label><input type="checkbox" data-icsx="mids" ${p.extras.mids?"checked":""}> Midterms (timed, busy)</label>
-    </div>`;
-}
-$("#icsBody").addEventListener("click",e=>{
-  const t=e.target.closest("button,input"); if(!t) return;
-  const p=icsPrefs();
-  if(t.dataset.icsexp!==undefined){const w=t.closest(".ics-sec"); w.classList.toggle("open"); const id=w.dataset.icssecWrap; if(w.classList.contains("open")) icsOpenSecs.add(id); else icsOpenSecs.delete(id); return;}
-  if(t.dataset.icssec){p.secs[t.dataset.icssec]=t.dataset.m; delete p.ov[t.dataset.icssec]; saveIcsPrefs(p); renderIcsDialog(); keepIcsOpen(); return;}
-  if(t.dataset.icsday){const sid=t.dataset.icsday, dow=t.dataset.dow;
-    if(t.dataset.m===secMode(p,sid)){if(p.ov[sid]) delete p.ov[sid][dow];}
-    else{(p.ov[sid]=p.ov[sid]||{})[dow]=t.dataset.m;}
-    saveIcsPrefs(p); renderIcsDialog(); keepIcsOpen(); return;}
-  if(t.dataset.icsrst){const sid=t.dataset.icsrst; if(p.ov[sid]) delete p.ov[sid][t.dataset.dow]; saveIcsPrefs(p); renderIcsDialog(); keepIcsOpen(); return;}
-  if(t.dataset.icsx){p.extras[t.dataset.icsx]=t.checked; saveIcsPrefs(p); return;}
-});
-const icsOpenSecs=new Set();
-function keepIcsOpen(){icsOpenSecs.forEach(id=>{const w=$("#icsBody").querySelector(`[data-icssec-wrap="${id}"]`); if(w) w.classList.add("open");});}
-
-function buildCombinedICS(){
-  const p=icsPrefs();
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Course Planner//EN","CALSCALE:GREGORIAN"];
-  const fold=t=>(t||"").replace(/\n/g,"\\n");
-  let count=0;
-  /* stable UIDs so re-importing an updated file replaces events instead of duplicating (in clients that honour UID) */
-  function ev(o){count++;
-    lines.push("BEGIN:VEVENT","UID:"+o.uid+"@courseplanner","SUMMARY:"+fold(o.summary),
-      "TRANSP:"+(o.busy?"OPAQUE":"TRANSPARENT"));
-    if(o.allday){lines.push("DTSTART;VALUE=DATE:"+icsDate(o.start),"DTEND;VALUE=DATE:"+icsDate(o.end));}
-    else{lines.push("DTSTART:"+icsDateTime(o.date,o.tstart),"DTEND:"+icsDateTime(o.date,o.tend));}
-    if(o.loc) lines.push("LOCATION:"+fold(o.loc)); lines.push("END:VEVENT");}
-  state.sections.forEach(sec=>{
-    const proj=projectSection(sec);
-    proj.rows.filter(r=>r.kind==="lecture").forEach(r=>{
-      const mode=dayMode(p,sec.id,pd(r.iso).getDay()); if(mode==="off") return;
-      const num=lectureNumber(r.lec);
-      const title=sec.name+" · L"+String(num).padStart(2,"0")+" — "+((r.lec.type==="lab"?labPrefix(r.lec)+" ":"")+(r.lec.title||"")).replace(/\$/g,"");
-      const busy=mode==="busy";
-      if(sec.time && sec.len){const[h,mi]=sec.time.split(":").map(Number); const tEnd=new Date(0,0,0,h,mi+sec.len);
-        ev({uid:sec.id+"-"+r.iso,busy,summary:title,date:r.iso,tstart:sec.time,tend:String(tEnd.getHours()).padStart(2,"0")+":"+String(tEnd.getMinutes()).padStart(2,"0"),loc:sec.room});}
-      else ev({uid:sec.id+"-"+r.iso,busy,summary:title,allday:true,start:r.iso,end:iso(addDays(pd(r.iso),1)),loc:sec.room});
-    });
-    if(secMode(p,sec.id)==="busy")
-      proj.rows.filter(r=>r.kind==="skip").forEach(r=>ev({uid:sec.id+"-skip-"+r.iso,busy:false,allday:true,summary:sec.name+" · No class — "+(r.reason||"cancelled"),start:r.iso,end:iso(addDays(pd(r.iso),1))}));
-  });
-  if(p.extras.labs){const ld=bandData("lab");
-    state.labs.forEach(L=>{const sp=ld.spans[L.id]; if(sp) ev({uid:"lab-"+L.id,busy:false,allday:true,summary:"Lab: "+L.name,start:sp.start,end:iso(addDays(pd(sp.end),1))});});}
-  if(p.extras.tuts){const td=bandData("tut");
-    state.tuts.forEach(L=>{const sp=td.spans[L.id]; if(sp) ev({uid:"tut-"+L.id,busy:false,allday:true,summary:"Tutorial: "+L.name,start:sp.start,end:iso(addDays(pd(sp.end),1))});});}
-  if(p.extras.hw) hwSchedule().forEach(x=>ev({uid:"hw-"+x.n,busy:false,allday:true,summary:"Weekly HW "+x.n+" due",start:x.date,end:iso(addDays(pd(x.date),1))}));
-  if(p.extras.mids) state.midterms.forEach(m=>ev({uid:"mid-"+m.id,busy:true,summary:m.label,date:m.date,tstart:m.start,tend:m.end}));
-  lines.push("END:VCALENDAR");
-  return {ics:lines.join("\r\n"),count};
-}
-$("#icsPickBtn").addEventListener("click",()=>{icsOpenSecs.clear(); renderIcsDialog(); $("#icsScrim").classList.add("open");});
-function closeIcs(){$("#icsScrim").classList.remove("open");}
-$("#icsClose").addEventListener("click",closeIcs);
-$("#icsCancel").addEventListener("click",closeIcs);
-$("#icsScrim").addEventListener("click",e=>{if(e.target.id==="icsScrim") closeIcs();});
-$("#icsGo").addEventListener("click",()=>{
-  const {ics,count}=buildCombinedICS();
-  if(!count){toast("Nothing selected — everything is set to Off."); return;}
-  const blob=new Blob([ics],{type:"text/calendar"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=`${(state.courseTitle||"course").replace(/[^\w-]+/g,"-").toLowerCase()}-combined.ics`; a.click(); URL.revokeObjectURL(a.href);
-  closeIcs(); toast(`${count} events exported`);
-});
-
 /* ============================ student export (calendar, read-only) ============================ */
 function buildStudentHTML(){
   const css=document.querySelector("style").textContent
@@ -1794,11 +1603,11 @@ document.addEventListener('click',function(e){
 document.querySelectorAll('.cal-cell').forEach(function(c){if(c.getAttribute('data-date')===t)c.classList.add('today');});})();
 <\/script></body></html>`;
 }
-$("#studentBtn").addEventListener("click",()=>{
-  if(!katexReady){toast("Math is still loading — try again in a second."); return;}
-  const blob=new Blob([buildStudentHTML()],{type:"text/html"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=`${(state.courseTitle||"course").replace(/[^\w-]+/g,"-").toLowerCase()}-student-schedule.html`;
-  a.click(); URL.revokeObjectURL(a.href); toast("Student calendar exported");
+$("#studentBtn").addEventListener("click",async()=>{
+  const url=location.origin+location.pathname+"?course="+encodeURIComponent(COURSE.id)+"&view=student";
+  const code=`<iframe src="${url}" title="${(state.courseTitle||COURSE.id).replace(/"/g,"&quot;")} course calendar" width="100%" height="900" style="border:0"></iframe>`;
+  try{ await navigator.clipboard.writeText(code); toast("Embed code copied. Paste it into an Avenue HTML page."); }
+  catch(e){ prompt("Copy this embed code for Avenue:",code); }
 });
 
 /* ============================ save / open ============================ */
