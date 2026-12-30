@@ -405,8 +405,7 @@
       "due": "2027-03-19",
       "venues": [
         "avenue"
-      ],
-      "grace": "2027-03-22"
+      ]
     },
     {
       "id": "1o4fbij",
@@ -534,7 +533,6 @@
       ],
       "parent": "2dmphc1",
       "due": "2027-01-15",
-      "grace": "2027-01-18",
       "notes": "",
       "weight": "5% (video)",
       "tbc": true
