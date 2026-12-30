@@ -302,6 +302,13 @@
 
 <script>
 "use strict";
+/* GitHub Pages lets browsers cache this page for ~10 min. Check for a newer copy and reload once if there is one. */
+(async function(){try{
+  const u=location.href.split("#")[0], k="cp.fresh:"+location.pathname;
+  const old=await (await fetch(u,{cache:"force-cache"})).text();
+  const now=await (await fetch(u,{cache:"reload"})).text();
+  if(old!==now && !sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); location.reload();} else sessionStorage.removeItem(k);
+}catch(e){}})();
 /* ============================ constants ============================ */
 const COURSE={id:"3D03-W27", title:"PHYSICS 3D03 (W27)"};
 const SESSION_TYPES=[

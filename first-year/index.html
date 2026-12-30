@@ -389,6 +389,13 @@
 
 <script>
 "use strict";
+/* GitHub Pages lets browsers cache this page for ~10 min. Check for a newer copy and reload once if there is one. */
+(async function(){try{
+  const u=location.href.split("#")[0], k="cp.fresh:"+location.pathname;
+  const old=await (await fetch(u,{cache:"force-cache"})).text();
+  const now=await (await fetch(u,{cache:"reload"})).text();
+  if(old!==now && !sessionStorage.getItem(k)){sessionStorage.setItem(k,"1"); location.reload();} else sessionStorage.removeItem(k);
+}catch(e){}})();
 /* ============================ data ============================ */
 const PALETTE=[["#FFF1B8","#E3B31C"],["#FAD2DC","#D55278"],["#CFE5FA","#4889CC"],["#DCEFC7","#6FA84B"],["#FCDFC0","#D98A3D"],["#E6DAF5","#8C68C0"],["#C9EDE7","#3DA193"],["#F2D9CF","#C06A4A"]];
 const SECPAL=["#3B6FD4","#B5478A","#7C5CBF","#C8702A","#6B5BD0","#138A86","#C0504A","#477E9C"];
