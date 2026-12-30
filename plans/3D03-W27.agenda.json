@@ -163,7 +163,7 @@
       "parent": null,
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "Getting to Know You (quiz)",
       "due": "2027-01-08",
       "venues": [
@@ -178,7 +178,7 @@
       "parent": null,
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "Video Introduction",
       "due": "2027-01-08",
       "venues": [
@@ -193,7 +193,7 @@
       "parent": null,
       "notes": "Individual.",
       "weight": "15% (10% summary, 5% video)",
-      "tbc": true,
+      "tbc": false,
       "name": "Assignment 1: one-page paper summary (final version) and 3-minute video",
       "due": "2027-01-22",
       "venues": [
@@ -209,7 +209,7 @@
       "parent": "2dmphc1",
       "notes": "Opens Thu Jan 14.",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A1 peer feedback on draft summary",
       "due": "2027-01-18",
       "venues": [
@@ -225,7 +225,7 @@
       "parent": "2dmphc1",
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "A1 Presentation Self Reflection (quiz)",
       "due": "2027-01-29",
       "venues": [
@@ -240,7 +240,7 @@
       "parent": null,
       "notes": "In pairs.",
       "weight": "15%",
-      "tbc": true,
+      "tbc": false,
       "name": "Assignment 2: Poster",
       "due": "2027-02-05",
       "venues": [
@@ -270,7 +270,7 @@
       "parent": "3qqj0ks",
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "Thesis Poster Session Reflection (quiz)",
       "due": "2027-01-29",
       "venues": [
@@ -285,7 +285,7 @@
       "parent": "jrutqjj",
       "notes": "Presenting Feb 9 or Feb 11.",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 poster presentation",
       "due": "2027-02-09",
       "venues": [
@@ -299,7 +299,7 @@
       "parent": "jrutqjj",
       "notes": "Weight covers all presentation days.",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 peer feedback (Feb 9 posters)",
       "due": "2027-02-09",
       "venues": [
@@ -317,7 +317,7 @@
       "parent": "jrutqjj",
       "notes": "",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 peer feedback (Feb 11 posters)",
       "due": "2027-02-11",
       "short": "A2 peer feedback",
@@ -329,7 +329,7 @@
       "parent": "jrutqjj",
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 Self Reflection and Team Evaluation (quiz)",
       "due": "2027-02-26",
       "venues": [
@@ -344,7 +344,7 @@
       "parent": null,
       "notes": "Individual. E.g. research proposal or paper comparison.",
       "weight": "15%",
-      "tbc": true,
+      "tbc": false,
       "name": "Assignment 3: Persuasive writing (final version)",
       "due": "2027-03-05",
       "venues": [
@@ -360,7 +360,7 @@
       "parent": "5wcmc3p",
       "notes": "",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A3 draft for peer review",
       "due": "2027-02-22",
       "venues": [
@@ -375,7 +375,7 @@
       "parent": "5wcmc3p",
       "notes": "Opens Tue Feb 23.",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A3 peer reviews",
       "due": "2027-02-26",
       "venues": [
@@ -391,7 +391,7 @@
       "parent": null,
       "notes": "Groups of 3–4. Submit before class; shared in class Mar 11.",
       "weight": "10%",
-      "tbc": true,
+      "tbc": false,
       "name": "Assignment 4: Communicating physics to different audiences",
       "due": "2027-03-10",
       "venues": [
@@ -406,7 +406,7 @@
       "parent": "r73nj7d",
       "notes": "",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A4 group assessment and reflection",
       "due": "2027-03-12",
       "venues": [
@@ -421,7 +421,7 @@
       "parent": null,
       "notes": "In pairs. Presentations run Mar 30 – Apr 6.",
       "weight": "20%",
-      "tbc": true,
+      "tbc": false,
       "name": "Assignment 5: 12-minute conference-style talk",
       "due": "2027-03-30",
       "venues": [
@@ -435,7 +435,7 @@
       "parent": "h47hloc",
       "notes": "",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A5 Part 1: Abstract",
       "due": "2027-03-19",
       "venues": [
@@ -450,7 +450,7 @@
       "parent": "h47hloc",
       "notes": "Weight covers all presentation days.",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A5 peer feedback (Mar 30 talks)",
       "due": "2027-03-30",
       "venues": [
@@ -465,7 +465,7 @@
       "parent": "h47hloc",
       "notes": "",
       "weight": "Peer review 2%",
-      "tbc": true,
+      "tbc": false,
       "name": "A5 peer feedback (Apr 1 talks)",
       "due": "2027-04-01",
       "venues": [
@@ -483,7 +483,7 @@
       "parent": "h47hloc",
       "notes": "",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A5 peer feedback (Apr 6 talks)",
       "due": "2027-04-06",
       "short": "A5 peer feedback",
@@ -495,7 +495,7 @@
       "parent": "h47hloc",
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "A5 Self Reflection and Team Evaluation (quiz)",
       "due": "2027-04-07",
       "venues": [
@@ -528,7 +528,7 @@
       "parent": "jrutqjj",
       "notes": "Pick your partner (or ask to be assigned) and your preferred presentation day. Form linked on Avenue.",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 Group and Date Preferences (form)",
       "due": "2027-01-22",
       "short": "A2 partner preferences",
@@ -543,7 +543,7 @@
       "parent": "jrutqjj",
       "notes": "Add your topic to the shared list so topics aren't repeated. Linked on Avenue.",
       "weight": "2 pts",
-      "tbc": true,
+      "tbc": false,
       "name": "A2 Topic and Pair Contract",
       "due": "2027-01-29",
       "short": "A2 topic + pair contract",
@@ -558,7 +558,7 @@
       "parent": null,
       "notes": "",
       "weight": "Engagement",
-      "tbc": true,
+      "tbc": false,
       "name": "Engagement Self Evaluation (quiz)",
       "due": "2027-04-07",
       "short": "Engagement self evaluation",
@@ -575,7 +575,7 @@
       "due": "2027-01-13",
       "notes": "",
       "weight": "",
-      "tbc": true,
+      "tbc": false,
       "short": "A1 draft summary",
       "comp": "graded"
     }
