@@ -73,9 +73,10 @@
   .hol{font-size:12.5px; font-weight:700; color:#5a6370; padding:5px 4px;}
   .brk-strip{text-align:center; font-weight:700; color:#5a6370; padding:11px; font-size:13.5px;}
   .wk.brk{background:#F1F5F8; box-shadow:none; border-color:var(--line);}
-  .ci{display:block; width:100%; text-align:left; background:none; border:0; border-radius:0; font:inherit; color:#3d4654; margin:0 0 4px; padding:1px 0 1px 10px; font-size:13px; line-height:1.3; overflow-wrap:anywhere;}
-  .ci.big{border-left:4px solid var(--c); color:var(--c); font-weight:700; font-size:14px; padding:2px 0 2px 8px; margin-bottom:6px;}
-  .ci.past{opacity:.5;}
+  .ci{display:block; width:100%; text-align:left; background:none; border:0; border-radius:0; font:inherit; margin:0 0 5px; overflow-wrap:anywhere;}
+  .ci.sm{border-left:3px solid #5b7a9d; color:#3f5874; font-weight:500; font-size:13px; line-height:1.3; padding:1px 0 1px 10px;}
+  .ci.big{border-left:5px solid var(--c); color:var(--c); font-weight:700; font-size:14px; line-height:1.3; padding:2px 0 2px 8px; margin-bottom:6px;}
+  .ci.past{opacity:.72;}
   details.ci summary{list-style:none; cursor:pointer;}
   details.ci summary::-webkit-details-marker{display:none;}
   details.ci summary::after{content:"\00a0›"; color:var(--faint); font-weight:400;}
@@ -183,7 +184,7 @@
   .sess,.ci{cursor:pointer;}
   .sess:hover,button.ci:hover{filter:brightness(.85);}
   .cal .cc[data-add]{cursor:copy;}
-  .ci.tbc{border-style:none;} .ci.big.tbc{border-left-style:dashed!important;}
+  .ci.tbc{border-style:none;} .ci.tbc{border-left-style:dashed!important;}
   .tbc{border-style:dashed!important; border-left-style:solid!important;}
   .grace-tag{font-family:var(--mono); font-size:9.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:1.5px 6px; border-radius:3px; border:1px dashed #8A9AAB; color:#48545F; background:repeating-linear-gradient(-45deg,#fff 0 4px,#EEF2F5 4px 8px); white-space:nowrap;}
   .tbc-flag{font-family:var(--mono); font-size:9.5px; font-weight:700; color:#A03A2E; border:1px dashed #E3A198; border-radius:3px; padding:0 5px; background:#FBEDEA;}
@@ -618,20 +619,17 @@ function typeTag(id){const t=iType(id); return `<span class="tt" style="backgrou
 function dueWhen(x){ const v=(x.venues||[]).filter(z=>z!=="inclass"); return v.length?state.dueTime:""; }
 const graceTag=x=>x.grace?`<span class="grace-tag">Grace to ${fmtDay(x.grace)}</span>`:"";
 /* calendar classification, all from the data */
-const PAL=["#2563c9","#c2570c","#15803d","#9333b8","#be123c","#0e7490","#a16207","#4d7c0f"];
 const isBig=x=>x.type==="assignment"&&!x.parent;                       /* graded assignment: bold with a side bar */
 const aKey=x=>{const m=/^(?:Assignment\s*|A)(\d+)\b/i.exec(x.short||x.name); return m?"A"+m[1]:null;};
-function aColor(x){
-  const k=aKey(x); if(k) return PAL[(+k.slice(1)-1)%PAL.length];
-  const bigs=sortedItems().filter(isBig); return PAL[Math.max(0,bigs.indexOf(x))%PAL.length];
-}
+const ACOL="#be123c"; /* one colour for every graded assignment and its grace */
+function aColor(x){ return ACOL; }
 const calLabel=x=>x.short||x.name;
 const graceLabel=x=>aKey(x)||calLabel(x);
 /* an in-class-only item on a day with a session is already shown by the session */
 const shownBySession=x=>(x.venues||[]).length===1&&x.venues[0]==="inclass"&&!!sessionAt(x.due)&&!noClassOn(x.due);
 function legendHTML(){
   const s=SESSION_TYPES.filter(t=>t.id!=="off").map(t=>`<span class="sw"><i style="background:${t.color}${t.id==="wp"?";opacity:.5;border:1.5px dotted #3FA06A":""}"></i>${esc(t.label)}</span>`).join("");
-  return `<span class="lbl">Classes</span>${s}<span class="gap"></span><span class="lbl">Due</span><span class="sw"><b style="border-left:4px solid #33465A;padding-left:6px;color:#33465A">Bold</b>graded assignment</span><span class="sw">Plain: smaller task</span><span class="sw"><i style="border:1.3px dashed #5C6E80;background:#fff;width:22px"></i>72-hour grace</span>`;
+  return `<span class="lbl">Classes</span>${s}<span class="gap"></span><span class="lbl">Due</span><span class="sw"><b style="border-left:5px solid #be123c;padding-left:6px;color:#be123c">Assignment</b>graded assignment</span><span class="sw"><span style="border-left:3px solid #5b7a9d;padding-left:7px;color:#3f5874;font-weight:500">Task</span>smaller task</span><span class="sw"><i style="border:1.3px dashed #be123c;background:#fff;width:22px"></i>72-hour grace</span>`;
 }
 function sessionHTML(s,ro){
   const se=sessionAt(s);
