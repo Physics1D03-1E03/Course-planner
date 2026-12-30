@@ -267,7 +267,7 @@
           <button id="saveFile">Save plan to file</button>
           <button id="openFile">Open plan from file</button>
           <div class="sep"></div>
-          <button id="studentBtn">Download student page (HTML)</button>
+          <button id="studentBtn">Copy Avenue embed code</button>
           <button id="openStudent">Open published student page</button>
           <div class="sep"></div>
           <button id="setToken">GitHub token…</button>
@@ -938,9 +938,11 @@ function go(smooth){var w=cur||document.querySelector('.wk'); if(w) w.scrollInto
 if(cur) requestAnimationFrame(function(){go(false);});
 <\/script></body></html>`;
 }
-$("#studentBtn").addEventListener("click",()=>{
-  const blob=new Blob([buildStudentHTML()],{type:"text/html"}); const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download="3d03-student-schedule.html"; a.click(); URL.revokeObjectURL(a.href); toast("Student page downloaded");
+$("#studentBtn").addEventListener("click",async()=>{
+  const url=location.origin+location.pathname+"?view=student";
+  const code=`<iframe src="${url}" title="3D03 course calendar" width="100%" height="900" style="border:0"></iframe>`;
+  try{ await navigator.clipboard.writeText(code); toast("Embed code copied. Paste it into an Avenue HTML page."); }
+  catch(e){ prompt("Copy this embed code for Avenue:",code); }
 });
 $("#openStudent").addEventListener("click",()=>window.open(STUDENT_URL,"_blank"));
 
