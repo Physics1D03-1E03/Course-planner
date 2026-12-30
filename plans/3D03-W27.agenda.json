@@ -41,23 +41,23 @@
       "notes": ""
     },
     "2027-01-12": {
+      "type": "wp",
+      "title": "Assignment 1 draft",
+      "notes": ""
+    },
+    "2027-01-14": {
+      "type": "class",
+      "title": "Writing 1: story and flow",
+      "notes": "Includes one A1 peer review in class."
+    },
+    "2027-01-19": {
       "type": "class",
       "title": "Presentations",
       "notes": ""
     },
-    "2027-01-14": {
-      "type": "wp",
-      "title": "Assignment 1",
-      "notes": ""
-    },
-    "2027-01-19": {
-      "type": "class",
-      "title": "Writing 1: story and flow",
-      "notes": ""
-    },
     "2027-01-21": {
       "type": "wp",
-      "title": "Peer feedback on A1",
+      "title": "Assignment 1 edits and video",
       "notes": ""
     },
     "2027-01-26": {
@@ -67,7 +67,7 @@
     },
     "2027-01-28": {
       "type": "wp",
-      "title": "Assignment 1 revisions",
+      "title": "Assignment 2 posters",
       "notes": ""
     },
     "2027-02-02": {
@@ -188,24 +188,24 @@
       "type": "assignment",
       "parent": null,
       "notes": "Individual.",
-      "weight": "10%",
+      "weight": "15% (10% summary, 5% video)",
       "tbc": true,
-      "name": "Assignment 1: one-page paper summary (final version)",
-      "due": "2027-01-29",
+      "name": "Assignment 1: one-page paper summary (final version) and 3-minute video",
+      "due": "2027-01-22",
       "venues": [
         "avenue"
       ],
-      "grace": "2027-02-01"
+      "grace": "2027-01-25"
     },
     {
       "id": "y5g74s2",
       "type": "feedback",
       "parent": "2dmphc1",
-      "notes": "Opens Tue Jan 19.",
+      "notes": "Opens Thu Jan 14.",
       "weight": "Peer review 2%",
       "tbc": true,
-      "name": "A1 peer feedback on presentation and draft summary",
-      "due": "2027-01-22",
+      "name": "A1 peer feedback on draft summary",
+      "due": "2027-01-18",
       "venues": [
         "peerscholar"
       ]
@@ -493,23 +493,10 @@
       ],
       "parent": "jrutqjj",
       "notes": "Add your topic to the shared list so topics aren't repeated. Linked on Avenue.",
-      "weight": "",
-      "tbc": true,
-      "name": "A2 Topic Selection",
-      "due": "2027-01-28"
-    },
-    {
-      "id": "u5tsnnd",
-      "type": "task",
-      "venues": [
-        "avenue"
-      ],
-      "parent": "jrutqjj",
-      "notes": "",
       "weight": "2 pts",
       "tbc": true,
-      "name": "A2 Pair Contract",
-      "due": "2027-01-28"
+      "name": "A2 Topic and Pair Contract",
+      "due": "2027-01-29"
     },
     {
       "id": "udur4iy",
@@ -526,15 +513,15 @@
     },
     {
       "id": "q3f1hth",
-      "name": "A1: 3-minute recorded presentation + draft paper summary",
+      "name": "A1 draft summary",
       "type": "draft",
       "venues": [
         "peerscholar"
       ],
       "parent": "2dmphc1",
-      "due": "2027-01-15",
+      "due": "2027-01-13",
       "notes": "",
-      "weight": "5% (video)",
+      "weight": "",
       "tbc": true
     }
   ]
