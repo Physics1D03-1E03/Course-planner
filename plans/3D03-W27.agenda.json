@@ -42,13 +42,13 @@
     },
     "2027-01-12": {
       "type": "wp",
-      "title": "Assignment 1 draft",
+      "title": "A1 draft",
       "notes": ""
     },
     "2027-01-14": {
       "type": "class",
       "title": "Writing 1: story and flow",
-      "notes": "Includes one A1 peer review in class."
+      "notes": ""
     },
     "2027-01-19": {
       "type": "class",
@@ -57,27 +57,27 @@
     },
     "2027-01-21": {
       "type": "wp",
-      "title": "Assignment 1 edits and video",
+      "title": "A1 edits and video",
       "notes": ""
     },
     "2027-01-26": {
       "type": "class",
       "title": "Posters",
-      "notes": "Includes time to finalize topics and pair contracts."
+      "notes": ""
     },
     "2027-01-28": {
       "type": "wp",
-      "title": "Assignment 2 posters",
+      "title": "A2 poster",
       "notes": ""
     },
     "2027-02-02": {
       "type": "class",
-      "title": "Writing 2: clarity and persuasion (short class), then A2 work time",
+      "title": "Writing 2: clarity and persuasion",
       "notes": ""
     },
     "2027-02-04": {
       "type": "wp",
-      "title": "Assignments 2 and 3",
+      "title": "A2 and A3",
       "notes": ""
     },
     "2027-02-09": {
@@ -97,22 +97,22 @@
     },
     "2027-02-25": {
       "type": "wpin",
-      "title": "Peer feedback on A3",
+      "title": "A3 peer feedback",
       "notes": ""
     },
     "2027-03-02": {
       "type": "wpin",
-      "title": "Revising A3 with peer feedback",
+      "title": "A3 revisions",
       "notes": ""
     },
     "2027-03-04": {
       "type": "wp",
-      "title": "Physics for Everyone",
+      "title": "A4: Physics for Everyone",
       "notes": ""
     },
     "2027-03-09": {
       "type": "wp",
-      "title": "Physics for Everyone",
+      "title": "A4: Physics for Everyone",
       "notes": ""
     },
     "2027-03-11": {
@@ -127,32 +127,32 @@
     },
     "2027-03-18": {
       "type": "wp",
-      "title": "Presentations",
+      "title": "A5 presentation prep",
       "notes": ""
     },
     "2027-03-23": {
       "type": "class",
-      "title": "TBD: Careers guest lecture or Presentations work period",
+      "title": "Careers guest lecture (TBC)",
       "notes": ""
     },
     "2027-03-25": {
-      "type": "class",
-      "title": "TBD: Careers guest lecture or Presentations work period",
+      "type": "wp",
+      "title": "A5 presentation prep",
       "notes": ""
     },
     "2027-03-30": {
       "type": "pres",
-      "title": "Presentations",
+      "title": "A5 presentations",
       "notes": ""
     },
     "2027-04-01": {
       "type": "pres",
-      "title": "Presentations",
+      "title": "A5 presentations",
       "notes": ""
     },
     "2027-04-06": {
       "type": "pres",
-      "title": "Presentations",
+      "title": "A5 presentations",
       "notes": ""
     }
   },
@@ -169,7 +169,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "Getting to Know You"
+      "short": "Getting to Know You",
+      "comp": "engage"
     },
     {
       "id": "a7u0exf",
@@ -183,7 +184,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "Video Introduction"
+      "short": "Video Introduction",
+      "comp": "engage"
     },
     {
       "id": "2dmphc1",
@@ -198,7 +200,8 @@
         "avenue"
       ],
       "grace": "2027-01-25",
-      "short": "A1 final summary + video"
+      "short": "A1 final summary + video",
+      "comp": "graded"
     },
     {
       "id": "y5g74s2",
@@ -212,7 +215,9 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A1 peer feedback"
+      "short": "A1 peer feedback",
+      "comp": "peer",
+      "opens": "2027-01-14"
     },
     {
       "id": "702ubjr",
@@ -226,7 +231,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A1 reflection"
+      "short": "A1 reflection",
+      "comp": "engage"
     },
     {
       "id": "jrutqjj",
@@ -242,7 +248,8 @@
         "peerscholar"
       ],
       "grace": "2027-02-08",
-      "short": "A2 poster"
+      "short": "A2 poster",
+      "comp": "graded"
     },
     {
       "id": "3qqj0ks",
@@ -254,7 +261,8 @@
       "name": "Attend 4th-year thesis poster session",
       "due": "2027-01-28",
       "venues": [],
-      "short": "Thesis poster session (date TBC)"
+      "short": "Thesis poster session (date TBC)",
+      "comp": "engage"
     },
     {
       "id": "lmusql9",
@@ -263,12 +271,13 @@
       "notes": "",
       "weight": "Engagement",
       "tbc": true,
-      "name": "Fourth Year Thesis Poster Activity (quiz)",
+      "name": "Thesis Poster Session Reflection (quiz)",
       "due": "2027-01-29",
       "venues": [
         "avenue"
       ],
-      "short": "Poster session quiz"
+      "short": "Poster session reflection",
+      "comp": "engage"
     },
     {
       "id": "2xvsaqo",
@@ -281,7 +290,8 @@
       "due": "2027-02-09",
       "venues": [
         "inclass"
-      ]
+      ],
+      "comp": "engage"
     },
     {
       "id": "4g4g8dk",
@@ -295,7 +305,8 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A2 peer feedback"
+      "short": "A2 peer feedback",
+      "comp": "peer"
     },
     {
       "id": "82z8g0h",
@@ -309,7 +320,8 @@
       "tbc": true,
       "name": "A2 peer feedback (Feb 11 posters)",
       "due": "2027-02-11",
-      "short": "A2 peer feedback"
+      "short": "A2 peer feedback",
+      "comp": "peer"
     },
     {
       "id": "etcpnmz",
@@ -323,7 +335,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A2 reflection"
+      "short": "A2 reflection",
+      "comp": "engage"
     },
     {
       "id": "5wcmc3p",
@@ -338,7 +351,8 @@
         "avenue"
       ],
       "grace": "2027-03-08",
-      "short": "A3 final"
+      "short": "A3 final",
+      "comp": "graded"
     },
     {
       "id": "tklcedf",
@@ -350,10 +364,10 @@
       "name": "A3 draft for peer review",
       "due": "2027-02-22",
       "venues": [
-        "avenue",
         "peerscholar"
       ],
-      "short": "A3 draft"
+      "short": "A3 draft",
+      "comp": "graded"
     },
     {
       "id": "ce8qcop",
@@ -367,7 +381,9 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A3 peer feedback"
+      "short": "A3 peer feedback",
+      "comp": "peer",
+      "opens": "2027-02-23"
     },
     {
       "id": "r73nj7d",
@@ -381,7 +397,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A4"
+      "short": "A4",
+      "comp": "graded"
     },
     {
       "id": "zuzp62q",
@@ -395,7 +412,8 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A4 group assessment"
+      "short": "A4 group assessment",
+      "comp": "peer"
     },
     {
       "id": "h47hloc",
@@ -408,7 +426,8 @@
       "due": "2027-03-30",
       "venues": [
         "inclass"
-      ]
+      ],
+      "comp": "engage"
     },
     {
       "id": "54lwyyf",
@@ -422,7 +441,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A5 abstract"
+      "short": "A5 abstract",
+      "comp": "graded"
     },
     {
       "id": "1o4fbij",
@@ -436,7 +456,8 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A5 peer feedback"
+      "short": "A5 peer feedback",
+      "comp": "peer"
     },
     {
       "id": "aeygkjr",
@@ -450,7 +471,8 @@
       "venues": [
         "peerscholar"
       ],
-      "short": "A5 peer feedback"
+      "short": "A5 peer feedback",
+      "comp": "peer"
     },
     {
       "id": "2oap94e",
@@ -464,7 +486,8 @@
       "tbc": true,
       "name": "A5 peer feedback (Apr 6 talks)",
       "due": "2027-04-06",
-      "short": "A5 peer feedback"
+      "short": "A5 peer feedback",
+      "comp": "peer"
     },
     {
       "id": "6nutcyt",
@@ -478,7 +501,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A5 reflection"
+      "short": "A5 reflection",
+      "comp": "engage"
     },
     {
       "id": "bkn706l",
@@ -492,7 +516,8 @@
       "venues": [
         "avenue"
       ],
-      "short": "A6"
+      "short": "A6",
+      "comp": "graded"
     },
     {
       "id": "8jx0t8a",
@@ -506,7 +531,8 @@
       "tbc": true,
       "name": "A2 Group and Date Preferences (form)",
       "due": "2027-01-22",
-      "short": "A2 partner preferences"
+      "short": "A2 partner preferences",
+      "comp": "engage"
     },
     {
       "id": "fh81nv6",
@@ -520,7 +546,8 @@
       "tbc": true,
       "name": "A2 Topic and Pair Contract",
       "due": "2027-01-29",
-      "short": "A2 topic + pair contract"
+      "short": "A2 topic + pair contract",
+      "comp": "engage"
     },
     {
       "id": "udur4iy",
@@ -534,7 +561,8 @@
       "tbc": true,
       "name": "Engagement Self Evaluation (quiz)",
       "due": "2027-04-07",
-      "short": "Engagement self evaluation"
+      "short": "Engagement self evaluation",
+      "comp": "engage"
     },
     {
       "id": "q3f1hth",
@@ -548,7 +576,8 @@
       "notes": "",
       "weight": "",
       "tbc": true,
-      "short": "A1 draft summary"
+      "short": "A1 draft summary",
+      "comp": "graded"
     }
   ]
 }
