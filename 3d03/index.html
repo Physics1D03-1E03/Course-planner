@@ -912,23 +912,20 @@ $("#publishBtn").addEventListener("click",publish);
 function buildStudentHTML(){
   const css=document.getElementById("shared").textContent;
   const updated=new Date().toLocaleDateString("en-CA",{year:"numeric",month:"short",day:"numeric"});
-  const meet=[state.meet.days.map(d=>DOW[d]).join("/"), state.meet.start?fmtTime(state.meet.start)+(state.meet.end?"–"+fmtTime(state.meet.end):""):"", state.meet.room].filter(Boolean).join(" · ");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(state.courseTitle)} — Schedule</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${css}
-.shead{position:sticky;top:0;z-index:40;background:rgba(242,244,246,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid #33465A;padding:14px 22px 12px;}
-.shead-in{max-width:1200px;margin:0 auto;}
-.shead h1{font-size:21px;margin:2px 0 4px;font-weight:700;}
+.shead{padding:12px 22px 0;}
+.shead-in{max-width:1156px;margin:0 auto;}
+.shead h1{font-size:18px;margin:0;font-weight:700;}
 .shead .sub{font-size:13px;color:var(--muted);margin-bottom:10px;}
 .srow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
 .jump{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--slate);box-shadow:var(--off-sm);}
 .foot{font-size:12px;color:var(--faint);text-align:center;padding:10px 0 30px;}
-@media(max-width:640px){.shead{position:static;padding:12px 14px;}}
+@media(max-width:640px){.shead{padding:10px 12px 0;}}
 </style></head><body>
-<div class="shead"><div class="shead-in"><div class="kicker">${esc(state.courseTitle)}</div><h1>Course schedule</h1>
-<div class="sub">${esc(meet)}${state.dueTime?` · Online work is due at ${esc(state.dueTime)} unless marked “in class”`:""}</div>
-<div class="srow"><button class="jump" id="jump">Jump to this week</button></div>
+<div class="shead"><div class="shead-in"><h1>${esc(state.courseTitle)}</h1>
 <div class="legend">${legendHTML()}</div></div></div>
 <main>${agendaHTML(true)}
 <div class="foot">Updated ${esc(updated)}</div>
@@ -936,11 +933,9 @@ function buildStudentHTML(){
 <script>
 ${markNow.toString()}
 var cur=markNow();
-function stick(){var h=document.querySelector('.shead'); var st=getComputedStyle(h).position==='sticky'?h.offsetHeight+12:12; document.documentElement.style.setProperty('--stick',st+'px');}
-stick(); window.addEventListener('resize',stick);
+document.documentElement.style.setProperty('--stick','12px');
 function go(smooth){var w=cur||document.querySelector('.wk'); if(w) w.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
-document.getElementById('jump').addEventListener('click',function(){go(true);});
-if(cur) requestAnimationFrame(function(){go(false);}); else document.getElementById('jump').textContent='Back to top';
+if(cur) requestAnimationFrame(function(){go(false);});
 <\/script></body></html>`;
 }
 $("#studentBtn").addEventListener("click",()=>{
