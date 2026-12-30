@@ -665,7 +665,7 @@ function vensHTML(x){const v=(x.venues||[]).filter(z=>z==="avenue"||z==="peersch
 function legendHTML(){
   const blk=(cls,lab)=>`<span class="lsw"><span class="sess ${cls}">${esc(lab)}</span></span>`;
   return `<div class="lrow"><h2>Class schedule</h2>${SESSION_TYPES.filter(t=>t.id!=="off").map(t=>blk(t.cls,t.label)).join("")}</div>`
-   +`<div class="lrow"><h2>Course components due</h2><span class="ci big">Graded assignments</span><span class="ci sm pr">Peer review</span><span class="ci bar" style="padding:1px 9px">Peer review period</span><span class="ci sm en">Course engagement</span><span class="gr">72-hour grace</span></div>`
+   +`<div class="lrow"><h2>Course components due</h2><span class="ci big">Graded assignments</span><span class="ci bar" style="padding:1px 9px">Peer review</span><span class="ci sm en">Course engagement</span><span class="gr">72-hour grace</span></div>`
    +`<div class="lrow"><h2>Submit on</h2><span class="lsw">${venueHTML("avenue")}${venueHTML("peerscholar")}</span><span>Everything is due at ${esc(state.dueTime||"11:59 pm")}.</span></div>`;
 }
 function sessionHTML(s,ro){
